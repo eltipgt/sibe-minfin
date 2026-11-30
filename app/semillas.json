@@ -1,0 +1,373 @@
+{
+ "bienes": [
+  {
+   "id": 1,
+   "codigoSicoin": "",
+   "renglon": 322,
+   "nombre": "Escritorio secretarial",
+   "categoria": "322 · Mobiliario y equipo de oficina",
+   "caracteristicas": "Alto: 75 Centímetro(s); Ancho: 120 Centímetro(s); Fondo: 75 Centímetro(s); Forma: Rectangular; Gavetas: 3; Material: Metal;",
+   "cantidad": 12,
+   "estado": "Bueno",
+   "entidad": "Ministerio de Comunicaciones, Infraestructura y Vivienda (MICIVI)",
+   "ubicacion": "Bodega central, zona 13, Ciudad de Guatemala",
+   "valor": 1450,
+   "descripcion": "Quedaron libres tras el cierre de una oficina regional.",
+   "fecha": "2026-11-03",
+   "situacion": "disponible"
+  },
+  {
+   "id": 2,
+   "codigoSicoin": "",
+   "renglon": 328,
+   "nombre": "Computadora de escritorio",
+   "categoria": "328 · Equipo de cómputo",
+   "caracteristicas": "Capacidad disco duro: 1 Terabyte(s); Contiene: Dispositivo óptico dvd+/-rw; Incluye: Mouse óptico y teclado; Memoria ram: 8 Gigabyte(s); Procesador: Core i7 3.0 ghz q superior; Puertos: 8; Sistema operativo: Microsoft windows 32 y 64 bits; Tipo de memoria ram: Ddr3; Tipo de monitor: Pantalla plana de cristal líquido de 20 pulgadas;",
+   "cantidad": 25,
+   "estado": "Bueno",
+   "entidad": "Ministerio de Finanzas Públicas (MINFIN)",
+   "ubicacion": "Edificio central, zona 1, Ciudad de Guatemala",
+   "valor": 5200,
+   "descripcion": "Se sustituyeron por equipos portátiles.",
+   "fecha": "2026-11-10",
+   "situacion": "disponible"
+  },
+  {
+   "id": 3,
+   "codigoSicoin": "",
+   "renglon": 324,
+   "nombre": "Pupitre",
+   "categoria": "324 · Equipo educacional, cultural y recreativo",
+   "caracteristicas": "Accionamiento de tablero: Fijo; Estructura: Metal; Silla de: Polipropileno; Tablero de: Melamina;",
+   "cantidad": 80,
+   "estado": "Regular",
+   "entidad": "Ministerio de Educación (MINEDUC)",
+   "ubicacion": "Bodega departamental, Chimaltenango",
+   "valor": 380,
+   "descripcion": "Algunos necesitan pintura.",
+   "fecha": "2026-10-28",
+   "situacion": "disponible"
+  },
+  {
+   "id": 4,
+   "codigoSicoin": "",
+   "renglon": 322,
+   "nombre": "Silla ejecutiva",
+   "categoria": "322 · Mobiliario y equipo de oficina",
+   "caracteristicas": "Ancho asiento: 50 Centímetro(s); Asiento y respaldo: Acojinamiento de esponja doblemente acolchonada; Base: Giratoria; Calidad de tela: Alta; Capacidad de carga: 80 a 100 Kilogramos(s); Descansabrazos: Polipropileno color negro en los laterales; Elevación: Neumática ajustable para el asiento; Material: Plástico polipropileno; Mecanismo: Reclinable con contacto permanente; Medida asiento fondo: 45 Centímetro(s); Medida respaldo alto: 70 Centímetro(s); Medida respaldo ancho: 50 Centímetro(s); Rodos: 5;",
+   "cantidad": 30,
+   "estado": "Bueno",
+   "entidad": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+   "ubicacion": "9a. calle, zona 1, Ciudad de Guatemala",
+   "valor": 890,
+   "descripcion": "",
+   "fecha": "2026-11-14",
+   "situacion": "reservado"
+  },
+  {
+   "id": 5,
+   "codigoSicoin": "",
+   "renglon": 328,
+   "nombre": "Impresora multifuncional",
+   "categoria": "328 · Equipo de cómputo",
+   "caracteristicas": "Calidad de impresión: 600 x 600 dpi; Capacidad por bandeja: 150 hojas; Cartucho: Tóner; Clase: Láser; Conectividad: Red; Páginas por minuto: 18 Minuto(s); Puertos: Usb 2.0; Tamaño de papel: Carta, oficio;",
+   "cantidad": 6,
+   "estado": "Bueno",
+   "entidad": "Ministerio de Gobernación (MINGOB)",
+   "ubicacion": "Bodega, zona 1, Ciudad de Guatemala",
+   "valor": 3900,
+   "descripcion": "Incluyen un tóner de repuesto.",
+   "fecha": "2026-11-05",
+   "situacion": "reservado"
+  },
+  {
+   "id": 6,
+   "codigoSicoin": "",
+   "renglon": 323,
+   "nombre": "Camilla",
+   "categoria": "323 · Mobiliario y equipo médico-sanitario y de laboratorio",
+   "caracteristicas": "Ancho: 60 centímetro (cm); Largo: 2 metro(m); Material de la base: Acero inoxidable; Material de la superficie: Sintético; Tipo de accionamiento: Manual; Uso: Examen clínico;",
+   "cantidad": 4,
+   "estado": "Bueno",
+   "entidad": "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+   "ubicacion": "Área de salud, Quetzaltenango",
+   "valor": 2750,
+   "descripcion": "Colchoneta nueva.",
+   "fecha": "2026-10-20",
+   "situacion": "reservado"
+  },
+  {
+   "id": 7,
+   "codigoSicoin": "",
+   "renglon": 322,
+   "nombre": "Archivo",
+   "categoria": "322 · Mobiliario y equipo de oficina",
+   "caracteristicas": "Alto: 0.9 Metro(s); Ancho: 0.5 Metro(s); Fondo: 1.4 Metro(s); Gavetas: 4; Material: Metal; Uso: Documentos;",
+   "cantidad": 15,
+   "estado": "Bueno",
+   "entidad": "Ministerio de Agricultura, Ganadería y Alimentación (MAGA)",
+   "ubicacion": "Sede central, zona 13, Ciudad de Guatemala",
+   "valor": 1250,
+   "descripcion": "Con llave.",
+   "fecha": "2026-10-12",
+   "situacion": "trasladado"
+  },
+  {
+   "id": 8,
+   "codigoSicoin": "",
+   "renglon": 328,
+   "nombre": "Computadora portátil",
+   "categoria": "328 · Equipo de cómputo",
+   "caracteristicas": "Accesorios: Mouse y mochila; Capacidad de grabación: Dvd+/-rw, cd rw; Capacidad disco duro: 320 Gigabyte(s); Memoria ram: 8 gb ddr3; Procesador: Core i5-3340m 2.70 ghz; Puertos: 2 puertos usb 3.0, 1 puerto usb 2.0; Tamaño de monitor: 15.6 Pulgadas(s); Tipo de monitor: Led;",
+   "cantidad": 10,
+   "estado": "Regular",
+   "entidad": "Ministerio de Educación (MINEDUC)",
+   "ubicacion": "Dirección departamental, Alta Verapaz",
+   "valor": 4800,
+   "descripcion": "Batería con desgaste; funcionan bien conectadas.",
+   "fecha": "2026-10-02",
+   "situacion": "trasladado"
+  },
+  {
+   "id": 9,
+   "codigoSicoin": "",
+   "renglon": 324,
+   "nombre": "Proyector",
+   "categoria": "324 · Equipo educacional, cultural y recreativo",
+   "caracteristicas": "Luminosidad: 2500 lumen; Número de pixeles: 1,024 x 768; Resolución nativa: Xga; Tipo de compatibilidad mínima: Windows xp; Tipo de lente: Estándar;",
+   "cantidad": 20,
+   "estado": "Bueno",
+   "entidad": "Ministerio de Educación (MINEDUC)",
+   "ubicacion": "Bodega departamental, Escuintla",
+   "valor": 3100,
+   "descripcion": "",
+   "fecha": "2026-11-17",
+   "situacion": "disponible"
+  },
+  {
+   "id": 10,
+   "codigoSicoin": "",
+   "renglon": 325,
+   "nombre": "Vehículo pick-up",
+   "categoria": "325 · Equipo de transporte",
+   "caracteristicas": "Cabina: Doble; Capacidad de carga: 1/2 tonelada; Combustible: Diésel; Tamaño de motor: 2000 Centímetro Cúbico(s); Tracción: 4x4;",
+   "cantidad": 1,
+   "estado": "Regular",
+   "entidad": "Ministerio de Comunicaciones, Infraestructura y Vivienda (MICIVI)",
+   "ubicacion": "Predio, zona 12, Ciudad de Guatemala",
+   "valor": 95000,
+   "descripcion": "Modelo 2015, 180 000 km. Necesita cambio de llantas.",
+   "fecha": "2026-11-08",
+   "situacion": "disponible"
+  }
+ ],
+ "solicitudes": [
+  {
+   "id": 50,
+   "bienId": 6,
+   "solicitante": "Ministerio de Gobernación (MINGOB)",
+   "justificacion": "Equipar la clínica médica de un centro de detención.",
+   "fecha": "2026-11-12",
+   "estado": 1,
+   "rechazada": false,
+   "vistoEntrega": false,
+   "vistoRecibe": false,
+   "invOrigen": "",
+   "invDestino": "",
+   "historial": [
+    {
+     "fecha": "2026-11-12",
+     "entidad": "Ministerio de Gobernación (MINGOB)",
+     "hecho": "Solicitud enviada",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-13",
+     "entidad": "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+     "hecho": "Solicitud recibida",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "bienId": 7,
+   "solicitante": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+   "justificacion": "Archivo de expedientes de las delegaciones departamentales.",
+   "fecha": "2026-10-15",
+   "estado": 4,
+   "rechazada": false,
+   "vistoEntrega": true,
+   "vistoRecibe": true,
+   "invOrigen": "MAGA-322-01877 a 01891",
+   "invDestino": "SEG-322-2026-0140 a 0154",
+   "historial": [
+    {
+     "fecha": "2026-10-15",
+     "entidad": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+     "hecho": "Solicitud enviada",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-16",
+     "entidad": "Ministerio de Agricultura, Ganadería y Alimentación (MAGA)",
+     "hecho": "Solicitud recibida",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-23",
+     "entidad": "Ministerio de Agricultura, Ganadería y Alimentación (MAGA)",
+     "hecho": "Bien enviado",
+     "nota": "Acta de entrega 77-2026"
+    },
+    {
+     "fecha": "2026-10-26",
+     "entidad": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+     "hecho": "Bien recibido",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-27",
+     "entidad": "Ministerio de Agricultura, Ganadería y Alimentación (MAGA)",
+     "hecho": "Visto bueno",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28",
+     "entidad": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+     "hecho": "Visto bueno",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-28",
+     "entidad": "",
+     "hecho": "Traslado culminado",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "bienId": 8,
+   "solicitante": "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+   "justificacion": "Registro de pacientes en puestos de salud de Alta Verapaz.",
+   "fecha": "2026-10-06",
+   "estado": 4,
+   "rechazada": false,
+   "vistoEntrega": true,
+   "vistoRecibe": true,
+   "invOrigen": "MINEDUC-328-20455 a 20464",
+   "invDestino": "MSPAS-328-2026-0310 a 0319",
+   "historial": [
+    {
+     "fecha": "2026-10-06",
+     "entidad": "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+     "hecho": "Solicitud enviada",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-08",
+     "entidad": "Ministerio de Educación (MINEDUC)",
+     "hecho": "Solicitud recibida",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-14",
+     "entidad": "Ministerio de Educación (MINEDUC)",
+     "hecho": "Bien enviado",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-19",
+     "entidad": "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+     "hecho": "Bien recibido",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-20",
+     "entidad": "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+     "hecho": "Visto bueno",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-21",
+     "entidad": "Ministerio de Educación (MINEDUC)",
+     "hecho": "Visto bueno",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-10-21",
+     "entidad": "",
+     "hecho": "Traslado culminado",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "bienId": 5,
+   "solicitante": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+   "justificacion": "Reposición de impresoras de las delegaciones departamentales.",
+   "fecha": "2026-11-09",
+   "estado": 3,
+   "rechazada": false,
+   "vistoEntrega": true,
+   "vistoRecibe": false,
+   "invOrigen": "MINGOB-328-00412 a 00417",
+   "invDestino": "SEG-328-2026-0091 a 0096",
+   "historial": [
+    {
+     "fecha": "2026-11-09",
+     "entidad": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+     "hecho": "Solicitud enviada",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-10",
+     "entidad": "Ministerio de Gobernación (MINGOB)",
+     "hecho": "Solicitud recibida",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-16",
+     "entidad": "Ministerio de Gobernación (MINGOB)",
+     "hecho": "Bien enviado",
+     "nota": "Acta de entrega 118-2026"
+    },
+    {
+     "fecha": "2026-11-18",
+     "entidad": "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)",
+     "hecho": "Bien recibido",
+     "nota": ""
+    },
+    {
+     "fecha": "2026-11-19",
+     "entidad": "Ministerio de Gobernación (MINGOB)",
+     "hecho": "Visto bueno",
+     "nota": ""
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "bienId": 4,
+   "solicitante": "Ministerio de Educación (MINEDUC)",
+   "justificacion": "Sala de docentes de un instituto de Sololá.",
+   "fecha": "2026-11-20",
+   "estado": 0,
+   "rechazada": false,
+   "vistoEntrega": false,
+   "vistoRecibe": false,
+   "invOrigen": "",
+   "invDestino": "",
+   "historial": [
+    {
+     "fecha": "2026-11-20",
+     "entidad": "Ministerio de Educación (MINEDUC)",
+     "hecho": "Solicitud enviada",
+     "nota": ""
+    }
+   ]
+  }
+ ]
+}

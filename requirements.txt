@@ -1,0 +1,2 @@
+# SIBE solo usa la biblioteca estándar de Python (3.9 o más reciente) y SQLite, que viene con Python.
+# No hay dependencias que instalar. Este archivo existe para que quede escrito.

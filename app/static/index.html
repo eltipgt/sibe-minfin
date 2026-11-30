@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SIBE · Sistema de Intercambio de Bienes del Estado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acento:#009fe3; --acento-oscuro:#0b7ab8; --marino:#162136; --pizarra:#2b3a57; --acero:#657694;
+  --niebla:#bfc7d9; --blanco:#ffffff; --escarcha:#f2f5fa; --enlace:#3d66ae; --boton:#0b7ab8;
+  --borde-suave:#e3e9f2;
+  --verde:#1a7350; --verde-fondo:#e6f3ec; --ambar:#8a5a00; --ambar-fondo:#f8efdb; --rojo:#a3302a; --rojo-fondo:#f8e7e5;
+  --sombra: rgba(24,31,56,.25) 0 25px 45px -45px;
+  --fuente:'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ancho:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fuente);color:var(--marino);background:var(--blanco);font-size:16px;line-height:1.5;letter-spacing:.013em}
+.cont{max-width:var(--ancho);margin:0 auto;padding:0 20px}
+.ceja{font-size:13px;font-weight:600;letter-spacing:.125em;text-transform:uppercase;color:var(--acero);line-height:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--boton);color:#fff;font:inherit;font-weight:600;font-size:16px;padding:14px 28px;border-radius:40px;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.btn.chico{padding:11px 22px;font-size:15px}
+.btn.marino{background:var(--marino)}
+.btn.linea{background:transparent;color:var(--pizarra);border:1px solid var(--niebla)}
+.btn.linea:hover{background:var(--escarcha)}
+.btn.rojo{background:transparent;color:var(--rojo);border:1px solid var(--rojo)}
+.btn.rojo:hover{background:var(--rojo-fondo)}
+.fantasma{display:inline-flex;align-items:center;gap:8px;color:var(--enlace);font:inherit;font-size:16px;padding:8px 0;background:none;border:0;cursor:pointer}
+.fantasma:hover{text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+
+/* franja de aviso */
+.aviso{background:#0b1220;color:#fff;font-size:13px;font-weight:600;text-align:center;padding:9px 16px}
+
+/* navegación: barra marina para que el logotipo blanco del ministerio se lea */
+.nav{position:sticky;top:0;z-index:50;background:var(--marino);border-bottom:1px solid rgba(191,199,217,.18)}
+.nav .cont{display:flex;align-items:center;gap:20px;min-height:92px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.marca{font:inherit;background:var(--marino);border:0;cursor:pointer;text-align:left;color:#fff;line-height:1.15;display:flex;align-items:center;gap:18px;padding:0}
+/* "screen" funde el fondo negro del PNG con el marino; si el PNG es transparente se ve igual */
+.marca img{height:58px;width:auto;display:block;mix-blend-mode:screen}
+.marca .nombre{padding-left:18px;border-left:1px solid rgba(191,199,217,.35)}
+.marca b{display:block;font-size:24px;font-weight:700;letter-spacing:.08em}
+.marca .nombre span{font-size:12px;color:var(--niebla)}
+.nav ul{display:flex;gap:2px;list-style:none;margin-left:auto;flex-wrap:wrap}
+.nav ul button{font:inherit;font-size:15px;font-weight:500;color:var(--niebla);padding:9px 14px;border-radius:40px;background:none;border:0;cursor:pointer;transition:background-color .15s ease-out}
+.nav ul button:hover,.nav ul button[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
+.nav ul button[aria-current="page"]{font-weight:600}
+.nav button:focus-visible{outline-color:#6fcbf3}
+.menu-btn{display:none;align-items:center;gap:8px;margin-left:auto;font:inherit;font-size:15px;font-weight:600;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(191,199,217,.35);border-radius:40px;padding:9px 16px;cursor:pointer}
+.menu-btn[aria-expanded="true"]{background:rgba(255,255,255,.2)}
+
+/* quién entra */
+.quien{background:var(--escarcha);border-bottom:1px solid var(--borde-suave)}
+.quien .cont{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+#sesion-texto{font-size:14px;color:var(--pizarra);flex:1 1 260px}
+#sesion-texto b{color:var(--marino)}
+.quien select{max-width:660px;flex:1 1 260px}
+select,input,textarea{font:inherit;color:var(--marino);background:var(--blanco);border:1px solid var(--niebla);border-radius:14px;padding:11px 14px;width:100%}
+input[type="search"],select{border-radius:40px;padding-left:18px}
+textarea{resize:vertical}
+
+/* héroe: una columna centrada, con el buscador como acción principal */
+.heroe{padding:84px 0 0;background:var(--escarcha);text-align:center}
+.heroe h1{font-size:clamp(28px,3.9vw,48px);line-height:1.12;font-weight:700;letter-spacing:-.015em;text-wrap:balance;max-width:30ch;margin:0 auto}
+.heroe h1 em{font-style:normal;color:var(--acento-oscuro)}
+.heroe .baja{color:var(--acero);font-size:18px;margin:24px auto 36px;max-width:56ch}
+.busca{display:flex;gap:8px;max-width:680px;margin:36px auto 0;background:var(--blanco);border:1px solid var(--niebla);border-radius:40px;padding:8px;box-shadow:var(--sombra)}
+.busca input{border:0;background:transparent;padding:10px 18px;flex:1;min-width:0}
+.busca input:focus-visible{outline:0}
+.busca:focus-within{border-color:var(--enlace)}
+.heroe .fantasma{margin-top:18px}
+.cifras{margin-top:72px;background:var(--marino);color:#fff;text-align:left}
+.cifras .cont{display:grid;grid-template-columns:repeat(4,1fr)}
+.cifras .dato{padding:30px 28px;border-left:1px solid rgba(191,199,217,.22)}
+.cifras .dato:first-child{border-left:0;padding-left:0}
+.cifras b{display:block;font-size:34px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cifras span{display:block;font-size:14px;color:var(--niebla);margin-top:6px}
+.cifras .dato.ahorro b{color:#6fcbf3}
+
+/* secciones */
+.seccion{padding:72px 0}
+.seccion h2{font-size:32px;line-height:1.25;font-weight:700;text-wrap:balance}
+.seccion .intro{color:var(--acero);margin:12px 0 36px;max-width:64ch}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tarjeta{background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px}
+.tarjeta h3{font-size:22px;font-weight:700;line-height:1.3}
+.tarjeta p{font-size:15px;color:var(--acero)}
+
+/* bienes */
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.conteo{font-size:14px;color:var(--acero);margin-bottom:22px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.bien{background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease-out, transform .2s ease-out}
+.bien:hover{box-shadow:var(--sombra);transform:translateY(-3px)}
+.foto{display:grid;place-items:center;aspect-ratio:16/9;background:var(--escarcha);border-bottom:1px solid var(--borde-suave);color:var(--acero);font-size:14px;font-weight:600;letter-spacing:.125em;text-transform:uppercase}
+.foto{overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto.caja{aspect-ratio:auto;height:170px;border:1px dashed var(--niebla);border-radius:14px;cursor:pointer;position:relative}
+.foto.caja img{object-fit:contain;background:var(--escarcha)}
+.foto.caja span{letter-spacing:0;text-transform:none;font-size:15px;font-weight:600;color:var(--enlace)}
+.foto.caja small{display:block;font-weight:400;font-size:13px;color:var(--acero);text-align:center;margin-top:4px}
+.oculto{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+label.fantasma{font-size:14px;padding:4px 0;cursor:pointer}
+.bien .cuerpo{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bien .tema{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bien .tema .ceja{color:var(--acento-oscuro);font-size:12px}
+.bien h3{font-size:19px;line-height:1.3;font-weight:700}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.datos dt{color:var(--acero)}
+.desc{font-size:14px;color:var(--acero)}
+.bien .pie-b{margin-top:auto;padding-top:10px}
+.nota{font-size:13px;color:var(--acero)}
+.sello{display:inline-block;font-size:12px;font-weight:600;padding:3px 12px;border-radius:40px;white-space:nowrap}
+.s-disponible{background:var(--verde-fondo);color:var(--verde)}
+.s-reservado{background:var(--ambar-fondo);color:var(--ambar)}
+.s-trasladado{background:var(--escarcha);color:var(--enlace)}
+.s-rechazada{background:var(--rojo-fondo);color:var(--rojo)}
+.vacio{grid-column:1/-1;background:var(--escarcha);border:1px dashed var(--niebla);border-radius:20px;padding:36px;text-align:center;color:var(--acero)}
+
+/* código y especificaciones */
+.codigo{font-size:13px;color:var(--acero)}
+.codigo b{color:var(--marino);font-variant-numeric:tabular-nums}
+.specs{list-style:none;font-size:14px;display:grid;gap:3px}
+.specs b{font-weight:600;color:var(--pizarra)}
+details.mas summary{cursor:pointer;color:var(--enlace);font-size:14px;margin:4px 0}
+details.mas[open] summary{margin-bottom:6px}
+input[readonly]{background:var(--escarcha);color:var(--pizarra)}
+
+/* formulario y traslados */
+.hoja{background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;padding:32px;max-width:760px}
+.hoja label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.botones{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+.traslado{background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;padding:28px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px}
+.traslado h3{font-size:20px;line-height:1.3;font-weight:700}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pasos li{font-size:13px;padding:10px 14px;border-radius:40px;background:var(--escarcha);color:var(--acero);border:1px solid var(--borde-suave);text-align:center}
+.pasos li.hecho{background:var(--verde-fondo);color:var(--verde);border-color:transparent;font-weight:600}
+.pasos li.actual{background:var(--marino);color:#fff;border-color:var(--marino);font-weight:600}
+.traslado .acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.traslado .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pestanas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+.pestanas button{font:inherit;text-align:left;color:var(--marino);background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;padding:22px 24px;cursor:pointer;display:flex;flex-direction:column;gap:4px;transition:box-shadow .2s ease-out,transform .2s ease-out}
+.pestanas button:hover{box-shadow:var(--sombra);transform:translateY(-2px)}
+.pestanas button[hidden]{display:none}
+.pestanas .num{font-size:42px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.pestanas .rot{font-size:18px;font-weight:700;margin-top:6px}
+.pestanas .det{font-size:13px;color:var(--acero)}
+.pestanas .avisos{min-height:26px}
+.pestanas .toca{display:inline-block;margin:6px 6px 0 0;font-size:12px;font-weight:600;background:var(--ambar-fondo);color:var(--ambar);border-radius:40px;padding:2px 10px}
+.pestanas button[aria-selected="true"]{background:var(--marino);border-color:var(--marino);color:#fff;box-shadow:var(--sombra)}
+.pestanas button[aria-selected="true"] .det{color:var(--niebla)}
+.sub-panel{font-size:22px;font-weight:700;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.traslado.toca{border:2px solid var(--acento-oscuro)}
+.traslado.destello,.pub.destello{box-shadow:0 0 0 4px rgba(0,159,227,.35)}
+/* lo que publicó la institución, con el recorrido de cada bien */
+.pub{display:grid;grid-template-columns:170px 1fr;gap:22px;background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;padding:20px;margin-bottom:16px}
+.pub .mini{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--escarcha);border:1px solid var(--borde-suave);display:grid;place-items:center;color:var(--acero);font-size:12px;font-weight:600;letter-spacing:.125em;text-transform:uppercase}
+.pub .mini img{width:100%;height:100%;object-fit:cover;display:block}
+.pub-c{display:flex;flex-direction:column;gap:12px;min-width:0}
+.pub .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pub h3{font-size:19px;line-height:1.3;font-weight:700}
+.pub .ceja{font-size:12px;color:var(--acento-oscuro)}
+.pub .acciones{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.recorrido{list-style:none;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
+.recorrido li{display:flex;align-items:center;font-size:13px;color:var(--pizarra);background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:40px;padding:5px 14px;margin-right:22px;position:relative}
+.recorrido li b{font-weight:600;color:var(--acero);margin-right:8px}
+.recorrido li::after{content:"";position:absolute;left:100%;top:50%;width:22px;border-top:2px solid var(--niebla)}
+.recorrido li:last-child{margin-right:0;background:var(--marino);border-color:var(--marino);color:#fff;font-weight:600}
+.recorrido li:last-child b{color:var(--niebla)}
+.recorrido li:last-child::after{display:none}
+.vistos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vistos li{font-size:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--borde-suave);background:var(--escarcha);color:var(--acero)}
+.vistos li b{display:block;color:var(--marino);font-weight:600}
+.vistos li.dado{background:var(--verde-fondo);border-color:transparent;color:var(--verde)}
+.historial{list-style:none;font-size:14px;display:grid;gap:8px;border-left:2px solid var(--borde-suave);padding-left:16px;margin-top:4px}
+.historial li b{color:var(--marino);font-weight:600}
+.historial li span{color:var(--acero)}
+
+/* rastreo por número de gestión */
+.busca.izq{margin:0 0 28px;max-width:620px}
+.busca.rastreo-panel{margin:20px 0 28px;max-width:none}
+#gp-resultado:not(:empty){margin:-8px 0 32px;padding:20px;background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:20px}
+#gp-resultado .traslado{margin-bottom:0}
+#gp-resultado .cab-r{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.gestion{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.heroe .enlaces{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.heroe .enlaces .fantasma{margin-top:0}
+
+/* presentación: láminas con el distintivo de SIBE (dos flechas de traspaso en un cuadro) */
+/* Solo se muestra cuando la página se abre con ?presentacion=1 (así la incrusta el tablero, fuera de la plataforma). */
+.presenta{display:none}
+body.solo-presentacion .presenta{display:block;padding:0}
+body.solo-presentacion .nav,body.solo-presentacion .quien,body.solo-presentacion .heroe,body.solo-presentacion .pie,
+body.solo-presentacion .seccion:not(.presenta),body.solo-presentacion #mensaje{display:none}
+body.solo-presentacion .presenta .cont{max-width:none;padding:12px}
+.mazo{position:relative;aspect-ratio:16/9;background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;overflow:hidden;container-type:size;box-shadow:var(--sombra)}
+.mazo:fullscreen{border:0;border-radius:0;width:100vw;height:100vh;aspect-ratio:auto}
+.lamina{position:absolute;inset:0;padding:7cqh 6cqw 11cqh;display:flex;flex-direction:column;justify-content:center;gap:2.2cqh;color:var(--marino)}
+.lamina[hidden]{display:none}
+.lamina .kick{font-size:1.25cqw;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acento-oscuro)}
+.lamina h3{font-size:4.2cqw;line-height:1.1;font-weight:700;letter-spacing:-.015em;max-width:20ch;text-wrap:balance}
+.lamina .filete{width:6cqw;height:.45cqw;background:var(--acento);border-radius:1cqw}
+.lamina p,.lamina li{font-size:1.9cqw;line-height:1.45;color:var(--pizarra)}
+.lamina ul,.lamina ol{display:grid;gap:1.4cqh;max-width:62cqw;padding-left:2.4cqw}
+.lamina .tenue{color:var(--acero);font-size:1.5cqw}
+.lamina.portada h3{font-size:10cqw;letter-spacing:.06em;color:var(--marino)}
+.lamina.portada .sub{font-size:2.5cqw;font-weight:600;color:var(--acento-oscuro)}
+.lamina.portada .logo-p{height:9cqh;width:auto;align-self:flex-start;background:var(--marino);padding:1.2cqh 1.4cqw;border-radius:1cqw;margin-bottom:3cqh}
+.lamina.portada .logo-p img{height:100%;width:auto;display:block;mix-blend-mode:screen}
+.motivo{position:absolute;right:9cqw;top:50%;transform:translateY(-50%);width:21cqw;height:auto;pointer-events:none}
+.lamina.interior .motivo,.lamina.cierre .motivo{top:auto;transform:none;right:5cqw;bottom:5cqh;width:5.5cqw}
+.lamina .estados{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2cqw;list-style:none;padding:0;max-width:none;counter-reset:est}
+.estados li{counter-increment:est;background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:1.4cqw;padding:1.6cqw 1.3cqw;font-size:1.45cqw;line-height:1.35;color:var(--acero)}
+.estados li::before{content:counter(est);display:block;font-size:2.6cqw;font-weight:700;color:var(--acento-oscuro);line-height:1}
+.estados li b{display:block;color:var(--marino);font-size:1.7cqw;margin:.6cqw 0 .4cqw}
+.estados li:last-child{background:var(--marino);border-color:var(--marino);color:var(--niebla)}
+.estados li:last-child b{color:#fff}
+.estados li:last-child::before{color:#6fcbf3}
+.codigo-g{font-size:5.4cqw;font-weight:700;letter-spacing:.06em;font-variant-numeric:tabular-nums;color:var(--marino);background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:1.4cqw;padding:1.4cqw 2.4cqw;align-self:flex-start}
+.entrada{display:grid;grid-template-columns:auto 1fr;gap:5cqw;align-items:center}
+.entrada .qr{width:30cqw;height:30cqw;border:1px solid var(--niebla);border-radius:1.4cqw}
+.entrada .dir{font-size:1.75cqw;font-weight:600;color:var(--acento-oscuro);word-break:break-all;margin:1cqh 0 2cqh}
+.pie-l{position:absolute;left:6cqw;bottom:4.2cqh;font-size:1.15cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--acero);font-weight:600}
+.mandos{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.mandos .cuenta{font-size:14px;color:var(--acero);font-variant-numeric:tabular-nums;min-width:56px;text-align:center}
+.mandos .derecha{margin-left:auto}
+
+/* resolución adjunta */
+.resol{border-top:1px solid var(--borde-suave);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.resol .acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type="file"]{border-radius:14px;padding:10px 14px;font-size:14px}
+dialog.ancho{max-width:980px}
+.visor{display:flex;flex-direction:column}
+.visor .cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--borde-suave)}
+.visor .cab b{font-size:15px;word-break:break-all}
+.visor .cab div{display:flex;gap:8px}
+.visor iframe{width:100%;height:74vh;border:0;background:var(--escarcha)}
+a.btn{text-decoration:none}
+
+/* ventana */
+dialog{border:0;border-radius:20px;padding:0;max-width:540px;width:calc(100% - 32px);margin:auto;box-shadow:0 30px 80px rgba(22,33,54,.35);color:var(--marino)}
+dialog::backdrop{background:rgba(22,33,54,.55)}
+dialog form{padding:28px}
+dialog h2{font-size:22px;margin-bottom:6px}
+dialog label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+
+.clave-caja{position:relative}
+.clave-caja input{padding-right:96px}
+.clave-caja button{position:absolute;right:6px;top:50%;transform:translateY(-50%);font:inherit;font-size:14px;font-weight:600;color:var(--enlace);background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:10px;padding:6px 12px;cursor:pointer;min-width:78px}
+
+/* al editar una publicación no se piden fotos ni lista: eso se cambia en el detalle */
+form.editando .solo-nuevo{display:none!important}
+
+/* modalidad del lote: completo o por partes */
+.modalidad{display:grid;grid-template-columns:1fr 1fr;gap:12px;border:0}
+.modalidad legend{font-weight:600;font-size:14px;margin:16px 0 6px;padding:0}
+.modalidad label{display:block;margin:0;border:1px solid var(--niebla);border-radius:14px;padding:14px 16px;cursor:pointer;font-weight:400}
+.modalidad label b{display:block;font-size:15px;font-weight:600;color:var(--marino)}
+.modalidad label small{font-size:13px;color:var(--acero)}
+.modalidad label:has(input:checked){border:2px solid var(--acento-oscuro);background:var(--escarcha);padding:13px 15px}
+.modalidad input{position:absolute;opacity:0;width:1px;height:1px}
+.modalidad label:has(input:focus-visible){outline:3px solid var(--enlace);outline-offset:2px}
+.modo{display:inline-block;font-size:12px;font-weight:600;border-radius:40px;padding:3px 12px;border:1px solid var(--niebla);color:var(--pizarra);background:var(--blanco)}
+.modo.parcial{border-color:transparent;background:#e6eff8;color:var(--enlace)}
+
+/* formulario de publicar: fotos elegidas y archivo de la lista de códigos */
+.hoja label.foto.caja{display:grid;place-items:center;height:120px;margin:0}
+.foto.caja > span{display:block;text-align:center;padding:0 18px}
+.fotos-elegidas{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:12px}
+.fotos-elegidas:empty{display:none}
+.mini-f{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--borde-suave);background:var(--escarcha)}
+.mini-f img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-f span{position:absolute;left:6px;top:6px;min-width:22px;text-align:center;font-size:12px;font-weight:700;background:rgba(22,33,54,.82);color:#fff;border-radius:40px;padding:1px 6px}
+.mini-f button{position:absolute;left:0;right:0;bottom:0;font:inherit;font-size:12px;font-weight:600;border:0;background:rgba(22,33,54,.82);color:#fff;padding:4px 0;cursor:pointer}
+.cuenta-fotos{font-size:14px;font-weight:600;margin-top:10px;color:var(--ambar)}
+.cuenta-fotos.completo{color:var(--verde)}
+.archivo-caja{display:flex!important;align-items:center;gap:14px;margin:0!important;border:1px dashed var(--niebla);border-radius:14px;padding:14px 18px;cursor:pointer;background:var(--blanco);transition:background-color .15s ease-out,border-color .15s ease-out}
+.archivo-caja:hover{background:var(--escarcha);border-color:var(--enlace)}
+.archivo-caja.con-archivo{border-style:solid;border-color:var(--verde);background:var(--verde-fondo)}
+.archivo-caja .tipo{flex:none;font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--verde);border-radius:8px;padding:8px 10px}
+.archivo-caja .txt{display:flex;flex-direction:column;min-width:0;font-weight:400}
+.archivo-caja .txt b{font-size:15px;font-weight:600;color:var(--marino);overflow-wrap:anywhere}
+.archivo-caja .txt small{font-size:13px;color:var(--acero)}
+.archivo-caja .accion-a{margin-left:auto;flex:none;font-size:14px;font-weight:600;color:var(--enlace)}
+
+/* ficha de detalle de un bien: galería foto por foto, lista de códigos y consulta previa */
+.bien .foto{cursor:pointer;position:relative}
+.cuenta-f{position:absolute;right:10px;bottom:10px;background:rgba(22,33,54,.82);color:#fff;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;border-radius:40px;padding:3px 10px}
+#dlg-bien{max-height:calc(100vh - 32px);overflow:auto}
+#detalle{padding:24px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+.gal-principal{position:relative;aspect-ratio:4/3;background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:14px;overflow:hidden;display:grid;place-items:center;color:var(--acero);font-size:13px;font-weight:600;letter-spacing:.125em;text-transform:uppercase}
+.gal-principal img{width:100%;height:100%;object-fit:contain;display:block}
+.gal-flecha{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(22,33,54,.78);color:#fff;font:inherit;font-size:26px;line-height:1;cursor:pointer}
+.gal-flecha.izq{left:10px}
+.gal-flecha.der{right:10px}
+.gal-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--acero);margin:8px 2px}
+.gal-tira{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.gal-tira button{flex:none;width:72px;height:54px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;cursor:pointer;background:var(--escarcha)}
+.gal-tira button.activa{border-color:var(--acento-oscuro)}
+.gal-tira img{width:100%;height:100%;object-fit:cover;display:block}
+.det-info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.det-info h3{font-size:22px;line-height:1.25}
+.det-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.det-herr{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.articulos{list-style:none;max-height:300px;overflow:auto;margin-top:8px;border:1px solid var(--borde-suave);border-radius:14px}
+.articulos li{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:10px;padding:7px 12px;font-size:14px;border-bottom:1px solid var(--borde-suave)}
+.articulos li:last-child{border-bottom:0}
+.articulos li.activo{background:var(--escarcha)}
+.articulos .n{color:var(--acero);font-variant-numeric:tabular-nums}
+.articulos b{font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.articulos .fantasma{font-size:13px;padding:0}
+.det-consulta{grid-column:1/-1;border-top:1px solid var(--borde-suave);padding-top:16px}
+.det-consulta h4{font-size:17px;margin:12px 0 4px}
+
+/* mensajes privados dentro de cada solicitud */
+details.hilo{border-top:1px solid var(--borde-suave);padding-top:14px}
+details.hilo summary{cursor:pointer;font-size:13px;font-weight:600;letter-spacing:.125em;text-transform:uppercase;color:var(--acero)}
+details.hilo summary .toca{display:inline-block;margin-left:10px;font-size:12px;letter-spacing:0;text-transform:none;font-weight:600;background:var(--ambar-fondo);color:var(--ambar);border-radius:40px;padding:1px 10px}
+.mensajes{list-style:none;display:flex;flex-direction:column;gap:8px;max-height:320px;overflow:auto;margin:12px 0;padding:2px}
+.mensajes li{align-self:flex-start;max-width:82%;background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:14px 14px 14px 4px;padding:8px 14px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mensajes li.mio{align-self:flex-end;background:var(--marino);border-color:var(--marino);color:#fff;border-radius:14px 14px 4px 14px}
+.mensajes .de{display:block;font-size:12px;color:var(--acero);margin-bottom:2px}
+.mensajes li.mio .de{color:var(--niebla)}
+.escribir{display:flex;gap:10px;align-items:flex-end;margin-top:10px}
+.escribir textarea{flex:1;min-width:0}
+.punto{display:inline-block;min-width:20px;margin-left:8px;font-size:12px;font-weight:700;line-height:1.5;background:#6fcbf3;color:#162136;border-radius:40px;padding:0 7px;text-align:center}
+.punto[hidden]{display:none}
+
+/* el administrador solo consulta */
+body.es-admin [data-ir="publicar"]{display:none!important}
+
+/* pie */
+.pie{background:var(--marino);color:#fff;padding:48px 0}
+.pie .cont{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.pie p{color:var(--niebla);font-size:14px;max-width:60ch}
+.pie b{display:block;font-size:18px;margin-bottom:4px}
+.pie .btn{background:transparent;border:1px solid var(--acero);color:#fff}
+
+#mensaje{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--marino);color:#fff;padding:12px 22px;border-radius:40px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);z-index:60}
+#mensaje.ver{opacity:1}
+
+@media (max-width:860px){
+  .tres,.filtros,.par{grid-template-columns:1fr}
+  .heroe{padding:52px 0 0}
+  .cifras{margin-top:48px}
+  .cifras .cont{grid-template-columns:1fr 1fr}
+  .cifras .dato{padding:22px 16px;border-left:0;border-top:1px solid rgba(191,199,217,.22)}
+  .cifras .dato:first-child{padding-left:16px}
+  .cifras .dato:nth-child(-n+2){border-top:0}
+  .cifras b{font-size:26px}
+  .seccion{padding:52px 0}
+  .pasos{grid-template-columns:1fr 1fr}
+  .vistos{grid-template-columns:1fr}
+  .pestanas{grid-template-columns:1fr;gap:10px}
+  .modalidad{grid-template-columns:1fr}
+  #detalle{grid-template-columns:1fr;padding:16px;gap:18px}
+  .pestanas button{padding:16px 18px}
+  .pestanas .num{font-size:32px}
+  .pub{grid-template-columns:1fr}
+  .pub .mini{max-width:220px}
+  /* teléfono: la barra queda en una línea y el menú se despliega con el botón */
+  .nav .cont{min-height:68px;gap:12px;padding-top:10px;padding-bottom:10px}
+  .menu-btn{display:inline-flex}
+  .nav ul,.nav .publicar-nav{display:none}
+  .nav.abierta ul{display:flex;flex-direction:column;gap:4px;width:100%;margin:6px 0 0;padding-top:10px;border-top:1px solid rgba(191,199,217,.22)}
+  .nav.abierta ul button{display:block;width:100%;text-align:left;font-size:16px;padding:12px 16px;border-radius:12px}
+  .nav.abierta .publicar-nav{display:inline-flex;width:100%;margin-bottom:6px}
+  .marca img{height:44px}
+  .marca .nombre span{display:none}
+  .seccion h2{font-size:27px}
+  .hoja{padding:22px}
+}
+
+.escena{position:relative;width:min(210px,60%);aspect-ratio:1/1.3;margin:34px auto 0}
+.pasa{position:absolute;inset:0;opacity:0;animation:pasar 14.4s linear infinite;animation-delay:calc((var(--i) - 4)*3.6s - var(--t,0s))}
+.flota{position:absolute;inset:0 0 9% 0;animation:flotar 4.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s - var(--t,0s))}
+.flota svg{width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(22,33,54,.10))}
+.pasa .sombra{position:absolute;left:22%;right:22%;bottom:0;height:7%;border-radius:50%;background:radial-gradient(closest-side,rgba(22,33,54,.20),rgba(22,33,54,0));animation:sombra 4.2s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s - var(--t,0s))}
+@keyframes pasar{0%{opacity:0;transform:translateX(34%) scale(.9)}6%{opacity:1;transform:translateX(0) scale(1)}24.0%{opacity:1;transform:translateX(-4%) scale(1)}30.0%{opacity:0;transform:translateX(-38%) scale(.9)}100%{opacity:0;transform:translateX(-38%) scale(.9)}}
+@keyframes flotar{from{transform:translateY(-3.5%)}to{transform:translateY(2%)}}
+@keyframes sombra{from{transform:scale(.82);opacity:.7}to{transform:scale(1);opacity:1}}
+@media (min-width:981px){
+  .heroe{text-align:left}
+  .heroe>.cont{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:56px;grid-template-rows:auto auto auto 1fr;align-items:start}
+  .heroe>.cont>*{grid-column:1}
+  .heroe h1{margin:0;max-width:19ch;font-size:clamp(34px,3.5vw,46px)}
+  .heroe .busca{margin-left:0;width:100%;max-width:600px}
+  .heroe .enlaces{justify-content:flex-start}
+  .heroe .escena{grid-column:2;grid-row:1/span 4;align-self:center;width:min(330px,100%);margin:-10px 30px -34px auto}
+}
+@media (prefers-reduced-motion:reduce){.pasa,.flota,.pasa .sombra{animation:none}.pasa:first-of-type{opacity:1}}
+.cuad{border:1px solid var(--niebla);border-radius:14px;padding:16px;margin-top:10px;background:var(--escarcha)}
+.cuad-rueda{overflow-x:auto;border:1px solid var(--niebla);border-radius:12px;background:var(--blanco);margin-top:12px}
+.cuad table{border-collapse:collapse;width:100%;min-width:560px}
+.cuad.vehiculo table{min-width:1020px}
+.cuad th{font-size:12px;font-weight:600;text-align:left;padding:9px 10px;color:var(--acero);background:var(--escarcha);border-bottom:1px solid var(--niebla);white-space:nowrap}
+.cuad td{padding:0;border-bottom:1px solid var(--borde-suave);border-right:1px solid var(--borde-suave)}
+.cuad tr:last-child td{border-bottom:0}
+.cuad td:last-child{border-right:0}
+.cuad td input,.cuad td select{border:0;border-radius:0;padding:9px 10px;background:transparent;font-size:14px;width:100%;min-width:0}
+.cuad td input:focus-visible,.cuad td select:focus-visible{outline:2px solid var(--enlace);outline-offset:-2px}
+.cuad td.n{padding:0 10px;color:var(--acero);font-size:13px;text-align:right;width:40px;font-variant-numeric:tabular-nums;background:var(--escarcha)}
+.cuad td.q{width:1%}
+.cuad td.q button{border:0;background:transparent;cursor:pointer;color:var(--acero);padding:8px 12px;font:inherit;font-size:13px}
+.cuad td.q button:hover{color:var(--rojo)}
+.cuad-pie{display:flex;gap:18px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.cuad-pie .nota{margin:0 0 0 auto}
+button.archivo-caja{width:100%;font:inherit;text-align:left;border-style:solid}
+button.archivo-caja .tipo{background:var(--marino);min-width:40px;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:0;font-size:14px}
+.hoja label.foto.caja{margin-top:18px}
+.det-arts{grid-column:1/-1;border-top:1px solid var(--borde-suave);padding-top:16px;min-width:0}
+.arts-rueda{overflow:auto;max-height:340px;border:1px solid var(--borde-suave);border-radius:14px;margin-top:8px}
+.arts-t{border-collapse:collapse;width:100%;font-size:14px}
+.arts-t th{position:sticky;top:0;background:var(--escarcha);font-size:12px;font-weight:600;color:var(--acero);text-align:left;padding:8px 12px;white-space:nowrap}
+.arts-t td{padding:7px 12px;border-top:1px solid var(--borde-suave);white-space:nowrap}
+.arts-t td.num{text-align:right;font-variant-numeric:tabular-nums}
+.arts-t tr.activo td{background:var(--escarcha)}
+.arts-t .fantasma{font-size:13px;padding:0}
+.lados{display:inline-flex;border:1px solid var(--niebla);border-radius:40px;padding:4px;gap:4px;margin-bottom:16px;background:var(--blanco);max-width:100%}
+.lados button{font:inherit;border:0;background:transparent;border-radius:40px;padding:8px 18px;cursor:pointer;color:var(--pizarra);font-weight:600;font-size:14px}
+.lados button[aria-pressed="true"]{background:var(--marino);color:#fff}
+.lados button .toca{display:inline-block;margin-left:8px;font-size:12px;background:var(--ambar-fondo);color:var(--ambar);border-radius:40px;padding:0 8px}
+.convs{border:1px solid var(--niebla);border-radius:20px;overflow:hidden;background:var(--blanco);margin-bottom:20px}
+.conv{font:inherit;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--borde-suave);padding:16px 22px;cursor:pointer;display:grid;grid-template-columns:110px minmax(0,1fr) auto;column-gap:18px;row-gap:2px;align-items:baseline;color:var(--marino)}
+.conv:last-child{border-bottom:0}
+.conv:hover{background:var(--escarcha)}
+.conv .de-c{font-weight:700;grid-row:1/span 2;align-self:center;overflow-wrap:anywhere}
+.conv .asunto{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv .cuando{font-size:13px;color:var(--acero);white-space:nowrap;justify-self:end}
+.conv .ultimo{grid-column:2;font-size:14px;color:var(--acero);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.conv .cta{grid-column:3;justify-self:end;font-size:12px;font-weight:600;background:var(--ambar-fondo);color:var(--ambar);border-radius:40px;padding:1px 10px}
+.conv.nueva .ultimo{color:var(--marino);font-weight:600}
+.conv-cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mensajes li.aviso{align-self:center;max-width:94%;background:var(--ambar-fondo);border-color:transparent;color:var(--ambar);font-size:13px;border-radius:14px;text-align:center;padding:6px 14px}
+.mensajes li.aviso .de{color:var(--ambar);opacity:.8}
+@media (max-width:860px){
+  .cuad{padding:10px}
+  .cuad .archivo-caja{padding:12px;gap:10px}
+  .cuad .archivo-caja small{display:none}
+  .cuad-pie .nota{margin:0}
+  .conv{grid-template-columns:minmax(0,1fr) auto;padding:14px 16px}
+  .conv .de-c{grid-row:auto;grid-column:1}
+  .conv .asunto{grid-column:1/-1}
+  .conv .cuando{grid-row:1;grid-column:2}
+  .conv .ultimo{grid-column:1}
+  .conv .cta{grid-column:2}
+}
+/* barra superior: se compacta al bajar, el indicador se desliza entre secciones y el contador avisa con un pulso */
+.nav{transition:box-shadow .25s ease-out}
+.nav.compacta{box-shadow:0 8px 24px rgba(22,33,54,.28)}
+.nav .cont{transition:min-height .25s ease-out,padding .25s ease-out}
+.marca img{transition:height .25s ease-out}
+.marca b{transition:font-size .25s ease-out}
+.nav ul{position:relative}
+.nav ul .desliza{display:none}
+.punto.pulso{animation:pulso 1.1s ease-out 2}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(111,203,243,.75);transform:scale(1)}30%{transform:scale(1.22)}100%{box-shadow:0 0 0 12px rgba(111,203,243,0);transform:scale(1)}}
+@media (min-width:861px){
+  .marca .nombre span{display:block;max-height:20px;overflow:hidden;transition:max-height .25s ease-out,opacity .2s ease-out}
+  .nav.compacta .cont{min-height:62px;padding-top:6px;padding-bottom:6px}
+  .nav.compacta .marca img{height:42px}
+  .nav.compacta .marca b{font-size:20px}
+  .nav.compacta .marca .nombre span{max-height:0;opacity:0}
+  .nav ul .desliza{display:block;position:absolute;left:0;top:0;width:0;height:0;border-radius:40px;background:rgba(255,255,255,.14);pointer-events:none;opacity:0;transition:transform .32s cubic-bezier(.3,.8,.3,1),width .32s cubic-bezier(.3,.8,.3,1),opacity .2s ease-out}
+  .nav ul .desliza.visto{opacity:1}
+  .nav ul button{position:relative;z-index:1}
+  .nav ul button[aria-current="page"]{background:none}
+  .nav ul button[aria-current="page"]:hover{background:none}
+}
+@media (prefers-reduced-motion:reduce){.nav,.nav .cont,.marca img,.marca b,.marca .nombre span,.nav ul .desliza{transition:none}.punto.pulso{animation:none}}
+.sesion-nav{display:flex;align-items:center;gap:12px;padding-left:18px;border-left:1px solid rgba(191,199,217,.3)}
+.nav #sesion-texto{flex:none;font-size:14px;font-weight:600;color:#fff;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav #sesion-texto[hidden]{display:none}
+.nav #sesion-boton{background:transparent;color:#fff;border:1px solid rgba(191,199,217,.5)}
+.nav #sesion-boton:hover{background:rgba(255,255,255,.12)}
+.nav #sesion-boton.salir{border-color:transparent;color:var(--niebla);padding-left:8px;padding-right:8px}
+.nav #sesion-boton.salir:hover{color:#fff;background:transparent;text-decoration:underline}
+@media (max-width:860px){
+  .nav .sesion-nav{display:none}
+  .nav.abierta .sesion-nav{display:flex;width:100%;justify-content:space-between;padding:10px 0 4px;border-left:0;border-top:1px solid rgba(191,199,217,.22)}
+  .nav.abierta #sesion-boton{border:1px solid rgba(191,199,217,.5);color:#fff;padding:9px 18px;margin-left:auto}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="cont">
+    <button class="marca" data-ir="inicio"><img src="MINFIN.png" alt="Ministerio de Finanzas Públicas, Gobierno de la República de Guatemala" onerror="this.remove()"><span class="nombre"><b>SIBE</b><span>Sistema de Intercambio de Bienes del Estado</span></span></button>
+    <button class="menu-btn" type="button" id="menu-btn" aria-expanded="false" aria-controls="menu-lista"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>Menú</button>
+    <ul id="menu-lista">
+      <li><button data-ir="inicio" aria-current="page">Inicio</button></li>
+      <li><button data-ir="bienes">Bienes</button></li>
+      <li><button data-ir="traslados">Mi institución<span class="punto" id="nav-mensajes" hidden></span></button></li>
+      <li class="desliza" id="nav-desliza" aria-hidden="true"></li>
+    </ul>
+    <button class="btn chico publicar-nav" data-ir="publicar">Publicar un bien</button>
+    <div class="sesion-nav"><span id="sesion-texto" hidden></span><button class="btn chico" type="button" id="sesion-boton"></button></div>
+  </div>
+</nav>
+
+
+<main>
+  <div data-vista="inicio">
+    <header class="heroe">
+      <div class="cont">
+        <h1>Antes de realizar procesos de adquisición pública de bienes muebles, revise lo que el Estado <em>ya tiene</em></h1>
+        <form class="busca" id="busca-heroe" role="search">
+          <input id="h-texto" type="search" placeholder="Buscar un bien, o escriba un número de gestión" aria-label="Buscar bienes disponibles">
+          <button class="btn chico" type="submit">Buscar</button>
+        </form>
+        <div class="enlaces">
+          <button class="fantasma" data-ir="publicar">Publicar un bien <span aria-hidden="true">→</span></button>
+          <button class="fantasma" data-ir="rastrear">Rastrear una gestión <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="escena" aria-hidden="true"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="mb-t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f6f8fb"/></linearGradient><linearGradient id="mb-d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#e3e8ef"/></linearGradient><linearGradient id="mb-i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dde3ec"/><stop offset="1" stop-color="#cfd6e1"/></linearGradient></defs></svg><div class="pasa" style="--i:0"><div class="flota"><svg viewBox="0 0 329 393" stroke-linejoin="round"><path d="M87.8 315.8 L200.6 380.9 L200.6 374.7 L87.8 309.6Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M240.9 357.6 L200.6 380.9 L200.6 374.7 L240.9 351.5Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M128.1 286.4 L240.9 351.5 L200.6 374.7 L87.8 309.6Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M125.4 294.1 L238.2 359.2 L238.2 83.3 L125.4 18.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M240.9 357.6 L238.2 359.2 L238.2 83.3 L240.9 81.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M128.1 16.6 L240.9 81.8 L238.2 83.3 L125.4 18.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M87.8 315.8 L91.9 318.1 L91.9 42.2 L87.8 39.9Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M132.1 294.9 L91.9 318.1 L91.9 42.2 L132.1 19.0Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M128.1 16.6 L132.1 19.0 L91.9 42.2 L87.8 39.9Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M102.6 313.5 L141.5 336.0 L141.5 283.2 L102.6 260.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M171.1 318.9 L141.5 336.0 L141.5 283.2 L171.1 266.2Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M132.1 243.7 L171.1 266.2 L141.5 283.2 L102.6 260.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M145.6 338.3 L189.9 363.9 L189.9 332.9 L145.6 307.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M219.4 346.8 L189.9 363.9 L189.9 332.9 L219.4 315.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M175.1 290.2 L219.4 315.8 L189.9 332.9 L145.6 307.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M91.9 248.4 L196.6 308.8 L196.6 304.2 L91.9 243.7Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M234.2 287.1 L196.6 308.8 L196.6 304.2 L234.2 282.5Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M129.5 222.0 L234.2 282.5 L196.6 304.2 L91.9 243.7Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M101.3 244.5 L109.3 249.2 L109.3 199.6 L101.3 194.9Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M138.8 232.1 L109.3 249.2 L109.3 199.6 L138.8 182.5Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M130.8 177.9 L138.8 182.5 L109.3 199.6 L101.3 194.9Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M103.1 219.2 L107.4 221.7 L107.4 206.2 L103.1 203.7Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M112.0 250.7 L120.1 255.4 L120.1 202.7 L112.0 198.0Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M149.6 238.3 L120.1 255.4 L120.1 202.7 L149.6 185.6Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M141.5 180.9 L149.6 185.6 L120.1 202.7 L112.0 198.0Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M113.9 222.3 L118.2 224.8 L118.2 209.3 L113.9 206.8Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M122.7 256.9 L130.8 261.6 L130.8 211.9 L122.7 207.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M160.3 244.5 L130.8 261.6 L130.8 211.9 L160.3 194.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M152.3 190.2 L160.3 194.9 L130.8 211.9 L122.7 207.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M124.6 231.6 L128.9 234.1 L128.9 218.6 L124.6 216.1Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M133.5 263.1 L141.5 267.8 L141.5 221.2 L133.5 216.6Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M171.1 250.7 L141.5 267.8 L141.5 221.2 L171.1 204.2Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M163.0 199.6 L171.1 204.2 L141.5 221.2 L133.5 216.6Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M135.4 240.9 L139.7 243.4 L139.7 227.9 L135.4 225.4Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M161.7 279.4 L189.9 295.6 L189.9 274.0 L161.7 257.7Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M219.4 278.6 L189.9 295.6 L189.9 274.0 L219.4 256.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M191.2 240.6 L219.4 256.9 L189.9 274.0 L161.7 257.7Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M91.9 180.2 L196.6 240.6 L196.6 236.0 L91.9 175.5Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M234.2 218.9 L196.6 240.6 L196.6 236.0 L234.2 214.3Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M129.5 153.8 L234.2 214.3 L196.6 236.0 L91.9 175.5Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M102.6 177.1 L110.7 181.7 L110.7 130.6 L102.6 125.9Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M140.2 164.7 L110.7 181.7 L110.7 130.6 L140.2 113.5Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M132.1 108.9 L140.2 113.5 L110.7 130.6 L102.6 125.9Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M104.5 150.3 L108.8 152.7 L108.8 137.2 L104.5 134.8Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M113.3 183.3 L121.4 187.9 L121.4 136.8 L113.3 132.1Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M150.9 170.9 L121.4 187.9 L121.4 136.8 L150.9 119.7Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M142.9 115.1 L150.9 119.7 L121.4 136.8 L113.3 132.1Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M115.2 156.5 L119.5 158.9 L119.5 143.4 L115.2 141.0Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M124.1 189.5 L132.1 194.1 L132.1 146.1 L124.1 141.4Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M161.7 177.1 L132.1 194.1 L132.1 146.1 L161.7 129.0Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M153.6 124.4 L161.7 129.0 L132.1 146.1 L124.1 141.4Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M126.0 165.8 L130.3 168.2 L130.3 152.7 L126.0 150.3Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M150.9 205.0 L159.0 209.6 L159.0 158.5 L150.9 153.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M188.5 192.6 L159.0 209.6 L159.0 158.5 L188.5 141.4Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M180.5 136.8 L188.5 141.4 L159.0 158.5 L150.9 153.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M152.8 178.2 L157.1 180.6 L157.1 165.1 L152.8 162.7Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M161.7 211.2 L169.7 215.8 L169.7 164.7 L161.7 160.0Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M199.3 198.8 L169.7 215.8 L169.7 164.7 L199.3 147.6Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M191.2 143.0 L199.3 147.6 L169.7 164.7 L161.7 160.0Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M163.5 184.4 L167.8 186.8 L167.8 171.3 L163.5 168.9Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M172.4 217.4 L180.5 222.0 L180.5 175.5 L172.4 170.9Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M210.0 205.0 L180.5 222.0 L180.5 175.5 L210.0 158.5Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M201.9 153.8 L210.0 158.5 L180.5 175.5 L172.4 170.9Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M174.3 195.2 L178.6 197.7 L178.6 182.2 L174.3 179.7Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M91.9 112.0 L196.6 172.4 L196.6 167.8 L91.9 107.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M234.2 150.7 L196.6 172.4 L196.6 167.8 L234.2 146.1Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M129.5 85.6 L234.2 146.1 L196.6 167.8 L91.9 107.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M105.3 110.4 L138.8 129.8 L138.8 111.2 L105.3 91.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M168.4 112.8 L138.8 129.8 L138.8 111.2 L168.4 94.2Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M134.8 74.8 L168.4 94.2 L138.8 111.2 L105.3 91.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M105.3 91.8 L138.8 111.2 L138.8 94.2 L105.3 74.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M168.4 94.2 L138.8 111.2 L138.8 94.2 L168.4 77.1Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M134.8 57.7 L168.4 77.1 L138.8 94.2 L105.3 74.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M156.3 139.9 L164.4 144.5 L164.4 94.9 L156.3 90.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M193.9 127.5 L164.4 144.5 L164.4 94.9 L193.9 77.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M185.8 73.2 L193.9 77.9 L164.4 94.9 L156.3 90.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M158.2 114.6 L162.5 117.1 L162.5 101.6 L158.2 99.1Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M167.0 146.1 L175.1 150.7 L175.1 101.1 L167.0 96.5Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M204.6 133.7 L175.1 150.7 L175.1 101.1 L204.6 84.1Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M196.6 79.4 L204.6 84.1 L175.1 101.1 L167.0 96.5Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M168.9 120.8 L173.2 123.3 L173.2 107.8 L168.9 105.3Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M177.8 152.3 L185.8 156.9 L185.8 110.4 L177.8 105.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M215.4 139.9 L185.8 156.9 L185.8 110.4 L215.4 93.4Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M207.3 88.7 L215.4 93.4 L185.8 110.4 L177.8 105.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M179.7 130.1 L183.9 132.6 L183.9 117.1 L179.7 114.6Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M196.6 378.6 L200.6 380.9 L200.6 105.0 L196.6 102.7Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M240.9 357.6 L200.6 380.9 L200.6 105.0 L240.9 81.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M236.8 79.4 L240.9 81.8 L200.6 105.0 L196.6 102.7Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M87.8 39.9 L200.6 105.0 L200.6 100.3 L87.8 35.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M240.9 81.8 L200.6 105.0 L200.6 100.3 L240.9 77.1Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M128.1 12.0 L240.9 77.1 L200.6 100.3 L87.8 35.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/></svg></div><i class="sombra"></i></div><div class="pasa" style="--i:1"><div class="flota"><svg viewBox="0 0 329 393" stroke-linejoin="round"><path d="M82.4 319.3 L153.1 360.1 L153.1 353.1 L82.4 312.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M246.3 306.3 L153.1 360.1 L153.1 353.1 L246.3 299.3Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M175.6 258.5 L246.3 299.3 L153.1 353.1 L82.4 312.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M82.4 312.3 L153.1 353.1 L153.1 127.4 L82.4 86.6Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M246.3 299.3 L153.1 353.1 L153.1 127.4 L246.3 73.6Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M175.6 32.8 L246.3 73.6 L153.1 127.4 L82.4 86.6Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M240.3 295.8 L159.1 342.7 L159.1 294.1 L240.3 247.2Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="1.1"/><path d="M186.2 294.1 L189.5 296.0 L189.5 291.5 L186.2 289.6Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M216.5 280.4 L189.5 296.0 L189.5 291.5 L216.5 275.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M213.2 274.0 L216.5 275.9 L189.5 291.5 L186.2 289.6Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M208.7 300.2 L190.7 310.6 L190.7 300.2 L208.7 289.8Z" fill="#f8fafc" stroke="#c3cbd8" stroke-width="0.9"/><path d="M240.3 241.2 L159.1 288.0 L159.1 239.4 L240.3 192.5Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="1.1"/><path d="M186.2 239.4 L189.5 241.3 L189.5 236.8 L186.2 234.9Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M216.5 225.7 L189.5 241.3 L189.5 236.8 L216.5 221.2Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M213.2 219.3 L216.5 221.2 L189.5 236.8 L186.2 234.9Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M208.7 245.5 L190.7 255.9 L190.7 245.5 L208.7 235.1Z" fill="#f8fafc" stroke="#c3cbd8" stroke-width="0.9"/><path d="M240.3 186.5 L159.1 233.3 L159.1 184.7 L240.3 137.9Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="1.1"/><path d="M186.2 184.7 L189.5 186.6 L189.5 182.1 L186.2 180.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M216.5 171.0 L189.5 186.6 L189.5 182.1 L216.5 166.5Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M213.2 164.6 L216.5 166.5 L189.5 182.1 L186.2 180.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M208.7 190.8 L190.7 201.2 L190.7 190.8 L208.7 180.4Z" fill="#f8fafc" stroke="#c3cbd8" stroke-width="0.9"/><path d="M240.3 131.8 L159.1 178.7 L159.1 130.0 L240.3 83.2Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="1.1"/><path d="M186.2 130.0 L189.5 132.0 L189.5 127.4 L186.2 125.5Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M216.5 116.3 L189.5 132.0 L189.5 127.4 L216.5 111.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M213.2 109.9 L216.5 111.8 L189.5 127.4 L186.2 125.5Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M208.7 136.1 L190.7 146.5 L190.7 136.1 L208.7 125.7Z" fill="#f8fafc" stroke="#c3cbd8" stroke-width="0.9"/></svg></div><i class="sombra"></i></div><div class="pasa" style="--i:2"><div class="flota"><svg viewBox="0 0 329 393" stroke-linejoin="round"><path d="M42.9 241.0 L48.2 244.1 L48.2 134.1 L42.9 131.0Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M128.8 197.6 L48.2 244.1 L48.2 134.1 L128.8 87.6Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M123.4 84.5 L128.8 87.6 L48.2 134.1 L42.9 131.0Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M169.0 313.9 L225.4 346.4 L225.4 236.4 L169.0 203.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M306.0 299.9 L225.4 346.4 L225.4 236.4 L306.0 189.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M249.6 157.3 L306.0 189.9 L225.4 236.4 L169.0 203.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M173.1 308.4 L221.4 336.3 L221.4 306.9 L173.1 279.0Z" fill="#dfe4ec" stroke="#c3cbd8" stroke-width="1"/><path d="M185.4 299.8 L204.2 310.6 L204.2 307.2 L185.4 296.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M206.6 309.2 L204.2 310.6 L204.2 307.2 L206.6 305.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M187.8 295.0 L206.6 305.8 L204.2 307.2 L185.4 296.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M173.1 274.3 L221.4 302.2 L221.4 272.8 L173.1 244.9Z" fill="#dfe4ec" stroke="#c3cbd8" stroke-width="1"/><path d="M185.4 265.7 L204.2 276.5 L204.2 273.1 L185.4 262.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M206.6 275.1 L204.2 276.5 L204.2 273.1 L206.6 271.7Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M187.8 260.9 L206.6 271.7 L204.2 273.1 L185.4 262.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M173.1 240.2 L221.4 268.1 L221.4 238.7 L173.1 210.8Z" fill="#dfe4ec" stroke="#c3cbd8" stroke-width="1"/><path d="M185.4 231.6 L204.2 242.4 L204.2 239.0 L185.4 228.1Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M206.6 241.0 L204.2 242.4 L204.2 239.0 L206.6 237.6Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M187.8 226.8 L206.6 237.6 L204.2 239.0 L185.4 228.1Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M34.8 132.5 L225.4 242.6 L225.4 236.4 L34.8 126.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M316.7 189.9 L225.4 242.6 L225.4 236.4 L316.7 183.7Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M126.1 73.6 L316.7 183.7 L225.4 236.4 L34.8 126.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M152.9 138.7 L187.8 158.9 L187.8 156.4 L152.9 136.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M209.3 146.5 L187.8 158.9 L187.8 156.4 L209.3 144.0Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M174.4 123.8 L209.3 144.0 L187.8 156.4 L152.9 136.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M175.1 139.7 L181.8 143.6 L181.8 120.3 L175.1 116.5Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M187.2 140.5 L181.8 143.6 L181.8 120.3 L187.2 117.2Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M180.5 113.4 L187.2 117.2 L181.8 120.3 L175.1 116.5Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M144.9 100.0 L217.4 141.8 L217.4 90.7 L144.9 48.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M221.4 139.5 L217.4 141.8 L217.4 90.7 L221.4 88.3Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M148.9 46.5 L221.4 88.3 L217.4 90.7 L144.9 48.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M148.2 98.0 L214.0 136.0 L214.0 92.6 L148.2 54.6Z" fill="#d3dae5" stroke="#c6cedb" stroke-width="1"/><path d="M111.3 153.4 L162.3 182.9 L162.3 180.4 L111.3 151.0Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M179.8 172.8 L162.3 182.9 L162.3 180.4 L179.8 170.3Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M128.8 140.9 L179.8 170.3 L162.3 180.4 L111.3 151.0Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M128.8 144.0 L174.4 170.3 L162.3 177.3 L116.7 151.0Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M205.3 189.1 L237.5 207.7 L237.5 199.9 L205.3 181.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M279.1 183.7 L237.5 207.7 L237.5 199.9 L279.1 175.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M246.9 157.3 L279.1 175.9 L237.5 199.9 L205.3 181.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M205.3 184.4 L237.5 203.0 L237.5 199.9 L205.3 181.3Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M279.1 179.0 L237.5 203.0 L237.5 199.9 L279.1 175.9Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M246.9 157.3 L279.1 175.9 L237.5 199.9 L205.3 181.3Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M42.9 303.0 L96.6 334.0 L96.6 329.4 L42.9 298.4Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M107.3 327.8 L96.6 334.0 L96.6 329.4 L107.3 323.2Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M53.6 292.2 L107.3 323.2 L96.6 329.4 L42.9 298.4Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M42.9 327.8 L53.6 334.0 L53.6 329.4 L42.9 323.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M107.3 303.0 L53.6 334.0 L53.6 329.4 L107.3 298.4Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M96.6 292.2 L107.3 298.4 L53.6 329.4 L42.9 323.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M67.0 310.8 L75.1 315.4 L75.1 258.1 L67.0 253.4Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M83.1 310.8 L75.1 315.4 L75.1 258.1 L83.1 253.4Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M75.1 248.8 L83.1 253.4 L75.1 258.1 L67.0 253.4Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M14.7 252.6 L76.4 288.3 L76.4 275.9 L14.7 240.2Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M135.5 254.2 L76.4 288.3 L76.4 275.9 L135.5 241.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M73.7 206.1 L135.5 241.8 L76.4 275.9 L14.7 240.2Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M38.8 263.5 L46.9 268.1 L46.9 249.5 L38.8 244.9Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M52.3 265.0 L46.9 268.1 L46.9 249.5 L52.3 246.4Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M44.2 241.8 L52.3 246.4 L46.9 249.5 L38.8 244.9Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M12.0 234.0 L71.1 268.1 L71.1 199.9 L12.0 165.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M79.1 263.5 L71.1 268.1 L71.1 199.9 L79.1 195.3Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M20.1 161.2 L79.1 195.3 L71.1 199.9 L12.0 165.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/></svg></div><i class="sombra"></i></div><div class="pasa" style="--i:3"><div class="flota"><svg viewBox="0 0 329 393" stroke-linejoin="round"><path d="M63.1 219.5 L168.2 280.2 L168.2 203.8 L63.1 143.1Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M250.0 233.0 L168.2 280.2 L168.2 203.8 L250.0 156.6Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M144.9 95.9 L250.0 156.6 L168.2 203.8 L63.1 143.1Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M190.6 122.3 L204.3 130.1 L122.5 177.3 L108.9 169.5Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M224.7 198.1 L193.5 216.1 L193.5 198.1 L224.7 180.2Z" fill="#f8fafc" stroke="#c3cbd8" stroke-width="0.9"/><path d="M80.7 144.2 L158.5 189.1 L158.5 130.7 L80.7 85.8Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M220.8 153.2 L158.5 189.1 L158.5 130.7 L220.8 94.8Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M142.9 49.8 L220.8 94.8 L158.5 130.7 L80.7 85.8Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M176.0 68.9 L187.7 75.6 L125.4 111.6 L113.7 104.9Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/><path d="M203.3 129.6 L176.0 145.3 L176.0 129.6 L203.3 113.9Z" fill="#f8fafc" stroke="#c3cbd8" stroke-width="0.9"/><path d="M148.8 309.4 L207.2 343.1 L207.2 289.2 L148.8 255.4Z" fill="url(#mb-i)" stroke="#d7dde7" stroke-width="1.6"/><path d="M265.6 309.4 L207.2 343.1 L207.2 289.2 L265.6 255.4Z" fill="url(#mb-d)" stroke="#eaeef4" stroke-width="1.6"/><path d="M207.2 221.7 L265.6 255.4 L207.2 289.2 L148.8 255.4Z" fill="url(#mb-t)" stroke="#ffffff" stroke-width="1.6"/><path d="M232.5 236.3 L240.3 240.8 L181.9 274.6 L174.1 270.1Z" fill="#eef1f6" stroke="#c3cbd8" stroke-width="0.8"/></svg></div><i class="sombra"></i></div></div>
+      </div>
+      <div class="cifras" aria-label="Cifras">
+        <div class="cont">
+          <div class="dato"><b id="m-lotes">0</b><span>lotes disponibles</span></div>
+          <div class="dato"><b id="m-unidades">0</b><span>unidades</span></div>
+          <div class="dato"><b id="m-entregados">0</b><span>traslados culminados, y <span id="m-tramite" style="display:inline;color:#fff;font-weight:600">0</span> en trámite</span></div>
+          <div class="dato ahorro"><b id="m-ahorro">Q 0</b><span>ahorro estimado</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="seccion" style="padding-bottom:24px">
+      <div class="cont">
+        <h2>Cómo funciona</h2>
+        <div style="height:28px"></div>
+        <div class="tres">
+          <div class="tarjeta"><span class="ceja">Paso 1</span><h3>Publicar</h3><p>La entidad registra el bien que ya no usa: cantidad, estado, ubicación y valor.</p></div>
+          <div class="tarjeta"><span class="ceja">Paso 2</span><h3>Solicitar</h3><p>Otra entidad lo pide e indica para qué. La que ofrece acepta o rechaza.</p></div>
+          <div class="tarjeta"><span class="ceja">Paso 3</span><h3>Trasladar</h3><p>Cada entidad registra su paso. Se culmina con el visto bueno de las dos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="bienes">
+      <div class="cont">
+        <h2>Bienes disponibles</h2>
+        <div style="height:28px"></div>
+        <div class="filtros">
+          <input id="f-texto" type="search" placeholder="Nombre, característica o código SICOIN" aria-label="Buscar bienes">
+          <select id="f-categoria" aria-label="Renglón"></select>
+          <select id="f-entidad" aria-label="Entidad que ofrece"></select>
+          <select id="f-situacion" aria-label="Situación">
+            <option value="disponible">Solo disponibles</option>
+            <option value="">Todas las situaciones</option>
+          </select>
+        </div>
+        <p class="conteo" id="conteo"></p>
+        <div class="rejilla" id="lista-bienes"></div>
+      </div>
+    </section>
+    <section class="seccion presenta" id="presentacion" style="padding-top:0">
+      <div class="cont">
+        <div class="mazo" id="mazo" tabindex="0" aria-roledescription="presentación" aria-label="Presentación de SIBE">
+
+          <article class="lamina portada">
+            <span class="logo-p"><img src="MINFIN.png" alt="Ministerio de Finanzas Públicas" onerror="this.parentNode.remove()"></span>
+            <span class="kick">InnovaCon 2026</span>
+            <h3>SIBE</h3>
+            <p class="sub">Sistema de Intercambio de Bienes del Estado</p>
+            <div class="filete"></div>
+            <p class="tenue">Traslado de bienes muebles entre instituciones públicas.</p>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <article class="lamina interior" hidden>
+            <span class="kick">La idea</span>
+            <h3 style="font-size:3.3cqw;max-width:30ch">Antes de realizar procesos de adquisición pública de bienes muebles, revisar lo que el Estado ya tiene</h3>
+            <div class="filete"></div>
+            <ol>
+              <li>Una institución publica los bienes que ya no usa.</li>
+              <li>Otra institución los solicita en traslado.</li>
+              <li>Cada paso del traslado queda registrado.</li>
+            </ol>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <article class="lamina interior" hidden>
+            <span class="kick">Quién entra</span>
+            <h3>Cada institución con su usuario</h3>
+            <div class="filete"></div>
+            <ul>
+              <li><b>Sin ingresar:</b> ver los bienes disponibles y rastrear una gestión.</li>
+              <li><b>Con usuario:</b> publicar bienes, consultar, solicitarlos y registrar los pasos.</li>
+              <li>Cada institución registra solo los pasos que le corresponden.</li>
+            </ul>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <article class="lamina interior" hidden>
+            <span class="kick">Publicar</span>
+            <h3 style="font-size:3.6cqw;max-width:24ch">Individual o por lote, artículo por artículo</h3>
+            <div class="filete"></div>
+            <ul>
+              <li>Se indica si es un <b>bien mueble</b> o un <b>vehículo</b>, y si se publica <b>individual</b> o <b>por lote</b>.</li>
+              <li>En un lote, cada artículo lleva su código SICOIN, su estado y su precio. La cantidad se cuenta sola.</li>
+              <li>Una foto por cada unidad.</li>
+              <li>Quien publica decide si entrega solo el lote completo o acepta cantidades parciales.</li>
+            </ul>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <article class="lamina interior" hidden>
+            <span class="kick">Antes de solicitar</span>
+            <h3 style="font-size:3.6cqw">Consultar, solicitar y reservar</h3>
+            <div class="filete"></div>
+            <ul>
+              <li>Las dos instituciones pueden escribirse en privado antes de la solicitud.</li>
+              <li>Si la publicación cambia o quedan menos unidades, el aviso llega a esa conversación.</li>
+              <li>Al solicitar, las unidades quedan en reserva para la institución que las pidió.</li>
+              <li>Si el traslado no procede, se cancela indicando el motivo y las unidades vuelven a estar disponibles.</li>
+            </ul>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <article class="lamina" hidden>
+            <span class="kick">El traslado</span>
+            <h3>Cinco estados y dos vistos buenos</h3>
+            <div class="filete"></div>
+            <ol class="estados">
+              <li><b>Solicitud enviada</b>La registra la institución que pide.</li>
+              <li><b>Solicitud recibida</b>La marca la institución que entrega. También puede rechazarla.</li>
+              <li><b>Bien enviado</b>Lo registra quien entrega y adjunta la resolución.</li>
+              <li><b>Bien recibido</b>Lo registra quien recibe, con su código de inventario.</li>
+              <li><b>Traslado culminado</b>Cuando las dos instituciones dan su visto bueno.</li>
+            </ol>
+            <p class="tenue">Mientras el bien no se haya recibido, cualquiera de las dos instituciones puede cancelar la solicitud indicando el motivo.</p>
+          </article>
+
+          <article class="lamina interior" hidden>
+            <span class="kick">Seguimiento</span>
+            <h3>Cada solicitud tiene un número de gestión</h3>
+            <div class="filete"></div>
+            <div class="codigo-g">SIBE-2026-00054</div>
+            <p>Con ese número se consulta en qué paso va el traslado, sin ingresar.</p>
+            <p>Cada institución tiene además su panel: lo que le solicitaron, lo que solicitó, lo que publicó y sus consultas.</p>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <article class="lamina cierre" hidden>
+            <div class="entrada">
+              <svg viewBox="0 0 37 37" class="qr" role="img" aria-label="Código QR para abrir SIBE"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#162136" d="M2 2.5h7m1 0h1m1 0h1m2 0h2m9 0h1m1 0h7m-33 1h1m5 0h1m1 0h2m1 0h4m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m2 0h2m3 0h1m1 0h2m1 0h1m2 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m2 0h2m1 0h1m1 0h8m1 0h2m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m3 0h4m2 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m4 0h2m1 0h4m2 0h4m2 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-23 1h1m2 0h1m1 0h2m1 0h3m2 0h2m-25 1h1m2 0h6m2 0h1m2 0h1m1 0h2m4 0h1m1 0h2m2 0h1m1 0h3m-30 1h3m1 0h2m1 0h2m1 0h1m1 0h7m1 0h1m4 0h4m-32 1h2m1 0h2m1 0h2m1 0h2m1 0h2m1 0h2m3 0h1m1 0h2m1 0h1m2 0h5m-32 1h2m2 0h1m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m2 0h1m1 0h2m2 0h2m2 0h1m1 0h1m-31 1h2m1 0h3m1 0h3m1 0h1m3 0h4m1 0h3m1 0h2m-28 1h2m1 0h1m4 0h1m1 0h2m2 0h1m3 0h2m3 0h1m1 0h1m1 0h1m1 0h2m-31 1h1m4 0h4m1 0h3m1 0h2m2 0h2m1 0h2m3 0h1m1 0h1m1 0h1m-28 1h2m2 0h1m3 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m3 0h2m1 0h1m-29 1h1m1 0h4m1 0h2m2 0h1m7 0h1m1 0h5m-30 1h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m1 0h5m4 0h1m1 0h1m1 0h1m1 0h1m-33 1h1m4 0h2m1 0h1m1 0h1m2 0h7m3 0h2m2 0h1m1 0h2m1 0h1m-30 1h1m1 0h1m2 0h3m2 0h1m1 0h1m2 0h1m3 0h1m2 0h1m2 0h3m1 0h1m-33 1h3m3 0h2m2 0h3m2 0h2m1 0h2m1 0h1m2 0h1m2 0h1m1 0h1m-30 1h2m1 0h1m4 0h1m1 0h1m1 0h1m5 0h1m3 0h2m3 0h3m-30 1h1m4 0h2m3 0h1m1 0h1m5 0h1m1 0h5m3 0h1m2 0h2m-33 1h1m1 0h1m9 0h2m1 0h1m1 0h4m4 0h3m2 0h1m1 0h1m-33 1h2m1 0h5m4 0h3m5 0h1m1 0h7m3 0h1m-25 1h2m1 0h1m1 0h1m1 0h4m2 0h4m3 0h1m1 0h2m-32 1h7m1 0h3m1 0h4m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m1 0h2m2 0h1m1 0h1m2 0h3m3 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h4m1 0h10m2 0h2m-33 1h1m1 0h3m1 0h1m1 0h2m1 0h1m4 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h4m-33 1h1m1 0h3m1 0h1m3 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m2 0h2m-33 1h1m5 0h1m5 0h2m4 0h3m2 0h1m3 0h2m1 0h3m-33 1h7m1 0h4m1 0h5m4 0h3m1 0h3"/></svg>
+              <div>
+                <span class="kick">Prueba</span>
+                <h3>Ingrese a SIBE</h3>
+                <p class="dir">katun2052.gt/tablero/eventos/innovacon/MINFIN</p>
+                <ol>
+                  <li>Escanee el código o escriba la dirección.</li>
+                  <li>Pulse Ingresar.</li>
+                  <li>Use el usuario y la contraseña de su institución.</li>
+                </ol>
+              </div>
+            </div>
+            <svg class="motivo" viewBox="0 0 200 200" aria-hidden="true"><rect x="8" y="8" width="184" height="184" rx="46" fill="#162136"/><g fill="none" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><g stroke="#2fb3ec"><path d="M54 76 H142"/><path d="M120 53 L144 76 L120 99"/></g><g stroke="#ffffff"><path d="M146 126 H58"/><path d="M80 103 L56 126 L80 149"/></g></g></svg>
+          </article>
+
+          <span class="pie-l" id="mazo-pie"></span>
+        </div>
+        <div class="mandos">
+          <button class="btn chico linea" type="button" id="mazo-atras">Anterior</button>
+          <span class="cuenta" id="mazo-cuenta"></span>
+          <button class="btn chico" type="button" id="mazo-sigue">Siguiente</button>
+          <button class="btn chico linea derecha" type="button" id="mazo-pantalla">Pantalla completa</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="seccion" data-vista="publicar" hidden>
+    <div class="cont">
+      <span class="ceja">Publicar</span>
+      <h2 id="pub-titulo">Publicar un bien</h2>
+      <p class="intro">Se publica a nombre de <b id="pub-entidad"></b>.</p>
+      <form class="hoja" id="form-publicar">
+        <p class="nota" id="pub-nota-edicion" hidden>Aquí se corrigen los datos de la publicación. Las fotos se cambian desde el detalle del bien. Las instituciones con una solicitud abierta verán que la publicación se editó.</p>
+        <fieldset class="modalidad">
+          <legend>Qué se publica</legend>
+          <label><input type="radio" name="p-tipo" value="mueble" checked><b>Bien mueble</b><small>Mobiliario, equipo de oficina, de cómputo y similares.</small></label>
+          <label><input type="radio" name="p-tipo" value="vehiculo"><b>Vehículo</b><small>Con número de chasis, de motor y kilometraje.</small></label>
+        </fieldset>
+        <fieldset class="modalidad">
+          <legend>Cómo se publica</legend>
+          <label><input type="radio" name="p-forma" value="individual" checked><b>Individual</b><small>Un solo bien.</small></label>
+          <label><input type="radio" name="p-forma" value="lote"><b>Por lote</b><small>Varios bienes iguales; cada uno con su código, su estado y su precio.</small></label>
+        </fieldset>
+        <label for="p-nombre">Nombre del bien</label>
+        <input id="p-nombre" required maxlength="80" placeholder="Ejemplo: Escritorio secretarial de metal">
+        <label for="p-categoria">Renglón</label>
+        <select id="p-categoria" required></select>
+        <div class="par">
+          <div><label for="p-marca">Marca</label><input id="p-marca" maxlength="60" autocomplete="off"></div>
+          <div><label for="p-modelo">Modelo</label><input id="p-modelo" maxlength="60" autocomplete="off"></div>
+        </div>
+        <div class="par" id="p-uno"></div>
+        <div id="p-lote-caja" hidden>
+          <label id="p-cuad-etq">Artículos del lote</label>
+          <button class="archivo-caja" type="button" id="p-cuad-abre" aria-expanded="false" aria-controls="p-cuad">
+            <span class="tipo" id="p-cuad-n">0</span>
+            <span class="txt"><b id="p-cuad-txt"></b><small id="p-cuad-ayuda"></small></span>
+            <span class="accion-a" id="p-cuad-accion">Abrir</span>
+          </button>
+          <div class="cuad" id="p-cuad" hidden>
+            <label class="archivo-caja" for="p-lista" id="p-lista-caja">
+              <span class="tipo">XLSX</span>
+              <span class="txt"><b>Llenar los códigos desde Excel o CSV</b><small>Un código por fila. Se toma la columna titulada SICOIN o Código; si no hay título, la primera.</small></span>
+              <span class="accion-a">Examinar</span>
+            </label>
+            <input class="oculto" id="p-lista" type="file" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv">
+            <div class="cuad-rueda" id="p-cuad-tabla"></div>
+            <div class="cuad-pie">
+              <button class="fantasma" type="button" id="p-art-mas">Agregar una fila</button>
+              <button class="fantasma" type="button" id="p-art-mas5">Agregar cinco filas</button>
+              <span class="nota">La cantidad del lote es el número de filas llenas. También puede pegar filas copiadas de Excel.</span>
+            </div>
+          </div>
+        </div>
+        <fieldset class="modalidad" id="p-modalidad-caja">
+          <legend>Cómo se entrega el lote</legend>
+          <label><input type="radio" name="p-modalidad" value="completo" checked><b>Solo el lote completo</b><small>Quien lo solicite debe llevarse todas las unidades.</small></label>
+          <label><input type="radio" name="p-modalidad" value="parcial"><b>Se aceptan cantidades parciales</b><small>Quien lo solicite indica cuántas unidades quiere.</small></label>
+        </fieldset>
+        <label class="foto caja solo-nuevo" for="p-foto" id="p-foto-caja"><span>Agregar las fotos<small>Una foto por cada unidad. JPG o PNG; puede elegir varias a la vez o tomarlas una por una con la cámara.</small></span></label>
+        <input class="oculto" id="p-foto" type="file" accept="image/jpeg,image/png" multiple>
+        <div class="fotos-elegidas solo-nuevo" id="p-fotos-lista"></div>
+        <p class="cuenta-fotos solo-nuevo" id="p-foto-cuenta" role="status"></p>
+        <label for="p-ubicacion">Dónde está</label>
+        <input id="p-ubicacion" required maxlength="80" placeholder="Ejemplo: Bodega central, zona 1, Ciudad de Guatemala">
+        <label for="p-specs">Especificaciones</label>
+        <textarea id="p-specs" rows="3" maxlength="600" placeholder="Separadas por punto y coma. Ejemplo: Material: Metal; Gavetas: 3; Ancho: 120 cm"></textarea>
+        <label for="p-desc">Observaciones</label>
+        <textarea id="p-desc" rows="3" maxlength="300" placeholder="Marca, año, detalles del estado"></textarea>
+        <div class="botones">
+          <button class="btn linea" type="button" data-ir="bienes">Cancelar</button>
+          <button class="btn" type="submit" id="pub-enviar">Publicar bien</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="seccion" data-vista="traslados" hidden>
+    <div class="cont">
+      <span class="ceja" id="tras-ceja">Mi institución</span>
+      <h2 id="tras-entidad"></h2>
+      <form class="busca izq rastreo-panel" id="form-rastrear-panel" role="search">
+        <input id="gp-texto" type="search" autocomplete="off" placeholder="Rastrear una gestión por su número, por ejemplo SIBE-2026-00054" aria-label="Número de gestión">
+        <button class="btn chico" type="submit">Rastrear</button>
+      </form>
+      <div id="gp-resultado"></div>
+      <div class="pestanas" role="tablist">
+        <button role="tab" id="tab-nospidieron" data-tab="nospidieron"></button>
+        <button role="tab" id="tab-pedimos" data-tab="pedimos"></button>
+        <button role="tab" id="tab-publicamos" data-tab="publicamos"></button>
+        <button role="tab" id="tab-consultas" data-tab="consultas"></button>
+      </div>
+      <h3 class="sub-panel" id="tras-sub"></h3>
+      <div id="lista-traslados"></div>
+      <p class="nota">Cada paso lo registra la entidad a la que le corresponde. El traslado se culmina cuando las dos entidades dan su visto bueno.</p>
+    </div>
+  </section>
+  <section class="seccion" data-vista="rastrear" hidden>
+    <div class="cont">
+      <span class="ceja">Rastreo</span>
+      <h2>Rastrear una gestión</h2>
+      <div style="height:28px"></div>
+      <form class="busca izq" id="form-rastrear" role="search">
+        <input id="g-texto" type="search" autocomplete="off" placeholder="Número de gestión, por ejemplo SIBE-2026-00054" aria-label="Número de gestión">
+        <button class="btn chico" type="submit">Rastrear</button>
+      </form>
+      <div id="g-resultado"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <div><b>SIBE</b><p>Sistema de Intercambio de Bienes del Estado. Datos de ejemplo.</p></div>
+  </div>
+</footer>
+
+<dialog id="dlg-ingreso">
+  <form id="form-ingreso">
+    <span class="ceja">Ingreso</span>
+    <h2>Ingresar a SIBE</h2>
+    <p class="nota">Use el usuario y la contraseña de su institución.</p>
+    <label for="in-usuario">Usuario</label>
+    <input id="in-usuario" required maxlength="40" autocomplete="username" autocapitalize="none" spellcheck="false">
+    <label for="in-clave">Contraseña</label>
+    <div class="clave-caja">
+      <input id="in-clave" type="password" required maxlength="200" autocomplete="current-password" autocapitalize="none" spellcheck="false">
+      <button type="button" id="in-ver" aria-pressed="false" aria-controls="in-clave">Ver</button>
+    </div>
+    <p class="nota" id="in-error" role="alert" style="color:var(--rojo);margin-top:10px"></p>
+    <div class="botones">
+      <button class="btn chico linea" type="button" id="in-cancelar">Cancelar</button>
+      <button class="btn chico" type="submit" id="in-entrar">Ingresar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-solicitar">
+  <form method="dialog" id="form-solicitar">
+    <span class="ceja">Solicitud</span>
+    <h2>Solicitar traslado</h2>
+    <p class="nota" id="sol-resumen"></p>
+    <p class="nota" style="margin-top:8px">Al enviar la solicitud, las unidades que pida quedan en reserva para su institución: ninguna otra podrá solicitarlas mientras la solicitud siga abierta.</p>
+    <div id="sol-cantidad-caja">
+      <label for="sol-cantidad">¿Cuántas unidades solicita?</label>
+      <input id="sol-cantidad" type="number" min="1" step="1" inputmode="numeric">
+      <p class="nota" id="sol-cantidad-nota" style="margin-top:6px"></p>
+    </div>
+    <label for="sol-justificacion">¿Para qué lo necesita su entidad?</label>
+    <textarea id="sol-justificacion" rows="4" required maxlength="300" placeholder="Ejemplo: equipar la nueva oficina departamental de Quiché"></textarea>
+    <div class="botones">
+      <button class="btn chico linea" type="button" id="sol-cancelar">Cancelar</button>
+      <button class="btn chico" type="submit">Enviar solicitud</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-paso">
+  <form method="dialog" id="form-paso">
+    <span class="ceja" id="paso-ceja"></span>
+    <h2 id="paso-titulo"></h2>
+    <p class="nota" id="paso-texto"></p>
+    <div id="paso-inv-caja">
+      <label for="paso-inv" id="paso-inv-etq"></label>
+      <input id="paso-inv" maxlength="120" autocomplete="off" placeholder="Opcional">
+    </div>
+    <div id="paso-archivo-caja">
+      <label for="paso-archivo">Resolución de traslado (PDF)</label>
+      <input id="paso-archivo" type="file" accept="application/pdf,.pdf,image/jpeg,image/png">
+      <p class="nota" style="margin-top:6px">PDF o imagen, hasta 10 MB.</p>
+    </div>
+    <label for="paso-nota" id="paso-nota-etq">Nota</label>
+    <input id="paso-nota" maxlength="160" autocomplete="off" placeholder="Opcional: número de oficio, acta o quién lo registra">
+    <div class="botones">
+      <button class="btn chico linea" type="button" id="paso-cancelar">Cancelar</button>
+      <button class="btn chico" type="submit" id="paso-confirmar">Registrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-bien" class="ancho" aria-label="Detalle del bien">
+  <div id="detalle"></div>
+</dialog>
+
+<dialog id="dlg-archivo" class="ancho">
+  <div class="visor">
+    <div class="cab">
+      <b id="arch-nombre"></b>
+      <div><a class="btn chico linea" id="arch-descargar">Descargar</a><button class="btn chico" type="button" id="arch-cerrar">Cerrar</button></div>
+    </div>
+    <iframe id="arch-marco" title="Resolución de traslado"></iframe>
+  </div>
+</dialog>
+
+<div id="mensaje" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  // Los datos viven en el servidor. La página guarda una copia y la vuelve a pedir tras cada cambio.
+  var ENTIDADES = [];
+  var datos = { bienes: [], solicitudes: [], consultas: [], cifras: { lotes: 0, unidades: 0, tramite: 0, culminados: 0, ahorro: 0 } };
+  var editando = null;           // bien que se está editando en el formulario, o null si se publica uno nuevo
+  var abriendoEdicion = false;
+  var detalleBien = null;        // bien cuya ficha de detalle está abierta
+  var detalleFoto = 0;           // foto que se está viendo en la galería
+  var entidadActiva = null;      // institución de la sesión, o null si no se ha ingresado
+  var esAdmin = false;           // el administrador ve todas las solicitudes y no registra nada
+  var bienEnSolicitud = null;
+  var pestanaTraslados = "nospidieron";   // nospidieron, pedimos o publicamos
+  var pasoPendiente = null;
+  var destinoTrasIngreso = null;
+  var rastreo = { texto: "", solicitud: null, falta: false };
+  var huella = "";
+  var hilosAbiertos = {};        // solicitudes cuyo hilo de mensajes está desplegado
+  var borradores = {};           // mensaje a medio escribir por solicitud, para no perderlo al repintar
+  var marcando = {};
+  var detalleHilo = null;        // en el detalle de un bien propio, la consulta que está abierta
+  var consultasLado = null;      // recibidas o enviadas; null mientras no se elija
+  var consultaAbierta = null;    // { bienId, interesado } de la consulta que se está leyendo en Mi institución
+
+  function api(metodo, ruta, cuerpo, archivo) {
+    var op = { method: metodo, credentials: "same-origin", headers: { "X-SIBE": "1" } };
+    if (archivo) { op.headers["Content-Type"] = "application/octet-stream"; op.body = cuerpo; }
+    else if (cuerpo !== undefined) { op.headers["Content-Type"] = "application/json"; op.body = JSON.stringify(cuerpo); }
+    return fetch(ruta, op).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (d) {
+        if (!r.ok) { var e = new Error(d.error || "No se pudo completar la operación."); e.codigo = r.status; throw e; }
+        return d;
+      });
+    }, function () { throw new Error("No hay conexión con el servidor."); });
+  }
+
+  // Pide el estado al servidor y repinta solo si algo cambió.
+  function refrescar() {
+    return api("GET", "api/estado").then(function (d) {
+      var nueva = JSON.stringify(d);
+      if (nueva === huella) return;
+      huella = nueva;
+      if (!ENTIDADES.length) opciones($("f-entidad"), d.entidades, "Todas las entidades");
+      ENTIDADES = d.entidades;
+      entidadActiva = d.entidad;
+      esAdmin = !!d.admin;
+      document.body.classList.toggle("es-admin", esAdmin);
+      datos = { bienes: d.bienes, solicitudes: d.solicitudes, cifras: d.cifras, consultas: d.consultas || [] };
+      pintarTodo();
+      if (rastreo.texto) consultarRastreo();
+    });
+  }
+
+  function fallo(e) {
+    avisar(e.message);
+    huella = "";
+    refrescar().catch(function () {});
+  }
+
+  function pintarSesion() {
+    $("sesion-texto").textContent = entidadActiva ? sigla(entidadActiva) : "";
+    $("sesion-texto").title = entidadActiva ? "Sesión de " + entidadActiva : "";
+    $("sesion-texto").hidden = !entidadActiva;
+    $("sesion-boton").classList.toggle("salir", !!entidadActiva);
+    $("sesion-boton").textContent = entidadActiva ? "Salir" : "Ingresar";
+  }
+
+  function pedirIngreso(destino) {
+    destinoTrasIngreso = destino || null;
+    $("in-usuario").value = ""; $("in-clave").value = ""; $("in-error").textContent = "";
+    verClave(false);
+    $("dlg-ingreso").showModal();
+    $("in-usuario").focus();
+  }
+
+  // Renglones de gasto del grupo de maquinaria y equipo (bienes muebles)
+  var RENGLONES = {
+    321: "Maquinaria y equipo de producción",
+    322: "Mobiliario y equipo de oficina",
+    323: "Mobiliario y equipo médico-sanitario y de laboratorio",
+    324: "Equipo educacional, cultural y recreativo",
+    325: "Equipo de transporte",
+    326: "Equipo para comunicaciones",
+    327: "Maquinaria y equipo para la construcción",
+    328: "Equipo de cómputo",
+    329: "Otras maquinarias y equipos"
+  };
+  var CATEGORIAS = Object.keys(RENGLONES).map(function (r) { return r + " · " + RENGLONES[r]; });
+  function categoriaDe(renglon) { return renglon + " · " + RENGLONES[renglon]; }
+
+  var PASOS = ["Solicitud enviada", "Solicitud recibida", "Bien enviado", "Bien recibido", "Traslado culminado"];
+
+  function $(id) { return document.getElementById(id); }
+
+  function limpio(texto) {
+    return String(texto).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function norm(texto) {
+    return String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function palabras(texto) { return norm(texto).split(/\s+/).filter(Boolean); }
+
+  // "Ancho: 60 cm; Gavetas: 3;" -> lista. Muestra las primeras y deja el resto plegado.
+  function especificaciones(texto, visibles) {
+    var pares = String(texto || "").split(";").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!pares.length) return "";
+    function item(par) {
+      var i = par.indexOf(":");
+      return i === -1 ? "<li>" + limpio(par) + "</li>" : "<li><b>" + limpio(par.slice(0, i)) + ":</b> " + limpio(par.slice(i + 1).trim()) + "</li>";
+    }
+    var html = '<ul class="specs">' + pares.slice(0, visibles).map(item).join("") + "</ul>";
+    if (pares.length > visibles) {
+      html += '<details class="mas"><summary>Ver ' + (pares.length - visibles) + " especificaciones más</summary>" +
+        '<ul class="specs">' + pares.slice(visibles).map(item).join("") + "</ul></details>";
+    }
+    return html;
+  }
+
+  function quetzales(n) {
+    return "Q " + Number(n).toLocaleString("es-GT", { maximumFractionDigits: 0 });
+  }
+
+  function unidades(n) { return n + (n === 1 ? " unidad" : " unidades"); }
+
+  function disponiblesDe(b) { return typeof b.disponibles === "number" ? b.disponibles : (b.situacion === "disponible" ? b.cantidad : 0); }
+
+  // "10 unidades" o, si una parte ya se pidió o se trasladó, "10 unidades; quedan 2 disponibles".
+  function cantidadTexto(b) {
+    var libres = disponiblesDe(b);
+    return unidades(b.cantidad) + (libres > 0 && libres < b.cantidad ? (libres === 1 ? "; queda 1 disponible" : "; quedan " + libres + " disponibles") : "");
+  }
+
+  function modalidadHTML(b) {
+    return b.parcial
+      ? '<span class="modo parcial">Acepta cantidades parciales</span>'
+      : '<span class="modo">Solo el lote completo</span>';
+  }
+
+  // Unidades de una solicitud: "8 de 10 unidades" si es una parte del lote.
+  function unidadesSolicitud(s, b) {
+    var n = typeof s.cantidad === "number" ? s.cantidad : b.cantidad;
+    return n < b.cantidad ? n + " de " + unidades(b.cantidad) : unidades(n);
+  }
+  function valorSolicitud(s, b) { return b.valor * (typeof s.cantidad === "number" ? s.cantidad : b.cantidad); }
+
+  // "2026-11-24T11:05" -> "24 nov, 11:05"
+  function momentoCorto(m) {
+    var meses = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+    var p = String(m).split("T"), f = p[0].split("-");
+    return Number(f[2]) + " " + meses[Number(f[1]) - 1] + (p[1] ? ", " + p[1] : "");
+  }
+
+  function fechaLarga(iso) {
+    var p = iso.split("-");
+    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    return Number(p[2]) + " de " + meses[Number(p[1]) - 1] + " de " + p[0];
+  }
+
+  function hoy() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function sigla(entidad) {
+    var m = entidad.match(/\(([^)]+)\)\s*$/);
+    return m ? m[1] : entidad;
+  }
+
+  function bienPorId(id) {
+    return datos.bienes.find(function (b) { return b.id === id; });
+  }
+
+  function avisar(texto) {
+    var m = $("mensaje");
+    m.textContent = texto;
+    m.classList.add("ver");
+    clearTimeout(avisar.reloj);
+    avisar.reloj = setTimeout(function () { m.classList.remove("ver"); }, 3200);
+  }
+
+  function opciones(select, lista, primera) {
+    select.innerHTML = (primera ? '<option value="">' + limpio(primera) + "</option>" : "") +
+      lista.map(function (x) { return '<option value="' + limpio(x) + '">' + limpio(x) + "</option>"; }).join("");
+  }
+
+  function pintarCifras() {
+    var c = datos.cifras;
+    $("m-lotes").textContent = c.lotes;
+    $("m-unidades").textContent = c.unidades;
+    $("m-tramite").textContent = c.tramite;
+    $("m-entregados").textContent = c.culminados;
+    $("m-ahorro").textContent = quetzales(c.ahorro);
+  }
+
+  function pintarBienes() {
+    var texto = $("f-texto").value.trim();
+    var terminos = palabras(texto);
+    var cat = $("f-categoria").value;
+    var ent = $("f-entidad").value;
+    var sit = $("f-situacion").value;
+    var lista = datos.bienes.filter(function (b) {
+      if (cat && b.categoria !== cat) return false;
+      if (ent && b.entidad !== ent) return false;
+      if (sit && b.situacion !== sit) return false;
+      if (terminos.length) {
+        var hay = norm(b.nombre + " " + b.descripcion + " " + b.ubicacion + " " + b.entidad + " " + (b.caracteristicas || "") + " " + (b.codigoSicoin || "") + " " + (b.marca || "") + " " + (b.modelo || "") + " " +
+          (b.articulos || []).map(function (a) { return [a.codigo, a.serie, a.chasis, a.motor, a.color].filter(Boolean).join(" "); }).join(" "));
+        if (!terminos.every(function (p) { return hay.indexOf(p) !== -1; })) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+
+    $("conteo").textContent = "Se muestran " + lista.length + " de " + datos.bienes.length + " lotes publicados.";
+
+    if (!lista.length) {
+      $("lista-bienes").innerHTML = '<div class="vacio">Ningún lote publicado coincide con la búsqueda.</div>';
+      return;
+    }
+
+    var nombres = { disponible: "Disponible", reservado: "En reserva", trasladado: "Trasladado" };
+    $("lista-bienes").innerHTML = lista.map(function (b) {
+      var propio = b.entidad === entidadActiva;
+      var pie;
+      if (b.situacion === "reservado") pie = '<span class="nota">En reserva: otra institución ya lo solicitó. Si esa solicitud se cancela, vuelve a quedar disponible.</span>';
+      else if (b.situacion !== "disponible") pie = '<span class="nota">Ya fue trasladado.</span>';
+      else if (propio) pie = '<span class="nota">Lo publicó su entidad.</span>';
+      else if (esAdmin) pie = "";
+      else if (!entidadActiva) pie = '<button class="btn chico linea" data-ingresar="1">Ingresar para solicitar</button>';
+      else pie = '<button class="btn chico" data-solicitar="' + b.id + '">Solicitar traslado</button>';
+      // La entidad que publicó el bien puede agregarle o cambiarle la foto, esté disponible o no.
+      pie += ' <button class="fantasma" data-detalle="' + b.id + '">Ver detalle' + ((b.codigos || []).length ? " y sus " + b.codigos.length + " códigos" : "") + "</button>";
+      var nFotos = (b.fotos || []).length;
+      return '<article class="bien">' +
+        (b.foto ? '<div class="foto" data-detalle="' + b.id + '"><img src="api/bienes/' + b.id + "/fotos/" + b.foto + '" alt="Foto de ' + limpio(b.nombre) + '" loading="lazy">' +
+          (nFotos > 1 ? '<span class="cuenta-f">' + nFotos + " fotos</span>" : "") + "</div>" : '<div class="foto" data-detalle="' + b.id + '">Sin foto</div>') +
+        '<div class="cuerpo">' +
+        '<div class="tema"><span class="ceja">' + limpio(b.categoria) + '</span><span class="sello s-' + b.situacion + '">' + nombres[b.situacion] + "</span></div>" +
+        "<h3>" + limpio(b.nombre) + "</h3>" +
+        (b.codigoSicoin ? '<p class="codigo">Código SICOIN <b>' + limpio(b.codigoSicoin) + "</b></p>" : "") +
+        especificaciones(b.caracteristicas, 4) +
+        '<dl class="datos">' +
+        "<dt>Cantidad</dt><dd>" + cantidadTexto(b) + "</dd>" +
+        "<dt>Entrega</dt><dd>" + modalidadHTML(b) + "</dd>" +
+        marcaHTML(b) + "<dt>Estado</dt><dd>" + estadoTexto(b) + "</dd>" +
+        "<dt>Ofrece</dt><dd>" + limpio(b.entidad) + "</dd>" +
+        "<dt>Ubicación</dt><dd>" + limpio(b.ubicacion) + "</dd>" +
+        "<dt>Valor</dt><dd>" + valorTexto(b) + "</dd>" +
+        "<dt>Publicado</dt><dd>" + fechaLarga(b.fecha) + "</dd></dl>" +
+        (b.descripcion ? '<p class="desc">' + limpio(b.descripcion) + "</p>" : "") +
+        '<div class="pie-b">' + pie + "</div></div></article>";
+    }).join("");
+  }
+
+  var LIMITE_ARCHIVO = 10 * 1024 * 1024;
+
+  function peso(bytes) {
+    return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+
+  function archivoValido(f) {
+    var esPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+    var esImagen = f.type === "image/jpeg" || f.type === "image/png";
+    if (!esPdf && !esImagen) return "El archivo debe ser PDF o imagen (JPG o PNG).";
+    if (f.size > LIMITE_ARCHIVO) return "El archivo pesa " + peso(f.size) + "; el máximo es 10 MB.";
+    if (!f.size) return "El archivo está vacío.";
+    return "";
+  }
+
+  // La foto se reduce en el navegador (lado mayor de 1600 px, JPG) antes de enviarla: pesa menos y no lleva
+  // los datos que la cámara guarda dentro del archivo, como la ubicación.
+  function prepararFoto(f) {
+    return new Promise(function (ok, mal) {
+      if (f.type !== "image/jpeg" && f.type !== "image/png") { mal(new Error("La foto debe ser JPG o PNG.")); return; }
+      var url = URL.createObjectURL(f), img = new Image();
+      img.onload = function () {
+        var escala = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+        var lienzo = document.createElement("canvas");
+        lienzo.width = Math.max(1, Math.round(img.naturalWidth * escala));
+        lienzo.height = Math.max(1, Math.round(img.naturalHeight * escala));
+        var c = lienzo.getContext("2d");
+        c.fillStyle = "#ffffff"; c.fillRect(0, 0, lienzo.width, lienzo.height);
+        c.drawImage(img, 0, 0, lienzo.width, lienzo.height);
+        URL.revokeObjectURL(url);
+        lienzo.toBlob(function (b) { if (b) ok(b); else mal(new Error("No se pudo preparar la foto.")); }, "image/jpeg", 0.85);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error("El archivo no es una imagen que se pueda leer.")); };
+      img.src = url;
+    });
+  }
+
+  function subirFoto(id, f) {
+    return prepararFoto(f).then(function (lista) { return api("POST", "api/bienes/" + id + "/fotos", lista, true); });
+  }
+
+  // Sube varias fotos, una tras otra, y dice cuántas no se pudieron guardar.
+  function subirFotos(id, archivos) {
+    var lista = Array.prototype.slice.call(archivos), fallos = 0;
+    return lista.reduce(function (cadena, f) {
+      return cadena.then(function () { return subirFoto(id, f).catch(function () { fallos++; }); });
+    }, Promise.resolve()).then(function () { return { total: lista.length, fallos: fallos }; });
+  }
+
+  function subirCodigos(id, f) {
+    return api("POST", "api/bienes/" + id + "/codigos?nombre=" + encodeURIComponent(f.name), f, true);
+  }
+
+  // Fotos elegidas en el formulario de publicar. Se van acumulando: debe haber una por cada unidad del lote.
+  var fotosPendientes = [];
+
+  function pintarFotosPendientes() {
+    var unidadesLote = cantidadFormulario(), n = fotosPendientes.length;
+    $("p-fotos-lista").innerHTML = fotosPendientes.map(function (f, i) {
+      return '<div class="mini-f"><img src="' + f.url + '" alt="Foto ' + (i + 1) + '"><span>' + (i + 1) + '</span><button type="button" data-quitar-pendiente="' + i + '">Quitar</button></div>';
+    }).join("");
+    var cuenta = $("p-foto-cuenta");
+    if (!unidadesLote) { cuenta.classList.remove("completo"); cuenta.textContent = "Llene primero los artículos del lote: se pide una foto por cada uno."; return; }
+    cuenta.classList.toggle("completo", n === unidadesLote && n > 0);
+    cuenta.textContent = n + " de " + unidadesLote + (unidadesLote === 1 ? " foto" : " fotos") +
+      (n === unidadesLote ? ": completo." : n < unidadesLote ? ": " + (unidadesLote - n === 1 ? "falta 1." : "faltan " + (unidadesLote - n) + ".") : ": " + (n - unidadesLote === 1 ? "sobra 1." : "sobran " + (n - unidadesLote) + "."));
+  }
+
+  function vaciarFotosPendientes() {
+    fotosPendientes.forEach(function (f) { URL.revokeObjectURL(f.url); });
+    fotosPendientes = [];
+    pintarFotosPendientes();
+  }
+
+  // --- artículos de la publicación: uno si es individual, una cuadrícula si es un lote
+  var arts = [];
+  var CAMPOS = {
+    mueble: [["serie", "No. de serie", 60]],
+    vehiculo: [["chasis", "No. de chasis", 40], ["motor", "No. de motor", 40], ["color", "Color", 30], ["km", "Kilometraje", 9]]
+  };
+  var MAX_ARTICULOS = 100;
+
+  function radio(nombre) { return document.querySelector('input[name="' + nombre + '"]:checked').value; }
+  function ponerRadio(nombre, valor) { document.querySelector('input[name="' + nombre + '"][value="' + valor + '"]').checked = true; }
+  function artVacio() { return { codigo: "", estado: "Bueno", valor: "" }; }
+  function columnas(tipo) { return [["codigo", "Código SICOIN", 40]].concat(CAMPOS[tipo || radio("p-tipo")]); }
+  function dato(a, campo) { return String(a[campo] === undefined || a[campo] === null ? "" : a[campo]).trim(); }
+  function artLleno(a) { return columnas().some(function (c) { return dato(a, c[0]); }) || dato(a, "valor") !== ""; }
+  function artsValidos() { return radio("p-forma") === "lote" ? arts.filter(artLleno) : arts.slice(0, 1); }
+  function cantidadFormulario() { return artsValidos().length; }
+  function rotuloPrecio() { return radio("p-tipo") === "vehiculo" ? "Valor (Q)" : "Precio unitario (Q)"; }
+
+  function campoArticulo(i, c, enTabla) {
+    var comun = ' id="p-a-' + i + "-" + c[0] + '" data-art="' + i + '" data-campo="' + c[0] + '"' + (enTabla ? ' aria-label="' + c[1] + ", fila " + (i + 1) + '"' : "");
+    if (c[0] === "estado") return "<select" + comun + ">" + ["Bueno", "Regular"].map(function (e) { return "<option" + (arts[i].estado === e ? " selected" : "") + ">" + e + "</option>"; }).join("") + "</select>";
+    var valor = ' value="' + limpio(dato(arts[i], c[0])) + '" autocomplete="off"';
+    if (c[0] === "valor") return "<input" + comun + valor + ' type="number" min="0" step="0.01" inputmode="decimal"' + (enTabla ? "" : " required") + ">";
+    if (c[0] === "km") return "<input" + comun + valor + ' type="number" min="0" step="1" inputmode="numeric">';
+    return "<input" + comun + valor + ' maxlength="' + c[2] + '">';
+  }
+
+  function pintarResumenArticulos() {
+    var llenos = arts.filter(artLleno), abierto = !$("p-cuad").hidden;
+    var total = llenos.reduce(function (t, a) { return t + (parseFloat(a.valor) || 0); }, 0);
+    $("p-cuad-n").textContent = llenos.length;
+    $("p-cuad-txt").textContent = llenos.length ? (llenos.length === 1 ? "1 artículo" : llenos.length + " artículos") + " · " + quetzales(total) + " en total" : "Aún no hay artículos";
+    $("p-cuad-ayuda").textContent = abierto ? "La cantidad del lote se cuenta por las filas llenas." : "Abra la cuadrícula para ingresar el código SICOIN, el estado y el precio de cada artículo.";
+    $("p-cuad-accion").textContent = abierto ? "Ocultar" : "Abrir";
+    $("p-cuad-abre").setAttribute("aria-expanded", abierto ? "true" : "false");
+    pintarFotosPendientes();
+  }
+
+  function pintarArticulos() {
+    var tipo = radio("p-tipo"), lote = radio("p-forma") === "lote";
+    var cols = columnas().concat([["estado", "Estado"], ["valor", rotuloPrecio()]]);
+    if (!arts.length) arts.push(artVacio());
+    $("p-lote-caja").hidden = !lote;
+    $("p-uno").hidden = lote;
+    $("p-modalidad-caja").hidden = !lote;
+    $("p-cuad").className = "cuad " + tipo;
+    if (lote) {
+      while (arts.length < 3) arts.push(artVacio());
+      $("p-uno").innerHTML = "";
+      $("p-cuad-tabla").innerHTML = "<table><thead><tr><th>N.º</th>" + cols.map(function (c) { return "<th>" + c[1] + "</th>"; }).join("") + "<th></th></tr></thead><tbody>" +
+        arts.map(function (a, i) {
+          return '<tr><td class="n">' + (i + 1) + "</td>" + cols.map(function (c) { return "<td>" + campoArticulo(i, c, true) + "</td>"; }).join("") +
+            '<td class="q"><button type="button" data-art-quitar="' + i + '" aria-label="Quitar la fila ' + (i + 1) + '">Quitar</button></td></tr>';
+        }).join("") + "</tbody></table>";
+    } else {
+      $("p-cuad-tabla").innerHTML = "";
+      $("p-uno").innerHTML = cols.map(function (c) {
+        return '<div><label for="p-a-0-' + c[0] + '">' + (c[0] === "codigo" ? "Código del bien en SICOIN" : c[1]) + "</label>" + campoArticulo(0, c, false) + "</div>";
+      }).join("");
+    }
+    pintarResumenArticulos();
+  }
+
+  function agregarFilas(n) {
+    for (var k = 0; k < n && arts.length < MAX_ARTICULOS; k++) arts.push(artVacio());
+    if (arts.length >= MAX_ARTICULOS) avisar("Un lote admite hasta " + MAX_ARTICULOS + " artículos.");
+    pintarArticulos();
+  }
+
+  // Dice qué le falta a los artículos, o null si están completos.
+  function revisarArticulos() {
+    var lote = radio("p-forma") === "lote", precio = radio("p-tipo") === "vehiculo" ? "el valor" : "el precio unitario";
+    if (lote && !arts.some(artLleno)) return { i: 0, campo: "codigo", mensaje: "Llene al menos una fila de la cuadrícula de artículos." };
+    for (var i = 0; i < (lote ? arts.length : 1); i++) {
+      var a = arts[i], donde = lote ? "Fila " + (i + 1) + ": " : "";
+      if (lote && !artLleno(a)) continue;
+      if (lote && editando === null && !dato(a, "codigo")) return { i: i, campo: "codigo", mensaje: donde + "falta el código SICOIN." };
+      var v = parseFloat(a.valor);
+      if (isNaN(v) || v < 0) return { i: i, campo: "valor", mensaje: donde + "falta " + precio + "." };
+      if (dato(a, "km") && !/^\d+$/.test(dato(a, "km"))) return { i: i, campo: "km", mensaje: donde + "el kilometraje debe ser un número entero." };
+    }
+    return null;
+  }
+
+  function datosFormulario() {
+    var tipo = radio("p-tipo"), forma = radio("p-forma"), viejo = editando !== null ? bienPorId(editando) : null;
+    return {
+      nombre: $("p-nombre").value.trim(), renglon: parseInt($("p-categoria").value, 10), tipo: tipo, forma: forma,
+      marca: $("p-marca").value.trim(), modelo: $("p-modelo").value.trim(),
+      codigoSicoin: forma === "lote" && viejo ? viejo.codigoSicoin || "" : "",
+      caracteristicas: $("p-specs").value.replace(/\n+/g, "; ").trim(),
+      ubicacion: $("p-ubicacion").value.trim(), descripcion: $("p-desc").value.trim(),
+      parcial: forma === "lote" && radio("p-modalidad") === "parcial",
+      articulos: artsValidos().map(function (a) {
+        var o = { codigo: dato(a, "codigo"), estado: a.estado === "Regular" ? "Regular" : "Bueno", valor: parseFloat(a.valor) };
+        CAMPOS[tipo].forEach(function (c) {
+          if (c[0] === "km") o.km = dato(a, "km") === "" ? null : parseInt(dato(a, "km"), 10);
+          else o[c[0]] = dato(a, c[0]);
+        });
+        return o;
+      })
+    };
+  }
+
+  // El mismo formulario sirve para publicar un bien nuevo (b = null) y para editar uno ya publicado.
+  function modoFormulario(b) {
+    editando = b ? b.id : null;
+    $("form-publicar").reset();
+    $("form-publicar").classList.toggle("editando", !!b);
+    $("pub-nota-edicion").hidden = !b;
+    $("pub-titulo").textContent = b ? "Editar la publicación" : "Publicar un bien";
+    $("pub-enviar").textContent = b ? "Guardar cambios" : "Publicar bien";
+    $("p-cuad").hidden = true;
+    arts = [];
+    if (b) {
+      $("p-nombre").value = b.nombre; $("p-categoria").value = b.categoria;
+      $("p-marca").value = b.marca || ""; $("p-modelo").value = b.modelo || "";
+      $("p-specs").value = b.caracteristicas || "";
+      $("p-ubicacion").value = b.ubicacion; $("p-desc").value = b.descripcion || "";
+      ponerRadio("p-tipo", b.tipo === "vehiculo" ? "vehiculo" : "mueble");
+      ponerRadio("p-forma", b.forma === "individual" ? "individual" : "lote");
+      ponerRadio("p-modalidad", b.parcial ? "parcial" : "completo");
+      arts = (b.articulos || []).map(function (a) {
+        var o = {};
+        Object.keys(a).forEach(function (k) { o[k] = a[k] === null || a[k] === undefined ? "" : String(a[k]); });
+        return o;
+      });
+    }
+    vaciarFotosPendientes();
+    pintarArticulos();
+  }
+
+  function abrirEdicion(id) {
+    var b = bienPorId(id);
+    if (!b || b.entidad !== entidadActiva) return;
+    if ($("dlg-bien").open) $("dlg-bien").close();
+    modoFormulario(b);
+    abriendoEdicion = true;
+    ir("publicar");
+    abriendoEdicion = false;
+  }
+
+  // Cambia el contenido de una caja sin perder lo que se estaba escribiendo ni el cursor.
+  function ponerHTML(caja, html) {
+    var a = document.activeElement, clave = a && a.dataset && caja.contains(a) ? a.dataset.borrador : null;
+    var cursor = clave ? a.selectionStart : 0;
+    caja.innerHTML = html;
+    if (clave) {
+      Array.prototype.forEach.call(caja.querySelectorAll("textarea[data-borrador]"), function (c) {
+        if (c.dataset.borrador === clave) { c.focus(); c.setSelectionRange(cursor, cursor); }
+      });
+    }
+    Array.prototype.forEach.call(caja.querySelectorAll(".mensajes"), function (m) { m.scrollTop = m.scrollHeight; });
+  }
+
+  // --- consultas: mensajes sobre un bien antes de solicitarlo
+  function hiloDe(bienId, interesado) {
+    return datos.consultas.find(function (c) { return c.bienId === bienId && c.interesado === interesado; }) || { mensajes: [], noLeidos: 0 };
+  }
+
+  function hiloConsultaHTML(b, interesado) {
+    var clave = "c" + b.id + "|" + interesado;
+    var otro = b.entidad === entidadActiva ? sigla(interesado) : sigla(b.entidad);
+    var burbujas = hiloDe(b.id, interesado).mensajes.map(function (m) {
+      if (m.aviso) return '<li class="aviso"><span class="de">Aviso · ' + momentoCorto(m.momento) + "</span>" + limpio(m.texto) + "</li>";
+      return '<li class="' + (m.entidad === entidadActiva ? "mio" : "") + '"><span class="de">' + limpio(sigla(m.entidad)) + " · " + momentoCorto(m.momento) + "</span>" + limpio(m.texto) + "</li>";
+    }).join("");
+    return (burbujas ? '<ol class="mensajes">' + burbujas + "</ol>" : "") +
+      '<form class="escribir" data-consulta="' + b.id + '" data-con="' + limpio(interesado) + '"><textarea rows="2" maxlength="1000" required data-borrador="' + limpio(clave) +
+      '" placeholder="Mensaje para ' + limpio(otro) + '">' + limpio(borradores[clave] || "") + '</textarea><button class="btn chico" type="submit">Enviar</button></form>';
+  }
+
+  // Renglón de la lista de consultas: con quién es, sobre qué bien y el último mensaje.
+  function filaConsulta(c, atributos) {
+    var b = bienPorId(c.bienId), otro = c.interesado === entidadActiva ? b.entidad : c.interesado;
+    var u = c.mensajes[c.mensajes.length - 1];
+    var quien = u.aviso ? "Aviso: " : (u.entidad === entidadActiva ? "Usted: " : "");
+    return '<button type="button" class="conv' + (c.noLeidos ? " nueva" : "") + '" ' + atributos + '><span class="de-c">' + limpio(sigla(otro)) + "</span>" +
+      '<span class="asunto">' + limpio(b.nombre) + '</span><span class="cuando">' + momentoCorto(u.momento) + "</span>" +
+      '<span class="ultimo">' + quien + limpio(u.texto.replace(/\s+/g, " ").slice(0, 140)) + "</span>" +
+      (c.noLeidos ? '<span class="cta">' + c.noLeidos + (c.noLeidos === 1 ? " nuevo" : " nuevos") + "</span>" : "") + "</button>";
+  }
+  function ultimoId(c) { return c.mensajes[c.mensajes.length - 1].id; }
+
+  // --- cómo se muestran el estado, el valor y los datos de los artículos de una publicación
+  function estadoTexto(b) {
+    var a = b.articulos || [], regulares = a.filter(function (x) { return x.estado === "Regular"; }).length;
+    if (!a.length || !regulares || regulares === a.length) return limpio(b.estado === "Varios" ? "Regular" : b.estado);
+    return (a.length - regulares) + " en buen estado y " + regulares + " en estado regular";
+  }
+  function valorTexto(b) {
+    var a = b.articulos || [], total = typeof b.valorTotal === "number" ? b.valorTotal : b.valor * b.cantidad;
+    if (b.cantidad === 1) return quetzales(total);
+    var precios = a.map(function (x) { return x.valor; }), min = Math.min.apply(null, precios), max = Math.max.apply(null, precios);
+    return (a.length && min !== max ? "De " + quetzales(min) + " a " + quetzales(max) : quetzales(b.valor)) + " por unidad; " + quetzales(total) + " el lote";
+  }
+  function marcaHTML(b) {
+    var t = [b.marca, b.modelo].filter(Boolean).join(" ");
+    return t ? "<dt>Marca y modelo</dt><dd>" + limpio(t) + "</dd>" : "";
+  }
+  function datoArticulo(a, c) {
+    if (c[0] === "km") return typeof a.km === "number" ? a.km.toLocaleString("es-GT") + " km" : "";
+    return limpio(a[c[0]] || "");
+  }
+
+  function marcarConsultaLeida(bienId, interesado) {
+    var k = "c" + bienId + "|" + interesado;
+    if (marcando[k]) return;
+    marcando[k] = true;
+    api("POST", "api/bienes/" + bienId + "/consultas/leido", { con: interesado }).then(function () { return refrescar(); })
+      .catch(function () {}).then(function () { marcando[k] = false; });
+  }
+
+  // --- ficha de detalle de un bien
+  function pintarDetalle() {
+    if (detalleBien === null) return;
+    var b = bienPorId(detalleBien);
+    if (!b) { $("dlg-bien").close(); return; }
+    var fotos = b.fotos || [], propio = b.entidad === entidadActiva, sB = limpio(sigla(b.entidad));
+    detalleFoto = Math.max(0, Math.min(fotos.length - 1, detalleFoto));
+    var galeria;
+    if (fotos.length) {
+      var actual = fotos[detalleFoto];
+      galeria = '<div class="gal-principal"><img src="api/bienes/' + b.id + "/fotos/" + actual.f + '" alt="Foto ' + (detalleFoto + 1) + " de " + limpio(b.nombre) + '">' +
+        (fotos.length > 1 ? '<button class="gal-flecha izq" data-gal="-1" aria-label="Foto anterior">‹</button><button class="gal-flecha der" data-gal="1" aria-label="Foto siguiente">›</button>' : "") + "</div>" +
+        '<div class="gal-pie"><span>Foto ' + (detalleFoto + 1) + " de " + fotos.length +
+        ((b.codigos || [])[detalleFoto] ? " · código SICOIN <b>" + limpio(b.codigos[detalleFoto]) + "</b>" : "") + "</span>" +
+        (propio ? '<button class="fantasma" data-quitar-foto="' + actual.f + '">Quitar esta foto</button>' : "") + "</div>" +
+        (fotos.length > 1 ? '<div class="gal-tira">' + fotos.map(function (f, i) {
+          return '<button data-gal-ir="' + i + '" class="' + (i === detalleFoto ? "activa" : "") + '" aria-label="Ver la foto ' + (i + 1) + '"><img src="api/bienes/' + b.id + "/fotos/" + f.f + '" alt="" loading="lazy"></button>';
+        }).join("") + "</div>" : "");
+    } else galeria = '<div class="gal-principal">Sin fotos</div>';
+    if (b.cantidad > 1 && fotos.length && fotos.length < b.cantidad) galeria += '<p class="nota">Hay ' + fotos.length + (fotos.length === 1 ? " foto" : " fotos") + " para " + unidades(b.cantidad) + ".</p>";
+
+    var nombres = { disponible: "Disponible", reservado: "En reserva", trasladado: "Trasladado" };
+    // Cada artículo tiene su código SICOIN, su estado y su precio: se listan todos, numerados, junto a su foto si la hay.
+    var artsB = b.articulos || [], colsB = CAMPOS[b.tipo === "vehiculo" ? "vehiculo" : "mueble"], codigos = "", unico = "";
+    if (artsB.length === 1) {
+      unico = colsB.map(function (c) { var v = datoArticulo(artsB[0], c); return v ? "<dt>" + c[1] + "</dt><dd>" + v + "</dd>" : ""; }).join("");
+    } else if (artsB.length) {
+      codigos = '<div class="det-arts"><span class="ceja">Artículos del lote</span>' +
+        '<p class="nota">' + artsB.length + " artículos, cada uno con su código, su estado y su precio. La foto se empareja por orden: la primera con el primero.</p>" +
+        '<div class="arts-rueda"><table class="arts-t"><thead><tr><th>N.º</th><th>Código SICOIN</th>' + colsB.map(function (c) { return "<th>" + c[1] + "</th>"; }).join("") +
+        "<th>Estado</th><th>" + (b.tipo === "vehiculo" ? "Valor" : "Precio") + "</th><th>Foto</th></tr></thead><tbody>" + artsB.map(function (a, i) {
+          return '<tr class="' + (i === detalleFoto && i < fotos.length ? "activo" : "") + '"><td class="num">' + (i + 1) + "</td><td><b>" + limpio(a.codigo || "") + "</b></td>" +
+            colsB.map(function (c) { return "<td>" + datoArticulo(a, c) + "</td>"; }).join("") +
+            "<td>" + limpio(a.estado) + '</td><td class="num">' + quetzales(a.valor) + "</td><td>" +
+            (i < fotos.length ? '<button class="fantasma" data-gal-ir="' + i + '">Ver su foto</button>' : '<span class="nota">sin foto</span>') + "</td></tr>";
+        }).join("") + "</tbody></table></div></div>";
+    }
+    var herramientas = propio
+      ? '<div class="det-herr"><label class="fantasma">Agregar fotos<input class="oculto" type="file" accept="image/jpeg,image/png" multiple data-foto-bien="' + b.id + '"></label>' +
+        (b.forma !== "individual" && b.cantidad > 1 ? '<button class="fantasma" data-modalidad="' + (b.parcial ? "completo" : "parcial") + '">' + (b.parcial ? "Entregar solo el lote completo" : "Aceptar cantidades parciales") + "</button>" : "") +
+        (b.situacion !== "trasladado" ? '<button class="fantasma" data-editar="' + b.id + '">Editar la publicación</button>' : "") + "</div>" : "";
+    var accion = "";
+    if (!entidadActiva) accion = '<button class="btn chico linea" data-ingresar="1">Ingresar para solicitar o consultar</button>';
+    else if (!propio && !esAdmin) accion = b.situacion === "disponible" ? '<button class="btn chico" data-solicitar="' + b.id + '">Solicitar traslado</button>'
+      : '<span class="nota">' + (b.situacion === "reservado" ? "En reserva: otra institución ya lo solicitó. Si esa solicitud se cancela, vuelve a quedar disponible." : "Ya fue trasladado.") + "</span>";
+
+    var consulta = "";
+    if (propio) {
+      var hilos = datos.consultas.filter(function (c) { return c.bienId === b.id; });
+      var abierto = hilos.find(function (h) { return h.interesado === detalleHilo; });
+      if (abierto) {
+        consulta = '<div class="det-consulta"><span class="ceja">Consulta de ' + limpio(sigla(abierto.interesado)) + "</span>" +
+          '<div><button class="fantasma" data-det-volver="1" style="padding:0">Volver a la lista de consultas</button></div>' + hiloConsultaHTML(b, abierto.interesado) + "</div>";
+        if (abierto.noLeidos) marcarConsultaLeida(b.id, abierto.interesado);
+      } else {
+        hilos.sort(function (x, y) { return ultimoId(y) - ultimoId(x); });
+        consulta = '<div class="det-consulta"><span class="ceja">Consultas sobre este bien</span>' + (hilos.length
+          ? '<div class="convs" style="margin:10px 0 0">' + hilos.map(function (h) { return filaConsulta(h, 'data-det-hilo="' + limpio(h.interesado) + '"'); }).join("") + "</div>"
+          : '<p class="nota">Ninguna institución ha consultado por este bien.</p>') + "</div>";
+      }
+    } else if (entidadActiva && !esAdmin) {
+      consulta = '<div class="det-consulta"><span class="ceja">Consultar antes de solicitar</span>' +
+        '<p class="nota">Privado: solo lo ven su institución y ' + sB + ".</p>" + hiloConsultaHTML(b, entidadActiva) + "</div>";
+      if (hiloDe(b.id, entidadActiva).noLeidos) marcarConsultaLeida(b.id, entidadActiva);
+    }
+
+    ponerHTML($("detalle"), "<div>" + galeria + "</div>" +
+      '<div class="det-info"><div class="det-cab"><span class="ceja" style="color:var(--acento-oscuro)">' + limpio(b.categoria) + '</span><button class="fantasma" id="det-cerrar" style="padding:0">Cerrar</button></div>' +
+      "<h3>" + limpio(b.nombre) + '</h3><div><span class="sello s-' + b.situacion + '">' + nombres[b.situacion] + "</span></div>" +
+      (b.codigoSicoin ? '<p class="codigo">Código SICOIN <b>' + limpio(b.codigoSicoin) + "</b></p>" : "") +
+      especificaciones(b.caracteristicas, 30) +
+      '<dl class="datos"><dt>Cantidad</dt><dd>' + cantidadTexto(b) + "</dd><dt>Entrega</dt><dd>" + modalidadHTML(b) +
+      '<span class="nota" style="display:block;margin-top:4px">' + (b.parcial ? "Quien lo solicite indica cuántas unidades quiere." : "Quien lo solicite debe llevarse todas las unidades.") + "</span></dd>" +
+      marcaHTML(b) + "<dt>Estado</dt><dd>" + estadoTexto(b) + "</dd>" +
+      "<dt>Ofrece</dt><dd>" + limpio(b.entidad) + "</dd><dt>Ubicación</dt><dd>" + limpio(b.ubicacion) + "</dd>" +
+      "<dt>Valor</dt><dd>" + valorTexto(b) + "</dd>" +
+      unico + "<dt>Publicado</dt><dd>" + fechaLarga(b.fecha) + "</dd>" +
+      ((b.ediciones || []).length ? "<dt>Editado</dt><dd>" + fechaLarga(b.ediciones[b.ediciones.length - 1].fecha) + ": " + limpio(b.ediciones[b.ediciones.length - 1].cambios.join(", ")) + "</dd>" : "") + "</dl>" +
+      (b.descripcion ? '<p class="desc">' + limpio(b.descripcion) + "</p>" : "") + herramientas +
+      (accion ? "<div>" + accion + "</div>" : "") + "</div>" + codigos + consulta);
+  }
+
+  function abrirDetalle(id) {
+    detalleBien = id; detalleFoto = 0; detalleHilo = null;
+    pintarDetalle();
+    if (!$("dlg-bien").open) $("dlg-bien").showModal();
+    $("dlg-bien").scrollTop = 0;
+  }
+
+  function subirResolucion(id, f) {
+    return api("POST", "api/solicitudes/" + id + "/resolucion?nombre=" + encodeURIComponent(f.name), f, true)
+      .then(function () { avisar("Resolución adjuntada: " + f.name); });
+  }
+
+  function verResolucion(s) {
+    fetch("api/solicitudes/" + s.id + "/resolucion", { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error("No se pudo abrir la resolución.");
+      return r.blob();
+    }).then(function (f) {
+      var url = URL.createObjectURL(f);
+      $("arch-nombre").textContent = s.resolucion.nombre + " · " + peso(s.resolucion.tamano);
+      $("arch-descargar").href = url;
+      $("arch-descargar").setAttribute("download", s.resolucion.nombre);
+      $("arch-marco").src = url;
+      $("dlg-archivo").showModal();
+    }).catch(function (e) { avisar(e.message); });
+  }
+
+  // Número de gestión: lo recibe cada solicitud al crearse y no cambia. Sirve para rastrearla.
+  function gestionDe(s) {
+    return s.gestion || "SIBE-" + s.fecha.slice(0, 4) + "-" + String(s.id).padStart(5, "0");
+  }
+
+  function pareceGestion(texto) {
+    return /^\s*SIBE[-\s]?\d{4}[-\s]?\d+\s*$/i.test(texto);
+  }
+
+  function pendienteDe(s) {
+    var b = bienPorId(s.bienId), sE = sigla(b.entidad), sR = sigla(s.solicitante);
+    if (s.rechazada) return s.cierre === "cancelada" ? "La solicitud fue cancelada por " + sigla(s.cerro || b.entidad) + "." : "La solicitud fue rechazada por " + sE + ".";
+    if (s.estado === 0) return "Falta que " + sE + " marque la solicitud como recibida.";
+    if (s.estado === 1) return "Falta que " + sE + " registre el envío del bien.";
+    if (s.estado === 2) return "Falta que " + sR + " registre que recibió el bien.";
+    if (s.estado === 3) {
+      var faltan = [];
+      if (!s.vistoEntrega) faltan.push(sE);
+      if (!s.vistoRecibe) faltan.push(sR);
+      return "Falta el visto bueno de " + faltan.join(" y de ") + ".";
+    }
+    return "Traslado culminado con el visto bueno de las dos entidades.";
+  }
+
+  // El resultado del rastreo se muestra en su propia vista y también arriba del panel Mi institución.
+  function pintarRastreo() {
+    var html = "";
+    if (rastreo.solicitud && bienPorId(rastreo.solicitud.bienId)) html = fichaTraslado(rastreo.solicitud, true);
+    else if (rastreo.falta) html = '<div class="vacio">No hay ninguna gestión con el número ' + limpio(rastreo.texto) + ". Revise que esté completo, por ejemplo SIBE-2026-00054.</div>";
+    $("g-resultado").innerHTML = html;
+    $("gp-resultado").innerHTML = html
+      ? '<div class="cab-r"><span class="ceja">Resultado del rastreo</span><button class="fantasma" type="button" id="gp-cerrar">Cerrar</button></div>' + html
+      : "";
+  }
+
+  function consultarRastreo() {
+    var texto = rastreo.texto;
+    if (!texto) { rastreo.solicitud = null; rastreo.falta = false; pintarRastreo(); return; }
+    api("GET", "api/rastreo?gestion=" + encodeURIComponent(texto)).then(function (d) {
+      if (texto !== rastreo.texto) return;
+      rastreo.solicitud = d.solicitud; rastreo.falta = false; pintarRastreo();
+    }, function (e) {
+      if (texto !== rastreo.texto) return;
+      rastreo.solicitud = null; rastreo.falta = e.codigo === 404;
+      if (!rastreo.falta) avisar(e.message);
+      pintarRastreo();
+    });
+  }
+
+  function rastrear(texto) {
+    rastreo.texto = String(texto).trim();
+    $("g-texto").value = rastreo.texto;
+    $("gp-texto").value = rastreo.texto;
+    ir("rastrear");
+    consultarRastreo();
+  }
+
+  // ¿La entidad activa tiene algo que registrar en esta solicitud?
+  function leToca(s) {
+    var b = bienPorId(s.bienId);
+    if (!b || s.rechazada || s.estado === 4) return false;
+    var entrega = b.entidad === entidadActiva, recibe = s.solicitante === entidadActiva;
+    if (s.estado === 0 || s.estado === 1) return entrega;
+    if (s.estado === 2) return recibe;
+    return (entrega && !s.vistoEntrega) || (recibe && !s.vistoRecibe);
+  }
+
+  function fichaTraslado(s, lectura) {
+    var b = bienPorId(s.bienId);
+    var entrega = !lectura && b.entidad === entidadActiva;
+    var recibe = !lectura && s.solicitante === entidadActiva;
+    var esParte = esAdmin || (!!entidadActiva && (b.entidad === entidadActiva || s.solicitante === entidadActiva));
+    var sE = limpio(sigla(b.entidad)), sR = limpio(sigla(s.solicitante));
+    var pasos = PASOS.map(function (p, i) {
+      var clase = s.rechazada ? "" : (i <= s.estado ? "hecho" : (i === s.estado + 1 ? "actual" : ""));
+      return '<li class="' + clase + '">' + p + "</li>";
+    }).join("");
+
+    var sello, accion = "", vistos = "";
+    if (s.rechazada) sello = '<span class="sello s-rechazada">' + (s.cierre === "cancelada" ? "Cancelada" : "Rechazada") + "</span>";
+    else if (s.estado === 4) sello = '<span class="sello s-disponible">Culminado</span>';
+    else if (leToca(s)) sello = '<span class="sello s-reservado">Le corresponde a su entidad</span>';
+    else sello = '<span class="sello s-trasladado">En espera de la otra entidad</span>';
+
+    function boton(paso, texto, clase) { return '<button class="btn chico' + (clase ? " " + clase : "") + '" data-paso="' + paso + '" data-id="' + s.id + '">' + texto + "</button>"; }
+
+    if (s.rechazada) accion = "";
+    else if (s.estado === 0) accion = entrega ? boton("recibida", "Marcar solicitud recibida") + boton("rechazar", "Rechazar", "rojo") : '<span class="nota">Falta que ' + sE + " marque la solicitud como recibida.</span>";
+    else if (s.estado === 1) accion = entrega ? boton("enviado", "Registrar bien enviado") : '<span class="nota">Falta que ' + sE + " registre el envío del bien.</span>";
+    else if (s.estado === 2) accion = !entrega ? boton("recibido", "Registrar bien recibido") : '<span class="nota">Falta que ' + sR + " registre que recibió el bien.</span>";
+    else if (s.estado === 3) {
+      var mio = entrega ? s.vistoEntrega : s.vistoRecibe;
+      accion = mio ? '<span class="nota">Su visto bueno ya está dado. Falta el de ' + (entrega ? sR : sE) + ".</span>" : boton("visto", "Dar visto bueno al traslado");
+    } else accion = '<span class="nota">Ahorro estimado: ' + quetzales(valorSolicitud(s, b)) + ".</span>";
+
+    // Cualquiera de las dos entidades puede cancelar mientras el bien no se haya recibido (quien entrega, al inicio, rechaza).
+    if (!lectura && !s.rechazada && s.estado <= 2 && !(s.estado === 0 && entrega)) accion += boton("cancelar", "Cancelar solicitud", "rojo");
+
+    if (lectura) {
+      accion = '<span class="nota">' + limpio(pendienteDe(s)) + "</span>";
+      if (!s.rechazada && s.estado < 4) sello = '<span class="sello s-reservado">En trámite</span>';
+    }
+
+    if (!s.rechazada && s.estado >= 3) {
+      vistos = '<ul class="vistos">' +
+        '<li class="' + (s.vistoEntrega ? "dado" : "") + '"><b>Visto bueno de ' + sE + "</b>" + (s.vistoEntrega ? "Dado" : "Pendiente") + " · entidad que entrega</li>" +
+        '<li class="' + (s.vistoRecibe ? "dado" : "") + '"><b>Visto bueno de ' + sR + "</b>" + (s.vistoRecibe ? "Dado" : "Pendiente") + " · entidad que recibe</li></ul>";
+    }
+
+    var resol = "";
+    if (!s.rechazada && s.estado >= 2) {
+      var cuerpo;
+      if (s.resolucion) {
+        cuerpo = (esParte ? '<button class="btn chico linea" data-ver="' + s.id + '">Ver resolución</button>' : "") +
+          '<span class="nota">' + limpio(s.resolucion.nombre) + " · " + peso(s.resolucion.tamano) + " · adjuntada el " + fechaLarga(s.resolucion.fecha) + "</span>" +
+          (entrega ? '<button class="fantasma" data-paso="adjuntar" data-id="' + s.id + '">Reemplazar</button>' : "");
+      } else {
+        cuerpo = entrega ? boton("adjuntar", "Adjuntar resolución", "linea") : '<span class="nota">' + sE + " aún no ha adjuntado la resolución.</span>";
+      }
+      resol = '<div class="resol"><span class="ceja">Resolución de traslado</span><div class="acciones">' + cuerpo + "</div></div>";
+    }
+
+    var hilo = "";
+    if (!lectura && s.mensajes) {
+      var burbujas = s.mensajes.map(function (m) {
+        return '<li class="' + (m.entidad === entidadActiva ? "mio" : "") + '"><span class="de">' + limpio(sigla(m.entidad)) + " · " + momentoCorto(m.momento) + "</span>" + limpio(m.texto) + "</li>";
+      }).join("");
+      hilo = '<details class="hilo" data-hilo="' + s.id + '"' + (hilosAbiertos[s.id] ? " open" : "") + "><summary>Mensajes (" + s.mensajes.length + ")" +
+        (s.noLeidos ? '<span class="toca">' + s.noLeidos + (s.noLeidos === 1 ? " nuevo" : " nuevos") + "</span>" : "") + "</summary>" +
+        '<p class="nota" style="margin-top:8px">Privados: solo los ven ' + sE + " y " + sR + ".</p>" +
+        (burbujas ? '<ol class="mensajes">' + burbujas + "</ol>" : "") +
+        '<form class="escribir" data-mensaje="' + s.id + '"><textarea rows="2" maxlength="1000" required data-borrador="' + s.id + '" placeholder="Mensaje para ' + (entrega ? sR : sE) + '">' +
+        limpio(borradores[s.id] || "") + '</textarea><button class="btn chico" type="submit">Enviar</button></form></details>';
+    } else if (lectura && esAdmin && s.mensajesTotal) {
+      hilo = '<p class="nota">Mensajes entre las dos instituciones: ' + s.mensajesTotal + ". Son privados.</p>";
+    }
+
+    var historial = s.historial.map(function (h) {
+      return "<li><b>" + fechaLarga(h.fecha) + "</b> · " + limpio(h.hecho) +
+        (h.entidad ? " <span>por " + limpio(sigla(h.entidad)) + "</span>" : "") +
+        (h.nota ? " <span>· " + limpio(h.nota) + "</span>" : "") + "</li>";
+    }).join("");
+
+    return '<article class="traslado' + (!lectura && leToca(s) ? " toca" : "") + '"' + (lectura ? "" : ' id="sol-' + s.id + '"') + ">" +
+      '<div class="cab"><div><span class="ceja gestion">Gestión ' + gestionDe(s) + (b.codigoSicoin ? " · SICOIN " + limpio(b.codigoSicoin) : "") + "</span>" +
+      "<h3>" + limpio(b.nombre) + " (" + unidadesSolicitud(s, b) + ")</h3></div>" + sello + "</div>" +
+      '<dl class="datos">' +
+      "<dt>Entrega</dt><dd>" + limpio(b.entidad) + (entrega ? " (su entidad)" : "") + "</dd>" +
+      "<dt>Recibe</dt><dd>" + limpio(s.solicitante) + (recibe ? " (su entidad)" : "") + "</dd>" +
+      "<dt>Solicitado</dt><dd>" + fechaLarga(s.fecha) + "</dd>" +
+      "<dt>Motivo</dt><dd>" + limpio(s.justificacion) + "</dd>" +
+      (s.rechazada && s.motivoCierre ? "<dt>" + (s.cierre === "cancelada" ? "Se canceló porque" : "Se rechazó porque") + "</dt><dd>" + limpio(s.motivoCierre) +
+        (s.cerro ? " (" + limpio(sigla(s.cerro)) + ")" : "") + "</dd>" : "") +
+      (s.invOrigen ? "<dt>Inventario en " + sE + "</dt><dd>" + limpio(s.invOrigen) + "</dd>" : "") +
+      (s.invDestino ? "<dt>Inventario en " + sR + "</dt><dd>" + limpio(s.invDestino) + "</dd>" : "") + "</dl>" +
+      '<ol class="pasos">' + pasos + "</ol>" + vistos + resol +
+      (accion ? '<div class="acciones">' + accion + "</div>" : "") + hilo +
+      '<details class="mas"' + (lectura ? " open" : "") + '><summary>Historial (' + s.historial.length + (s.historial.length === 1 ? " registro" : " registros") + ')</summary><ol class="historial">' + historial + "</ol></details>" +
+      "</article>";
+  }
+
+  function pintarPestana(k, numero, rotulo, detalle, avisos) {
+    var b = $("tab-" + k);
+    b.hidden = false;
+    b.innerHTML = '<span class="num">' + numero + '</span><span class="rot">' + rotulo + '</span><span class="det">' + detalle + "</span>" +
+      '<span class="avisos">' + (avisos || "") + "</span>";
+    b.setAttribute("aria-selected", k === pestanaTraslados ? "true" : "false");
+  }
+
+  // Vista del administrador: todas las solicitudes de todas las instituciones, solo para consultar.
+  function pintarTrasladosAdmin() {
+    if (pestanaTraslados === "publicamos" || pestanaTraslados === "consultas") pestanaTraslados = "nospidieron";
+    $("tras-ceja").textContent = "Supervisión";
+    $("tras-entidad").textContent = "Todas las instituciones";
+    var todas = datos.solicitudes.filter(function (s) { return bienPorId(s.bienId); });
+    var grupos = {
+      nospidieron: todas.filter(function (s) { return !s.rechazada && s.estado < 4; }),
+      pedimos: todas.filter(function (s) { return s.rechazada || s.estado === 4; })
+    };
+    pintarPestana("nospidieron", grupos.nospidieron.length, "En trámite", "solicitudes abiertas entre instituciones");
+    pintarPestana("pedimos", grupos.pedimos.length, "Cerradas", "culminadas, rechazadas o canceladas");
+    $("tab-consultas").hidden = true;
+    $("tab-publicamos").hidden = true;
+    $("tras-sub").textContent = pestanaTraslados === "nospidieron" ? "Solicitudes en trámite" : "Solicitudes culminadas o rechazadas";
+    var lista = grupos[pestanaTraslados].slice().sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+    $("lista-traslados").innerHTML = lista.length
+      ? lista.map(function (s) { return fichaTraslado(s, true); }).join("")
+      : '<div class="vacio" style="margin-bottom:20px">No hay solicitudes en este grupo.</div>';
+  }
+
+  // Recorrido de un bien publicado: publicado, solicitado, enviado... hasta el traslado.
+  function recorridoDe(b) {
+    var pasos = [{ fecha: b.fecha, texto: "Publicado" }];
+    datos.solicitudes.filter(function (s) { return s.bienId === b.id; })
+      .sort(function (x, y) { return x.id - y.id; })
+      .forEach(function (s) {
+        var q = limpio(sigla(s.solicitante));
+        s.historial.forEach(function (h) {
+          var texto = { "Solicitud enviada": "Solicitado por " + q + (s.cantidad < b.cantidad ? " (" + unidades(s.cantidad) + ")" : ""), "Solicitud recibida": "Solicitud aceptada",
+            "Solicitud rechazada": "Solicitud de " + q + " rechazada", "Solicitud cancelada": "Solicitud de " + q + " cancelada", "Bien enviado": "Enviado a " + q,
+            "Bien recibido": "Recibido por " + q, "Traslado culminado": "Traslado culminado" }[h.hecho];
+          if (texto) pasos.push({ fecha: h.fecha, texto: texto });
+        });
+      });
+    return pasos;
+  }
+
+  function fichaPublicado(b) {
+    var abiertas = datos.solicitudes.filter(function (s) { return s.bienId === b.id && !s.rechazada; });
+    var nombres = { disponible: "Disponible", reservado: "En reserva", trasladado: "Trasladado" };
+    var recorrido = recorridoDe(b).map(function (p) { return "<li><b>" + momentoCorto(p.fecha) + "</b>" + p.texto + "</li>"; }).join("");
+    return '<article class="pub" id="pub-' + b.id + '">' +
+      '<div class="mini">' + (b.foto ? '<img src="api/bienes/' + b.id + "/fotos/" + b.foto + '" alt="Foto de ' + limpio(b.nombre) + '" loading="lazy">' : "Sin foto") + "</div>" +
+      '<div class="pub-c"><div class="cab"><div><span class="ceja">' + limpio(b.categoria) + "</span><h3>" + limpio(b.nombre) + " (" + cantidadTexto(b) + ")</h3>" + modalidadHTML(b) + "</div>" +
+      '<span class="sello s-' + b.situacion + '">' + nombres[b.situacion] + "</span></div>" +
+      '<ol class="recorrido">' + recorrido + "</ol>" +
+      '<div class="acciones">' +
+      abiertas.map(function (s) { return '<button class="btn chico linea" data-ver-solicitud="' + s.id + '">Ver la solicitud ' + gestionDe(s) + (s.cantidad < b.cantidad ? " (" + unidades(s.cantidad) + ")" : "") + "</button>"; }).join("") +
+      '<button class="fantasma" data-detalle="' + b.id + '">Ver detalle y fotos (' + (b.fotos || []).length + ")</button>" +
+      (b.situacion !== "trasladado" ? '<button class="fantasma" data-editar="' + b.id + '">Editar</button>' : "") +
+      '<label class="fantasma">Agregar fotos<input class="oculto" type="file" accept="image/jpeg,image/png" multiple data-foto-bien="' + b.id + '"></label></div></div></article>';
+  }
+
+  function marcarLeido(id) {
+    if (marcando[id]) return;
+    marcando[id] = true;
+    api("POST", "api/solicitudes/" + id + "/leido").then(function () { return refrescar(); })
+      .catch(function () {}).then(function () { marcando[id] = false; });
+  }
+
+  // Cuenta de mensajes sin leer junto a Solicitudes, en la barra superior.
+  var mensajesAntes = null;
+
+  // La pastilla que marca la sección actual se desliza hasta el botón que corresponde.
+  function moverIndicador() {
+    var d = $("nav-desliza"), b = document.querySelector('.nav ul button[aria-current="page"]');
+    if (!b || !b.offsetWidth) { d.classList.remove("visto"); return; }
+    d.style.width = b.offsetWidth + "px";
+    d.style.height = b.offsetHeight + "px";
+    d.style.transform = "translate(" + b.offsetLeft + "px," + b.offsetTop + "px)";
+    d.classList.add("visto");
+  }
+
+  function pintarAvisoMensajes() {
+    var n = esAdmin ? 0 : datos.solicitudes.reduce(function (t, s) { return t + (s.noLeidos || 0); }, 0) +
+      datos.consultas.reduce(function (t, c) { return t + c.noLeidos; }, 0);
+    if (mensajesAntes !== null && n > mensajesAntes) {      // llegó un mensaje: el contador da un pulso
+      $("nav-mensajes").classList.remove("pulso");
+      void $("nav-mensajes").offsetWidth;
+      $("nav-mensajes").classList.add("pulso");
+    }
+    mensajesAntes = n;
+    $("nav-mensajes").hidden = !n;
+    $("nav-mensajes").textContent = n || "";
+    $("nav-mensajes").title = n ? (n === 1 ? "1 mensaje nuevo" : n + " mensajes nuevos") : "";
+    moverIndicador();                                       // el contador cambia el ancho del botón
+  }
+
+  function pintarTraslados() {
+    if (!entidadActiva) { $("lista-traslados").innerHTML = ""; return; }
+    if (esAdmin) { pintarTrasladosAdmin(); return; }
+    $("tras-ceja").textContent = "Mi institución";
+    $("tras-entidad").textContent = entidadActiva;
+    var todas = datos.solicitudes.filter(function (s) { return bienPorId(s.bienId); });
+    var grupos = {
+      nospidieron: todas.filter(function (s) { return bienPorId(s.bienId).entidad === entidadActiva; }),
+      pedimos: todas.filter(function (s) { return s.solicitante === entidadActiva; })
+    };
+    var mios = datos.bienes.filter(function (b) { return b.entidad === entidadActiva; });
+
+    function avisos(lista) {
+      var toca = lista.filter(leToca).length;
+      var nuevos = lista.reduce(function (n, s) { return n + (s.noLeidos || 0); }, 0);
+      return (toca ? '<span class="toca">' + toca + " por atender</span>" : "") +
+        (nuevos ? '<span class="toca">' + nuevos + (nuevos === 1 ? " mensaje nuevo" : " mensajes nuevos") + "</span>" : "");
+    }
+    function cuantos(situacion) { return mios.filter(function (b) { return b.situacion === situacion; }).length; }
+
+    pintarPestana("nospidieron", grupos.nospidieron.length, "Nos solicitaron", "solicitudes sobre los bienes que publicamos", avisos(grupos.nospidieron));
+    pintarPestana("pedimos", grupos.pedimos.length, "Solicitamos", "bienes que pedimos a otras instituciones", avisos(grupos.pedimos));
+    pintarPestana("publicamos", mios.length, "Publicamos",
+      cuantos("disponible") + " disponibles · " + cuantos("reservado") + " en reserva · " + cuantos("trasladado") + " trasladados");
+
+    var consultasNuevas = datos.consultas.reduce(function (n, c) { return n + c.noLeidos; }, 0);
+    pintarPestana("consultas", datos.consultas.length, "Consultas", "mensajes antes de solicitar un bien",
+      consultasNuevas ? '<span class="toca">' + consultasNuevas + (consultasNuevas === 1 ? " mensaje nuevo" : " mensajes nuevos") + "</span>" : "");
+
+    if (pestanaTraslados === "consultas") {
+      var visibles = !document.querySelector('[data-vista="traslados"]').hidden;
+      var recibidas = datos.consultas.filter(function (c) { return c.interesado !== entidadActiva; });
+      var enviadas = datos.consultas.filter(function (c) { return c.interesado === entidadActiva; });
+      var abierta = consultaAbierta && datos.consultas.find(function (c) { return c.bienId === consultaAbierta.bienId && c.interesado === consultaAbierta.interesado; });
+      if (abierta) {
+        var bc = bienPorId(abierta.bienId), mia = abierta.interesado === entidadActiva;
+        $("tras-sub").textContent = mia ? "Consulta enviada" : "Consulta recibida";
+        if (visibles && abierta.noLeidos) marcarConsultaLeida(abierta.bienId, abierta.interesado);
+        ponerHTML($("lista-traslados"), '<div><button class="fantasma" data-conv-volver="1" style="padding:0;margin-bottom:14px">Volver a la lista de consultas</button></div>' +
+          '<article class="traslado"><div class="conv-cab"><div><span class="ceja">' +
+          (mia ? "Consultamos a " + limpio(sigla(bc.entidad)) : limpio(sigla(abierta.interesado)) + " nos consulta") + "</span>" +
+          "<h3>" + limpio(bc.nombre) + " (" + cantidadTexto(bc) + ')</h3></div><button class="btn chico linea" data-detalle="' + bc.id + '">Ver el bien</button></div>' +
+          '<p class="nota">Privado: solo lo ven ' + limpio(sigla(bc.entidad)) + " y " + limpio(sigla(abierta.interesado)) + ".</p>" + hiloConsultaHTML(bc, abierta.interesado) + "</article>");
+        return;
+      }
+      consultaAbierta = null;
+      var lado = consultasLado || (recibidas.length || !enviadas.length ? "recibidas" : "enviadas");
+      var listaC = (lado === "recibidas" ? recibidas : enviadas).slice().sort(function (x, y) { return ultimoId(y) - ultimoId(x); });
+      function botonLado(k, rotulo, grupo) {
+        var nuevos = grupo.reduce(function (n, c) { return n + c.noLeidos; }, 0);
+        return '<button type="button" data-conv-lado="' + k + '" aria-pressed="' + (lado === k) + '">' + rotulo + " (" + grupo.length + ")" +
+          (nuevos ? '<span class="toca">' + nuevos + (nuevos === 1 ? " nuevo" : " nuevos") + "</span>" : "") + "</button>";
+      }
+      $("tras-sub").textContent = lado === "recibidas" ? "Consultas recibidas sobre nuestros bienes" : "Consultas que enviamos a otras instituciones";
+      ponerHTML($("lista-traslados"), '<div class="lados" role="group" aria-label="Consultas">' + botonLado("recibidas", "Recibidas", recibidas) + botonLado("enviadas", "Enviadas", enviadas) + "</div>" +
+        (listaC.length ? '<div class="convs">' + listaC.map(function (c) {
+          return filaConsulta(c, 'data-conv-bien="' + c.bienId + '" data-conv-con="' + limpio(c.interesado) + '"');
+        }).join("") + "</div>" : '<div class="vacio" style="margin-bottom:20px">' + (lado === "recibidas"
+          ? "Ninguna institución ha consultado por los bienes que publicamos."
+          : "No hemos enviado consultas. Para preguntar por un bien antes de solicitarlo, abra su detalle.") + "</div>"));
+      return;
+    }
+
+    if (pestanaTraslados === "publicamos") {
+      $("tras-sub").innerHTML = 'Bienes que publicamos<button class="btn chico" data-ir="publicar">Publicar un bien</button>';
+      mios.sort(function (a, b) { return a.fecha < b.fecha ? 1 : (a.fecha > b.fecha ? -1 : b.id - a.id); });
+      $("lista-traslados").innerHTML = mios.length
+        ? mios.map(fichaPublicado).join("")
+        : '<div class="vacio" style="margin-bottom:20px">Su institución aún no ha publicado bienes.</div>';
+      return;
+    }
+
+    $("tras-sub").textContent = pestanaTraslados === "pedimos" ? "Solicitudes que hicimos" : "Solicitudes que nos hicieron";
+    function cerrada(s) { return s.rechazada || s.estado === 4 ? 1 : 0; }
+    var lista = grupos[pestanaTraslados].slice().sort(function (a, b) {
+      return cerrada(a) - cerrada(b) || (leToca(b) ? 1 : 0) - (leToca(a) ? 1 : 0) || (a.fecha < b.fecha ? 1 : -1);
+    });
+
+    if (!lista.length) {
+      $("lista-traslados").innerHTML = '<div class="vacio" style="margin-bottom:20px">' +
+        (pestanaTraslados === "pedimos" ? "Su institución no ha pedido ningún bien." : "Su institución no ha recibido solicitudes.") + "</div>";
+      return;
+    }
+    // Si se estaba escribiendo un mensaje, el cursor vuelve a su sitio después de repintar.
+    var activo = document.activeElement, enFoco = activo && activo.dataset ? activo.dataset.borrador : null;
+    var cursor = enFoco ? activo.selectionStart : 0;
+    $("lista-traslados").innerHTML = lista.map(function (s) { return fichaTraslado(s, false); }).join("");
+    if (enFoco) {
+      var campo = document.querySelector('#lista-traslados textarea[data-borrador="' + enFoco + '"]');
+      if (campo) { campo.focus(); campo.setSelectionRange(cursor, cursor); }
+    }
+    document.querySelectorAll("#lista-traslados details.hilo[open] .mensajes").forEach(function (m) { m.scrollTop = m.scrollHeight; });
+    // Un hilo abierto con mensajes nuevos se da por leído.
+    lista.forEach(function (s) { if (hilosAbiertos[s.id] && s.noLeidos) marcarLeido(s.id); });
+  }
+
+  function pintarTodo() {
+    $("pub-entidad").textContent = entidadActiva || "";
+    pintarSesion();
+    pintarAvisoMensajes();
+    pintarCifras();
+    pintarBienes();
+    pintarTraslados();
+    pintarRastreo();
+    pintarDetalle();
+  }
+
+  // destino: inicio, bienes (inicio, bajando a la lista), publicar o traslados
+  function ir(destino) {
+    if ((destino === "publicar" || destino === "traslados") && !entidadActiva) { pedirIngreso(destino); return; }
+    if (destino === "publicar" && esAdmin) { avisar("El administrador solo consulta."); return; }
+    if (destino === "publicar" && editando !== null && !abriendoEdicion) modoFormulario(null);   // Publicar un bien siempre abre el formulario en blanco
+    var vista = destino === "bienes" ? "inicio" : destino;
+    document.querySelectorAll("[data-vista]").forEach(function (v) { v.hidden = v.dataset.vista !== vista; });
+    document.querySelectorAll(".nav ul button").forEach(function (b) {
+      if (b.dataset.ir === destino) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    moverIndicador();
+    if (destino === "traslados") pintarTraslados();
+    if (destino === "bienes") $("bienes").scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+
+  // Arranque
+  // La barra se compacta al bajar. Los dos umbrales evitan que tiemble justo en el punto de cambio.
+  function ajustarBarra() {
+    var nav = document.querySelector(".nav"), y = window.scrollY;
+    if (y > 70) nav.classList.add("compacta"); else if (y < 20) nav.classList.remove("compacta");
+  }
+  window.addEventListener("scroll", ajustarBarra, { passive: true });
+  window.addEventListener("resize", moverIndicador);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moverIndicador);
+  ajustarBarra();
+  moverIndicador();
+
+  var soloPresentacion = new URLSearchParams(location.search).has("presentacion");
+  if (soloPresentacion) document.body.classList.add("solo-presentacion");
+  opciones($("f-categoria"), CATEGORIAS, "Todos los renglones");
+  opciones($("p-categoria"), CATEGORIAS);
+  pintarSesion();
+  refrescar().then(function () {
+    // Un enlace con ?gestion=SIBE-2026-00054 abre directamente el rastreo de esa gestión.
+    var gestionEnlace = new URLSearchParams(location.search).get("gestion");
+    if (gestionEnlace) rastrear(gestionEnlace);
+
+  }, function (e) { avisar(e.message); });
+
+  // Lo que registra otra institución aparece sin recargar: se consulta cada 15 segundos.
+  setInterval(function () {
+    if (soloPresentacion || document.visibilityState !== "visible" || document.querySelector("dialog[open]:not(#dlg-bien)")) return;
+    refrescar().catch(function () {});
+  }, 15000);
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ir]");
+    if (b) { ir(b.dataset.ir); return; }
+    if (e.target.closest("[data-ingresar]")) { if ($("dlg-bien").open) $("dlg-bien").close(); pedirIngreso(null); return; }
+    if (e.target.closest("#det-cerrar")) { $("dlg-bien").close(); return; }
+    var det = e.target.closest("[data-detalle]");
+    if (det) { abrirDetalle(Number(det.dataset.detalle)); return; }
+    var gal = e.target.closest("[data-gal], [data-gal-ir]");
+    if (gal && detalleBien !== null) {
+      var total = (bienPorId(detalleBien).fotos || []).length;
+      detalleFoto = gal.dataset.galIr !== undefined ? Number(gal.dataset.galIr) : (detalleFoto + Number(gal.dataset.gal) + total) % total;
+      pintarDetalle();
+      return;
+    }
+    var conv = e.target.closest("[data-conv-bien]");
+    if (conv) { consultaAbierta = { bienId: Number(conv.dataset.convBien), interesado: conv.dataset.convCon }; pintarTraslados(); return; }
+    if (e.target.closest("[data-conv-volver]")) { consultaAbierta = null; pintarTraslados(); return; }
+    var ladoC = e.target.closest("[data-conv-lado]");
+    if (ladoC) { consultasLado = ladoC.dataset.convLado; pintarTraslados(); return; }
+    var hiloD = e.target.closest("[data-det-hilo]");
+    if (hiloD) { detalleHilo = hiloD.dataset.detHilo; pintarDetalle(); return; }
+    if (e.target.closest("[data-det-volver]")) { detalleHilo = null; pintarDetalle(); return; }
+    var ed = e.target.closest("[data-editar]");
+    if (ed) { abrirEdicion(Number(ed.dataset.editar)); return; }
+    var modo = e.target.closest("[data-modalidad]");
+    if (modo && detalleBien !== null) {
+      api("POST", "api/bienes/" + detalleBien + "/modalidad", { parcial: modo.dataset.modalidad === "parcial" }).then(function (d) {
+        avisar(d.bien.parcial ? "El lote ahora acepta cantidades parciales." : "El lote ahora se entrega solo completo.");
+        return refrescar();
+      }).catch(fallo);
+      return;
+    }
+    var quitar = e.target.closest("[data-quitar-foto]");
+    if (quitar && detalleBien !== null) {
+      if (!confirm("Se quitará esta foto del bien. ¿Continuar?")) return;
+      api("POST", "api/bienes/" + detalleBien + "/fotos/" + quitar.dataset.quitarFoto + "/quitar").then(function () {
+        avisar("Foto quitada.");
+        return refrescar();
+      }).catch(fallo);
+      return;
+    }
+    var irSol = e.target.closest("[data-ver-solicitud]");
+    if (irSol) {                                  // desde un bien publicado, a su solicitud
+      pestanaTraslados = "nospidieron";
+      pintarTraslados();
+      var ficha = $("sol-" + irSol.dataset.verSolicitud);
+      if (ficha) {
+        ficha.scrollIntoView({ block: "center" });
+        ficha.classList.add("destello");
+        setTimeout(function () { ficha.classList.remove("destello"); }, 2200);
+      }
+      return;
+    }
+    var ver = e.target.closest("button[data-ver]");
+    if (ver) {
+      var id = Number(ver.dataset.ver);
+      var sv = datos.solicitudes.find(function (x) { return x.id === id; }) || (rastreo.solicitud && rastreo.solicitud.id === id ? rastreo.solicitud : null);
+      if (sv && sv.resolucion) verResolucion(sv);
+    }
+  });
+
+  // --- menú desplegable (teléfono)
+  function cerrarMenu() {
+    document.querySelector(".nav").classList.remove("abierta");
+    $("menu-btn").setAttribute("aria-expanded", "false");
+  }
+  $("menu-btn").addEventListener("click", function () {
+    var abierta = document.querySelector(".nav").classList.toggle("abierta");
+    this.setAttribute("aria-expanded", abierta ? "true" : "false");
+  });
+  document.querySelector(".nav").addEventListener("click", function (e) { if (e.target.closest("[data-ir]")) cerrarMenu(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarMenu(); });
+
+  // --- sesión
+  $("sesion-boton").addEventListener("click", function () {
+    if (!entidadActiva) { pedirIngreso(null); return; }
+    api("POST", "api/salir").then(function () {
+      huella = "";
+      return refrescar();
+    }).then(function () { ir("inicio"); avisar("Sesión cerrada."); }, fallo);
+  });
+
+  function verClave(visible) {
+    $("in-clave").type = visible ? "text" : "password";
+    $("in-ver").textContent = visible ? "Ocultar" : "Ver";
+    $("in-ver").setAttribute("aria-pressed", visible ? "true" : "false");
+  }
+  $("in-ver").addEventListener("click", function () { verClave($("in-clave").type === "password"); $("in-clave").focus(); });
+
+  $("in-cancelar").addEventListener("click", function () { $("dlg-ingreso").close(); });
+
+  $("form-ingreso").addEventListener("submit", function (e) {
+    e.preventDefault();
+    $("in-error").textContent = "";
+    $("in-entrar").disabled = true;
+    api("POST", "api/ingresar", { usuario: $("in-usuario").value.trim(), clave: $("in-clave").value }).then(function () {
+      huella = "";
+      return refrescar();
+    }).then(function () {
+      $("dlg-ingreso").close();
+      $("in-clave").value = "";
+      avisar("Sesión iniciada: " + sigla(entidadActiva));
+      if (destinoTrasIngreso) ir(destinoTrasIngreso);
+    }, function (err) {
+      $("in-error").textContent = err.message;
+    }).then(function () { $("in-entrar").disabled = false; });
+  });
+
+  // --- bienes
+  ["f-texto", "f-categoria", "f-entidad", "f-situacion"].forEach(function (id) {
+    $(id).addEventListener("input", pintarBienes);
+  });
+
+  $("busca-heroe").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (pareceGestion($("h-texto").value)) { rastrear($("h-texto").value); return; }
+    $("f-texto").value = $("h-texto").value;
+    pintarBienes();
+    ir("bienes");
+  });
+
+  // Rastreo desde el panel Mi institución: el resultado aparece ahí mismo, sin cambiar de vista.
+  $("form-rastrear-panel").addEventListener("submit", function (e) {
+    e.preventDefault();
+    rastreo.texto = $("gp-texto").value.trim();
+    $("g-texto").value = rastreo.texto;
+    consultarRastreo();
+  });
+  $("gp-resultado").addEventListener("click", function (e) {
+    if (!e.target.closest("#gp-cerrar")) return;
+    rastreo.texto = ""; $("gp-texto").value = ""; $("g-texto").value = "";
+    consultarRastreo();
+  });
+
+  $("form-rastrear").addEventListener("submit", function (e) {
+    e.preventDefault();
+    rastrear($("g-texto").value);
+  });
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-solicitar]");
+    if (!b || !entidadActiva || esAdmin) return;
+    if ($("dlg-bien").open) $("dlg-bien").close();
+    bienEnSolicitud = bienPorId(Number(b.dataset.solicitar));
+    var bs = bienEnSolicitud, libres = disponiblesDe(bs);
+    $("sol-cantidad-caja").hidden = !bs.parcial;
+    $("sol-cantidad").required = !!bs.parcial;
+    $("sol-cantidad").max = libres;
+    $("sol-cantidad").value = libres;
+    $("sol-cantidad-nota").textContent = (libres === 1 ? "Solo puede pedir 1: " : "Puede pedir de 1 a " + libres + ": ") + (libres < bs.cantidad ? (libres === 1 ? "queda 1" : "quedan " + libres) + " de las " + bs.cantidad + " unidades del lote." : "el lote tiene " + unidades(bs.cantidad) + ".");
+    $("sol-resumen").textContent = bienEnSolicitud.nombre + (bs.parcial ? "" : " (lote completo: " + unidades(bienEnSolicitud.cantidad) + ")") + ", que ofrece " +
+      sigla(bienEnSolicitud.entidad) + ". Solicita: " + sigla(entidadActiva) + ".";
+    $("sol-justificacion").value = "";
+    $("dlg-solicitar").showModal();
+  });
+
+  $("sol-cancelar").addEventListener("click", function () { $("dlg-solicitar").close(); });
+
+  $("form-solicitar").addEventListener("submit", function () {
+    if (!bienEnSolicitud) return;
+    var pedido = { bienId: bienEnSolicitud.id, justificacion: $("sol-justificacion").value.trim() };
+    if (bienEnSolicitud.parcial) pedido.cantidad = parseInt($("sol-cantidad").value, 10);
+    api("POST", "api/solicitudes", pedido).then(function (d) {
+      pestanaTraslados = "pedimos";
+      return refrescar().then(function () {
+        ir("traslados");
+        avisar("Solicitud enviada. Número de gestión: " + d.solicitud.gestion);
+      });
+    }).catch(fallo);
+  });
+
+  $("p-foto").addEventListener("change", function () {
+    var rechazadas = 0;
+    Array.prototype.forEach.call(this.files, function (f) {
+      if ((f.type !== "image/jpeg" && f.type !== "image/png") || fotosPendientes.length >= 100) { rechazadas++; return; }
+      fotosPendientes.push({ archivo: f, url: URL.createObjectURL(f) });
+    });
+    this.value = "";                              // así se pueden seguir agregando, también una por una
+    pintarFotosPendientes();
+    if (rechazadas) avisar(rechazadas === 1 ? "Una foto no se agregó: debe ser JPG o PNG." : rechazadas + " fotos no se agregaron: deben ser JPG o PNG.");
+  });
+  $("p-fotos-lista").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-quitar-pendiente]");
+    if (!b) return;
+    var quitada = fotosPendientes.splice(Number(b.dataset.quitarPendiente), 1)[0];
+    URL.revokeObjectURL(quitada.url);
+    pintarFotosPendientes();
+  });
+  // Artículos: lo que se escribe en la cuadrícula se guarda al vuelo; la cantidad del lote son las filas llenas.
+  $("form-publicar").addEventListener("input", function (e) {
+    var c = e.target;
+    if (!c.dataset || c.dataset.art === undefined) return;
+    arts[Number(c.dataset.art)][c.dataset.campo] = c.value;
+    pintarResumenArticulos();
+  });
+  $("form-publicar").addEventListener("change", function (e) {
+    if (e.target.name === "p-tipo" || e.target.name === "p-forma") {
+      if (e.target.name === "p-tipo" && e.target.value === "vehiculo" && editando === null) $("p-categoria").value = categoriaDe(325);
+      if (e.target.name === "p-forma" && e.target.value === "lote") $("p-cuad").hidden = false;
+      pintarArticulos();
+    }
+  });
+  $("form-publicar").addEventListener("click", function (e) {
+    if (e.target.closest("#p-cuad-abre")) { $("p-cuad").hidden = !$("p-cuad").hidden; pintarResumenArticulos(); return; }
+    if (e.target.closest("#p-art-mas")) { agregarFilas(1); return; }
+    if (e.target.closest("#p-art-mas5")) { agregarFilas(5); return; }
+    var q = e.target.closest("[data-art-quitar]");
+    if (q) { arts.splice(Number(q.dataset.artQuitar), 1); pintarArticulos(); }
+  });
+  // Pegar desde Excel: varias filas o columnas copiadas se reparten en la cuadrícula a partir de la celda elegida.
+  $("p-cuad-tabla").addEventListener("paste", function (e) {
+    var c = e.target, pegado = (e.clipboardData || window.clipboardData).getData("text");
+    if (!c.dataset || c.dataset.art === undefined || !/[\t\n]/.test(pegado.replace(/\s+$/, ""))) return;
+    e.preventDefault();
+    var orden = columnas().map(function (x) { return x[0]; }).concat(["estado", "valor"]);
+    var fila0 = Number(c.dataset.art), col0 = orden.indexOf(c.dataset.campo);
+    pegado.replace(/\r/g, "").replace(/\n+$/, "").split("\n").forEach(function (linea, k) {
+      var i = fila0 + k;
+      if (i >= MAX_ARTICULOS) return;
+      while (arts.length <= i) arts.push(artVacio());
+      linea.split("\t").forEach(function (v, j) {
+        var campo = orden[col0 + j];
+        v = v.trim();
+        if (!campo) return;
+        if (campo === "estado") { if (/regular/i.test(v)) arts[i].estado = "Regular"; else if (/bueno/i.test(v)) arts[i].estado = "Bueno"; }
+        else if (campo === "valor" || campo === "km") arts[i][campo] = v.replace(/[^\d.]/g, "");
+        else arts[i][campo] = v.slice(0, 60);
+      });
+    });
+    pintarArticulos();
+  });
+  $("p-lista").addEventListener("change", function () {
+    var f = this.files[0];
+    this.value = "";
+    if (!f) return;
+    api("POST", "api/codigos/leer", f, true).then(function (d) {
+      d.codigos.forEach(function (codigo, i) {
+        while (arts.length <= i) arts.push(artVacio());
+        arts[i].codigo = codigo;
+      });
+      pintarArticulos();
+      avisar(d.codigos.length === 1 ? "Se cargó 1 código en la cuadrícula." : "Se cargaron " + d.codigos.length + " códigos en la cuadrícula.");
+    }).catch(fallo);
+  });
+  pintarArticulos();
+
+  // La entidad que publicó un bien puede agregarle o cambiarle la foto desde su ficha.
+  document.addEventListener("change", function (e) {
+    var lista = e.target.closest("input[data-codigos-bien]");
+    if (lista && lista.files[0]) {
+      subirCodigos(Number(lista.dataset.codigosBien), lista.files[0]).then(function (d) {
+        avisar("Lista guardada: " + d.bien.codigos.length + " códigos.");
+        return refrescar();
+      }).catch(fallo);
+      return;
+    }
+    var campo = e.target.closest("input[data-foto-bien]");
+    if (!campo || !campo.files.length) return;
+    avisar(campo.files.length === 1 ? "Subiendo la foto..." : "Subiendo " + campo.files.length + " fotos...");
+    subirFotos(Number(campo.dataset.fotoBien), campo.files).then(function (r) {
+      avisar(r.fallos ? (r.total - r.fallos) + " de " + r.total + " fotos guardadas; las demás no se pudieron subir." : (r.total === 1 ? "Foto guardada." : r.total + " fotos guardadas."));
+      return refrescar();
+    }).catch(fallo);
+  });
+
+  // El aviso de cierre llega un instante después: si ya se abrió otra ficha, no se toca.
+  $("dlg-bien").addEventListener("close", function () { if (!$("dlg-bien").open) detalleBien = null; });
+
+  // Consultas: enviar un mensaje sobre un bien antes de solicitarlo.
+  document.addEventListener("submit", function (e) {
+    var f = e.target.closest("form[data-consulta]");
+    if (!f) return;
+    e.preventDefault();
+    var bienId = Number(f.dataset.consulta), con = f.dataset.con, campo = f.querySelector("textarea"), mensaje = campo.value.trim();
+    if (!mensaje) return;
+    f.querySelector("button").disabled = true;
+    api("POST", "api/bienes/" + bienId + "/consultas", { texto: mensaje, con: con }).then(function () {
+      delete borradores["c" + bienId + "|" + con];
+      campo.value = "";
+      return refrescar();
+    }).catch(fallo).then(function () { f.querySelector("button").disabled = false; });
+  });
+
+  $("form-publicar").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var formulario = this, fotos = fotosPendientes.map(function (f) { return f.archivo; });
+    var falta = revisarArticulos();
+    if (falta) {
+      if (radio("p-forma") === "lote" && $("p-cuad").hidden) { $("p-cuad").hidden = false; pintarResumenArticulos(); }
+      avisar(falta.mensaje);
+      var celda = $("p-a-" + falta.i + "-" + falta.campo);
+      if (celda) { celda.focus(); celda.scrollIntoView({ block: "center" }); }
+      return;
+    }
+    var unidadesLote = cantidadFormulario();
+    if (editando !== null) {
+      api("POST", "api/bienes/" + editando + "/editar", datosFormulario()).then(function () {
+        modoFormulario(null);
+        return refrescar();
+      }).then(function () {
+        pestanaTraslados = "publicamos";
+        pintarTraslados();
+        ir("traslados");
+        avisar("Publicación actualizada.");
+      }).catch(fallo);
+      return;
+    }
+    // Regla del lote: una foto por cada unidad.
+    if (fotos.length !== unidadesLote) {
+      avisar((radio("p-forma") === "lote" ? "El lote tiene " + unidades(unidadesLote) : "Es un bien individual") + " y hay " + fotos.length + (fotos.length === 1 ? " foto" : " fotos") + ". Debe haber una foto por cada unidad.");
+      $("p-foto-caja").scrollIntoView({ block: "center" });
+      return;
+    }
+    api("POST", "api/bienes", datosFormulario()).then(function (d) {
+      // El bien ya quedó publicado; si la foto falla, se avisa y se puede agregar después desde la ficha.
+      var avisos = [];
+      return subirFotos(d.bien.id, fotos).then(function (r) {
+        if (r.fallos) avisos.push(r.fallos + " de " + r.total + " fotos no se pudieron subir");
+      }).then(function () { formulario.dataset.avisos = avisos.join("; "); });
+    }).then(function () {
+      modoFormulario(null);
+      $("f-texto").value = ""; $("f-categoria").value = ""; $("f-entidad").value = ""; $("f-situacion").value = "disponible";
+      return refrescar().then(function () {
+        pestanaTraslados = "publicamos";
+        pintarTraslados();
+        ir("traslados");
+        avisar(formulario.dataset.avisos ? "Bien publicado, pero " + formulario.dataset.avisos + "." : "Bien publicado. Ya lo pueden ver las demás entidades.");
+      });
+    }).catch(fallo);
+  });
+
+  // --- solicitudes y pasos
+  document.querySelector(".pestanas").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]");
+    if (!b) return;
+    pestanaTraslados = b.dataset.tab;
+    pintarTraslados();
+  });
+
+  var PASO_TEXTOS = {
+    recibida: { titulo: "Marcar solicitud recibida", texto: "Su entidad recibe la solicitud y acepta entregar el bien.", boton: "Marcar recibida" },
+    rechazar: { titulo: "Rechazar la solicitud", texto: "El bien vuelve a quedar disponible para otras entidades. La otra institución verá el motivo.", boton: "Rechazar", nota: "Motivo del rechazo", motivo: true },
+    cancelar: { titulo: "Cancelar la solicitud", texto: "Use esta opción si el traslado no se va a realizar. El bien sale de la reserva y vuelve a quedar disponible para todas las instituciones. La otra institución verá el motivo.", boton: "Cancelar la solicitud", nota: "Motivo de la cancelación", motivo: true },
+    enviado: { titulo: "Registrar bien enviado", texto: "Su entidad entregó o despachó el bien.", boton: "Registrar envío", inv: "Código de inventario del bien en ", archivo: "opcional" },
+    adjuntar: { titulo: "Adjuntar la resolución", texto: "La verán las dos entidades en esta solicitud.", boton: "Adjuntar", archivo: "obligatorio" },
+    recibido: { titulo: "Registrar bien recibido", texto: "Su entidad recibió el bien y lo ingresó a su inventario.", boton: "Registrar recepción", inv: "Código de inventario nuevo en " },
+    visto: { titulo: "Dar visto bueno al traslado", texto: "Con el visto bueno de las dos entidades el traslado queda culminado.", boton: "Dar visto bueno" }
+  };
+  var PASO_AVISOS = {
+    recibida: "Solicitud marcada como recibida.", rechazar: "Solicitud rechazada. El bien vuelve a estar disponible.",
+    cancelar: "Solicitud cancelada. El bien vuelve a estar disponible.",
+    enviado: "Envío registrado.", recibido: "Recepción registrada. Falta el visto bueno de las dos entidades."
+  };
+
+  $("lista-traslados").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-paso]");
+    if (!b) return;
+    var s = datos.solicitudes.find(function (x) { return x.id === Number(b.dataset.id); });
+    if (!s) return;
+    var c = PASO_TEXTOS[b.dataset.paso], bien = bienPorId(s.bienId);
+    pasoPendiente = { id: s.id, paso: b.dataset.paso };
+    $("paso-ceja").textContent = "Gestión " + gestionDe(s) + " · " + bien.nombre;
+    $("paso-titulo").textContent = c.titulo;
+    $("paso-texto").textContent = c.texto;
+    $("paso-inv-caja").hidden = !c.inv;
+    $("paso-inv-etq").textContent = c.inv ? c.inv + sigla(entidadActiva) : "";
+    $("paso-inv").value = "";
+    $("paso-archivo-caja").hidden = !c.archivo;
+    $("paso-archivo").value = "";
+    $("paso-archivo").required = c.archivo === "obligatorio";
+    $("paso-nota-etq").hidden = $("paso-nota").hidden = b.dataset.paso === "adjuntar";
+    $("paso-nota-etq").textContent = c.nota || "Nota";
+    $("paso-nota").required = !!c.motivo;
+    $("paso-nota").placeholder = c.motivo ? "Obligatorio" : "Opcional: número de oficio, acta o quién lo registra";
+    $("paso-cancelar").textContent = b.dataset.paso === "cancelar" ? "Volver" : "Cancelar";
+    $("paso-nota").value = "";
+    $("paso-confirmar").textContent = c.boton;
+    $("dlg-paso").showModal();
+  });
+
+  // --- mensajes de cada solicitud
+  $("lista-traslados").addEventListener("toggle", function (e) {      // "toggle" no burbujea: se escucha en captura
+    var d = e.target;
+    if (!d.dataset || !d.dataset.hilo) return;
+    var id = Number(d.dataset.hilo);
+    hilosAbiertos[id] = d.open;
+    if (!d.open) return;
+    var m = d.querySelector(".mensajes");
+    if (m) m.scrollTop = m.scrollHeight;
+    var s = datos.solicitudes.find(function (x) { return x.id === id; });
+    if (s && s.noLeidos) marcarLeido(id);
+  }, true);
+
+  document.addEventListener("input", function (e) {
+    if (e.target.dataset && e.target.dataset.borrador) borradores[e.target.dataset.borrador] = e.target.value;
+  });
+
+  $("lista-traslados").addEventListener("submit", function (e) {
+    var f = e.target.closest("form[data-mensaje]");
+    if (!f) return;
+    e.preventDefault();
+    var id = Number(f.dataset.mensaje), campo = f.querySelector("textarea"), mensaje = campo.value.trim();
+    if (!mensaje) return;
+    f.querySelector("button").disabled = true;
+    api("POST", "api/solicitudes/" + id + "/mensajes", { texto: mensaje }).then(function () {
+      delete borradores[id];
+      campo.value = "";
+      hilosAbiertos[id] = true;
+      return refrescar();
+    }).catch(fallo).then(function () { var b = document.querySelector('form[data-mensaje="' + id + '"] button'); if (b) b.disabled = false; });
+  });
+
+  $("paso-cancelar").addEventListener("click", function () { $("dlg-paso").close(); });
+
+  $("form-paso").addEventListener("submit", function () {
+    if (!pasoPendiente) return;
+    var id = pasoPendiente.id, paso = pasoPendiente.paso;
+    pasoPendiente = null;
+    var archivo = $("paso-archivo").files[0] || null;
+    if (archivo) {
+      var problema = archivoValido(archivo);
+      if (problema) { avisar(problema + " No se registró nada."); return; }
+    }
+    var tarea;
+    if (paso === "adjuntar") {
+      if (!archivo) return;
+      tarea = subirResolucion(id, archivo);
+    } else {
+      tarea = api("POST", "api/solicitudes/" + id + "/paso", { paso: paso, nota: $("paso-nota").value.trim(), inv: $("paso-inv").value.trim() }).then(function (d) {
+        var s = d.solicitud;
+        if (paso === "visto") avisar(s.estado === 4 ? "Traslado culminado con el visto bueno de las dos entidades." : "Visto bueno registrado. Falta el de la otra entidad.");
+        else avisar(PASO_AVISOS[paso]);
+        if (archivo) return subirResolucion(id, archivo);
+      });
+    }
+    tarea.then(function () { return refrescar(); }).catch(fallo);
+  });
+
+  // --- presentación
+  var laminas = Array.prototype.slice.call(document.querySelectorAll("#mazo .lamina"));
+  var laminaActual = 0;
+
+  function verLamina(n) {
+    laminaActual = Math.max(0, Math.min(laminas.length - 1, n));
+    laminas.forEach(function (l, i) { l.hidden = i !== laminaActual; });
+    $("mazo-cuenta").textContent = (laminaActual + 1) + " de " + laminas.length;
+    $("mazo-pie").textContent = laminaActual ? "SIBE · " + (laminaActual + 1) : "";
+    $("mazo-atras").disabled = laminaActual === 0;
+    $("mazo-sigue").disabled = laminaActual === laminas.length - 1;
+  }
+
+  $("mazo-atras").addEventListener("click", function () { verLamina(laminaActual - 1); });
+  $("mazo-sigue").addEventListener("click", function () { verLamina(laminaActual + 1); });
+  $("mazo").addEventListener("click", function () { if (document.fullscreenElement === $("mazo")) verLamina(laminaActual + 1); });
+  $("mazo").addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === " ") { e.preventDefault(); verLamina(laminaActual + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); verLamina(laminaActual - 1); }
+    else if (e.key === "Home") verLamina(0);
+    else if (e.key === "End") verLamina(laminas.length - 1);
+  });
+  $("mazo-pantalla").addEventListener("click", function () {
+    var m = $("mazo");
+    if (!m.requestFullscreen) { avisar("Este navegador no permite la pantalla completa."); return; }
+    m.requestFullscreen().then(function () { m.focus(); }, function () { avisar("No se pudo abrir la pantalla completa."); });
+  });
+  verLamina(0);
+
+  // --- visor de la resolución
+  $("arch-cerrar").addEventListener("click", function () { $("dlg-archivo").close(); });
+  $("dlg-archivo").addEventListener("close", function () {
+    var url = $("arch-marco").src;
+    $("arch-marco").src = "about:blank";
+    if (url.indexOf("blob:") === 0) URL.revokeObjectURL(url);
+  });
+})();
+</script>
+</body>
+</html>

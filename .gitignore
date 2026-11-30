@@ -1,0 +1,21 @@
+# Datos de uso: base, fotos, resoluciones y contraseñas de demostración
+app/datos/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+usuarios_demo.txt
+usuarios_prueba*.txt
+
+# Configuración local
+.env
+
+# Archivos que arma deploy/instalar.sh
+deploy/generado/
+
+# Python y editores
+__pycache__/
+*.pyc
+.venv/
+*.log
+.DS_Store

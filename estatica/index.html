@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SIBE · Sistema de Intercambio de Bienes del Estado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --acento:#009fe3; --acento-oscuro:#0b7ab8; --marino:#162136; --pizarra:#2b3a57; --acero:#657694;
+  --niebla:#bfc7d9; --blanco:#ffffff; --escarcha:#f2f5fa; --enlace:#3d66ae; --boton:#0b7ab8;
+  --borde-suave:#e3e9f2;
+  --verde:#1a7350; --verde-fondo:#e6f3ec; --ambar:#8a5a00; --ambar-fondo:#f8efdb; --rojo:#a3302a; --rojo-fondo:#f8e7e5;
+  --sombra: rgba(24,31,56,.25) 0 25px 45px -45px;
+  --fuente:'DM Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --ancho:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--fuente);color:var(--marino);background:var(--blanco);font-size:16px;line-height:1.5;letter-spacing:.013em}
+.cont{max-width:var(--ancho);margin:0 auto;padding:0 20px}
+.ceja{font-size:13px;font-weight:600;letter-spacing:.125em;text-transform:uppercase;color:var(--acero);line-height:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--boton);color:#fff;font:inherit;font-weight:600;font-size:16px;padding:14px 28px;border-radius:40px;border:0;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1), box-shadow .18s cubic-bezier(.2,.8,.2,1)}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--sombra)}
+.btn.chico{padding:11px 22px;font-size:15px}
+.btn.marino{background:var(--marino)}
+.btn.linea{background:transparent;color:var(--pizarra);border:1px solid var(--niebla)}
+.btn.linea:hover{background:var(--escarcha)}
+.btn.rojo{background:transparent;color:var(--rojo);border:1px solid var(--rojo)}
+.btn.rojo:hover{background:var(--rojo-fondo)}
+.fantasma{display:inline-flex;align-items:center;gap:8px;color:var(--enlace);font:inherit;font-size:16px;padding:8px 0;background:none;border:0;cursor:pointer}
+.fantasma:hover{text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+
+/* franja de aviso */
+.aviso{background:#0b1220;color:#fff;font-size:13px;font-weight:600;text-align:center;padding:9px 16px}
+
+/* navegación: barra marina para que el logotipo blanco del ministerio se lea */
+.nav{position:sticky;top:0;z-index:50;background:var(--marino);border-bottom:1px solid rgba(191,199,217,.18)}
+.nav .cont{display:flex;align-items:center;gap:20px;min-height:92px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.marca{font:inherit;background:var(--marino);border:0;cursor:pointer;text-align:left;color:#fff;line-height:1.15;display:flex;align-items:center;gap:18px;padding:0}
+/* "screen" funde el fondo negro del PNG con el marino; si el PNG es transparente se ve igual */
+.marca img{height:58px;width:auto;display:block;mix-blend-mode:screen}
+.marca .nombre{padding-left:18px;border-left:1px solid rgba(191,199,217,.35)}
+.marca b{display:block;font-size:24px;font-weight:700;letter-spacing:.08em}
+.marca .nombre span{font-size:12px;color:var(--niebla)}
+.nav ul{display:flex;gap:2px;list-style:none;margin-left:auto;flex-wrap:wrap}
+.nav ul button{font:inherit;font-size:15px;font-weight:500;color:var(--niebla);padding:9px 14px;border-radius:40px;background:none;border:0;cursor:pointer;transition:background-color .15s ease-out}
+.nav ul button:hover,.nav ul button[aria-current="page"]{background:rgba(255,255,255,.12);color:#fff}
+.nav ul button[aria-current="page"]{font-weight:600}
+.nav button:focus-visible{outline-color:#6fcbf3}
+
+/* quién entra */
+.quien{background:var(--escarcha);border-bottom:1px solid var(--borde-suave)}
+.quien .cont{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.quien label{font-size:14px;color:var(--acero)}
+.quien select{max-width:660px;flex:1 1 260px}
+select,input,textarea{font:inherit;color:var(--marino);background:var(--blanco);border:1px solid var(--niebla);border-radius:14px;padding:11px 14px;width:100%}
+input[type="search"],select{border-radius:40px;padding-left:18px}
+textarea{resize:vertical}
+
+/* héroe: una columna centrada, con el buscador como acción principal */
+.heroe{padding:84px 0 0;background:var(--escarcha);text-align:center}
+.heroe h1{font-size:clamp(36px,5.4vw,64px);line-height:1.08;font-weight:700;letter-spacing:-.015em;text-wrap:balance;max-width:18ch;margin:0 auto}
+.heroe h1 em{font-style:normal;color:var(--acento-oscuro)}
+.heroe .baja{color:var(--acero);font-size:18px;margin:24px auto 36px;max-width:56ch}
+.busca{display:flex;gap:8px;max-width:680px;margin:36px auto 0;background:var(--blanco);border:1px solid var(--niebla);border-radius:40px;padding:8px;box-shadow:var(--sombra)}
+.busca input{border:0;background:transparent;padding:10px 18px;flex:1;min-width:0}
+.busca input:focus-visible{outline:0}
+.busca:focus-within{border-color:var(--enlace)}
+.heroe .fantasma{margin-top:18px}
+.cifras{margin-top:72px;background:var(--marino);color:#fff;text-align:left}
+.cifras .cont{display:grid;grid-template-columns:repeat(4,1fr)}
+.cifras .dato{padding:30px 28px;border-left:1px solid rgba(191,199,217,.22)}
+.cifras .dato:first-child{border-left:0;padding-left:0}
+.cifras b{display:block;font-size:34px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cifras span{display:block;font-size:14px;color:var(--niebla);margin-top:6px}
+.cifras .dato.ahorro b{color:#6fcbf3}
+
+/* secciones */
+.seccion{padding:72px 0}
+.seccion h2{font-size:32px;line-height:1.25;font-weight:700;text-wrap:balance}
+.seccion .intro{color:var(--acero);margin:12px 0 36px;max-width:64ch}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tarjeta{background:var(--escarcha);border:1px solid var(--borde-suave);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px}
+.tarjeta h3{font-size:22px;font-weight:700;line-height:1.3}
+.tarjeta p{font-size:15px;color:var(--acero)}
+
+/* bienes */
+.filtros{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px;margin-bottom:14px}
+.conteo{font-size:14px;color:var(--acero);margin-bottom:22px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.bien{background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .2s ease-out, transform .2s ease-out}
+.bien:hover{box-shadow:var(--sombra);transform:translateY(-3px)}
+.foto{display:grid;place-items:center;aspect-ratio:16/9;background:var(--escarcha);border-bottom:1px solid var(--borde-suave);color:var(--acero);font-size:14px;font-weight:600;letter-spacing:.125em;text-transform:uppercase}
+.foto.caja{aspect-ratio:auto;height:140px;border:1px dashed var(--niebla);border-radius:14px}
+.bien .cuerpo{padding:22px 24px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.bien .tema{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bien .tema .ceja{color:var(--acento-oscuro);font-size:12px}
+.bien h3{font-size:19px;line-height:1.3;font-weight:700}
+.datos{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}
+.datos dt{color:var(--acero)}
+.desc{font-size:14px;color:var(--acero)}
+.bien .pie-b{margin-top:auto;padding-top:10px}
+.nota{font-size:13px;color:var(--acero)}
+.sello{display:inline-block;font-size:12px;font-weight:600;padding:3px 12px;border-radius:40px;white-space:nowrap}
+.s-disponible{background:var(--verde-fondo);color:var(--verde)}
+.s-reservado{background:var(--ambar-fondo);color:var(--ambar)}
+.s-trasladado{background:var(--escarcha);color:var(--enlace)}
+.s-rechazada{background:var(--rojo-fondo);color:var(--rojo)}
+.vacio{grid-column:1/-1;background:var(--escarcha);border:1px dashed var(--niebla);border-radius:20px;padding:36px;text-align:center;color:var(--acero)}
+
+/* código y especificaciones */
+.codigo{font-size:13px;color:var(--acero)}
+.codigo b{color:var(--marino);font-variant-numeric:tabular-nums}
+.specs{list-style:none;font-size:14px;display:grid;gap:3px}
+.specs b{font-weight:600;color:var(--pizarra)}
+details.mas summary{cursor:pointer;color:var(--enlace);font-size:14px;margin:4px 0}
+details.mas[open] summary{margin-bottom:6px}
+input[readonly]{background:var(--escarcha);color:var(--pizarra)}
+
+/* formulario y traslados */
+.hoja{background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;padding:32px;max-width:760px}
+.hoja label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.botones{display:flex;gap:10px;justify-content:flex-end;margin-top:24px;flex-wrap:wrap}
+.traslado{background:var(--blanco);border:1px solid var(--niebla);border-radius:20px;padding:28px;margin-bottom:20px;display:flex;flex-direction:column;gap:14px}
+.traslado h3{font-size:20px;line-height:1.3;font-weight:700}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.pasos li{font-size:13px;padding:10px 14px;border-radius:40px;background:var(--escarcha);color:var(--acero);border:1px solid var(--borde-suave);text-align:center}
+.pasos li.hecho{background:var(--verde-fondo);color:var(--verde);border-color:transparent;font-weight:600}
+.pasos li.actual{background:var(--marino);color:#fff;border-color:var(--marino);font-weight:600}
+.traslado .acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.traslado .cab{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pestanas{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.pestanas button{font:inherit;font-size:15px;font-weight:500;color:var(--pizarra);background:var(--blanco);border:1px solid var(--niebla);border-radius:40px;padding:10px 20px;cursor:pointer}
+.pestanas button[aria-selected="true"]{background:var(--marino);border-color:var(--marino);color:#fff;font-weight:600}
+.pestanas .toca{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;background:var(--ambar-fondo);color:var(--ambar);border-radius:40px;padding:1px 10px}
+.vistos{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vistos li{font-size:14px;padding:12px 16px;border-radius:14px;border:1px solid var(--borde-suave);background:var(--escarcha);color:var(--acero)}
+.vistos li b{display:block;color:var(--marino);font-weight:600}
+.vistos li.dado{background:var(--verde-fondo);border-color:transparent;color:var(--verde)}
+.historial{list-style:none;font-size:14px;display:grid;gap:8px;border-left:2px solid var(--borde-suave);padding-left:16px;margin-top:4px}
+.historial li b{color:var(--marino);font-weight:600}
+.historial li span{color:var(--acero)}
+
+/* rastreo por número de gestión */
+.busca.izq{margin:0 0 28px;max-width:620px}
+.gestion{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.heroe .enlaces{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.heroe .enlaces .fantasma{margin-top:0}
+
+/* resolución adjunta */
+.resol{border-top:1px solid var(--borde-suave);padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.resol .acciones{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type="file"]{border-radius:14px;padding:10px 14px;font-size:14px}
+dialog.ancho{max-width:980px}
+.visor{display:flex;flex-direction:column}
+.visor .cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px solid var(--borde-suave)}
+.visor .cab b{font-size:15px;word-break:break-all}
+.visor .cab div{display:flex;gap:8px}
+.visor iframe{width:100%;height:74vh;border:0;background:var(--escarcha)}
+a.btn{text-decoration:none}
+
+/* ventana */
+dialog{border:0;border-radius:20px;padding:0;max-width:540px;width:calc(100% - 32px);margin:auto;box-shadow:0 30px 80px rgba(22,33,54,.35);color:var(--marino)}
+dialog::backdrop{background:rgba(22,33,54,.55)}
+dialog form{padding:28px}
+dialog h2{font-size:22px;margin-bottom:6px}
+dialog label{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+
+/* pie */
+.pie{background:var(--marino);color:#fff;padding:48px 0}
+.pie .cont{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.pie p{color:var(--niebla);font-size:14px;max-width:60ch}
+.pie b{display:block;font-size:18px;margin-bottom:4px}
+.pie .btn{background:transparent;border:1px solid var(--acero);color:#fff}
+
+#mensaje{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--marino);color:#fff;padding:12px 22px;border-radius:40px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100% - 32px);z-index:60}
+#mensaje.ver{opacity:1}
+
+@media (max-width:860px){
+  .tres,.filtros,.par{grid-template-columns:1fr}
+  .heroe{padding:52px 0 0}
+  .cifras{margin-top:48px}
+  .cifras .cont{grid-template-columns:1fr 1fr}
+  .cifras .dato{padding:22px 16px;border-left:0;border-top:1px solid rgba(191,199,217,.22)}
+  .cifras .dato:first-child{padding-left:16px}
+  .cifras .dato:nth-child(-n+2){border-top:0}
+  .cifras b{font-size:26px}
+  .seccion{padding:52px 0}
+  .pasos{grid-template-columns:1fr 1fr}
+  .vistos{grid-template-columns:1fr}
+  .nav ul{margin-left:0}
+  .marca img{height:44px}
+  .marca .nombre span{display:none}
+  .seccion h2{font-size:27px}
+  .hoja{padding:22px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Principal">
+  <div class="cont">
+    <button class="marca" data-ir="inicio"><img src="MINFIN.png" alt="Ministerio de Finanzas Públicas, Gobierno de la República de Guatemala" onerror="this.remove()"><span class="nombre"><b>SIBE</b><span>Sistema de Intercambio de Bienes del Estado</span></span></button>
+    <ul>
+      <li><button data-ir="inicio" aria-current="page">Inicio</button></li>
+      <li><button data-ir="bienes">Bienes</button></li>
+      <li><button data-ir="traslados">Solicitudes</button></li>
+      <li><button data-ir="rastrear">Rastrear gestión</button></li>
+    </ul>
+    <button class="btn chico" data-ir="publicar">Publicar un bien</button>
+  </div>
+</nav>
+
+<div class="quien">
+  <div class="cont">
+    <label for="entidad-activa">Usted entra como</label>
+    <select id="entidad-activa"></select>
+  </div>
+</div>
+
+<main>
+  <div data-vista="inicio">
+    <header class="heroe">
+      <div class="cont">
+        <h1>Antes de comprar, revise lo que el Estado <em>ya tiene</em></h1>
+        <form class="busca" id="busca-heroe" role="search">
+          <input id="h-texto" type="search" placeholder="Buscar un bien, o escriba un número de gestión" aria-label="Buscar bienes disponibles">
+          <button class="btn chico" type="submit">Buscar</button>
+        </form>
+        <div class="enlaces">
+          <button class="fantasma" data-ir="publicar">Publicar un bien <span aria-hidden="true">→</span></button>
+          <button class="fantasma" data-ir="rastrear">Rastrear una gestión <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="cifras" aria-label="Cifras">
+        <div class="cont">
+          <div class="dato"><b id="m-lotes">0</b><span>lotes disponibles</span></div>
+          <div class="dato"><b id="m-unidades">0</b><span>unidades</span></div>
+          <div class="dato"><b id="m-entregados">0</b><span>traslados culminados, y <span id="m-tramite" style="display:inline;color:#fff;font-weight:600">0</span> en trámite</span></div>
+          <div class="dato ahorro"><b id="m-ahorro">Q 0</b><span>ahorro estimado</span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="seccion" style="padding-bottom:24px">
+      <div class="cont">
+        <h2>Cómo funciona</h2>
+        <div style="height:28px"></div>
+        <div class="tres">
+          <div class="tarjeta"><span class="ceja">Paso 1</span><h3>Publicar</h3><p>La entidad registra el bien que ya no usa: cantidad, estado, ubicación y valor.</p></div>
+          <div class="tarjeta"><span class="ceja">Paso 2</span><h3>Solicitar</h3><p>Otra entidad lo pide e indica para qué. La que ofrece acepta o rechaza.</p></div>
+          <div class="tarjeta"><span class="ceja">Paso 3</span><h3>Trasladar</h3><p>Cada entidad registra su paso. Se culmina con el visto bueno de las dos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="bienes">
+      <div class="cont">
+        <h2>Bienes disponibles</h2>
+        <div style="height:28px"></div>
+        <div class="filtros">
+          <input id="f-texto" type="search" placeholder="Nombre, característica o código SICOIN" aria-label="Buscar bienes">
+          <select id="f-categoria" aria-label="Renglón"></select>
+          <select id="f-entidad" aria-label="Entidad que ofrece"></select>
+          <select id="f-situacion" aria-label="Situación">
+            <option value="disponible">Solo disponibles</option>
+            <option value="">Todas las situaciones</option>
+          </select>
+        </div>
+        <p class="conteo" id="conteo"></p>
+        <div class="rejilla" id="lista-bienes"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="seccion" data-vista="publicar" hidden>
+    <div class="cont">
+      <span class="ceja">Publicar</span>
+      <h2>Publicar un bien</h2>
+      <p class="intro">Se publica a nombre de <b id="pub-entidad"></b>.</p>
+      <form class="hoja" id="form-publicar">
+        <div class="foto caja">Foto</div>
+        <label for="p-sicoin">Código del bien en SICOIN</label>
+        <input id="p-sicoin" maxlength="40" autocomplete="off" placeholder="Opcional">
+        <label for="p-nombre">Nombre del bien</label>
+        <input id="p-nombre" required maxlength="80" placeholder="Ejemplo: Escritorio secretarial de metal">
+        <div class="par">
+          <div><label for="p-categoria">Renglón</label><select id="p-categoria" required></select></div>
+          <div><label for="p-estado">Estado</label><select id="p-estado" required><option>Bueno</option><option>Regular</option></select></div>
+        </div>
+        <div class="par">
+          <div><label for="p-cantidad">Cantidad (unidades)</label><input id="p-cantidad" type="number" min="1" max="9999" value="1" required></div>
+          <div><label for="p-valor">Valor de referencia por unidad (Q)</label><input id="p-valor" type="number" min="0" step="0.01" required placeholder="Lo que costaría comprarlo nuevo"></div>
+        </div>
+        <label for="p-ubicacion">Dónde está</label>
+        <input id="p-ubicacion" required maxlength="80" placeholder="Ejemplo: Bodega central, zona 1, Ciudad de Guatemala">
+        <label for="p-specs">Especificaciones</label>
+        <textarea id="p-specs" rows="3" maxlength="600" placeholder="Separadas por punto y coma. Ejemplo: Material: Metal; Gavetas: 3; Ancho: 120 cm"></textarea>
+        <label for="p-desc">Observaciones</label>
+        <textarea id="p-desc" rows="3" maxlength="300" placeholder="Marca, año, detalles del estado"></textarea>
+        <div class="botones">
+          <button class="btn linea" type="button" data-ir="bienes">Cancelar</button>
+          <button class="btn" type="submit">Publicar bien</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="seccion" data-vista="traslados" hidden>
+    <div class="cont">
+      <span class="ceja">Seguimiento</span>
+      <h2>Solicitudes y traslados de <span id="tras-entidad"></span></h2>
+      <div style="height:28px"></div>
+      <div class="pestanas" role="tablist">
+        <button role="tab" id="tab-pedimos" data-tab="pedimos"></button>
+        <button role="tab" id="tab-nospidieron" data-tab="nospidieron"></button>
+      </div>
+      <div id="lista-traslados"></div>
+      <p class="nota">Cada paso lo registra la entidad a la que le corresponde. El traslado se culmina cuando las dos entidades dan su visto bueno.</p>
+    </div>
+  </section>
+  <section class="seccion" data-vista="rastrear" hidden>
+    <div class="cont">
+      <span class="ceja">Rastreo</span>
+      <h2>Rastrear una gestión</h2>
+      <div style="height:28px"></div>
+      <form class="busca izq" id="form-rastrear" role="search">
+        <input id="g-texto" type="search" autocomplete="off" placeholder="Número de gestión, por ejemplo SIBE-2026-00054" aria-label="Número de gestión">
+        <button class="btn chico" type="submit">Rastrear</button>
+      </form>
+      <div id="g-resultado"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="cont">
+    <div><b>SIBE</b><p>Sistema de Intercambio de Bienes del Estado. Datos de ejemplo. Los cambios se guardan solo en este navegador.</p></div>
+    <button class="btn" id="reiniciar">Reiniciar los datos de ejemplo</button>
+  </div>
+</footer>
+
+<dialog id="dlg-solicitar">
+  <form method="dialog" id="form-solicitar">
+    <span class="ceja">Solicitud</span>
+    <h2>Solicitar traslado</h2>
+    <p class="nota" id="sol-resumen"></p>
+    <label for="sol-justificacion">¿Para qué lo necesita su entidad?</label>
+    <textarea id="sol-justificacion" rows="4" required maxlength="300" placeholder="Ejemplo: equipar la nueva oficina departamental de Quiché"></textarea>
+    <div class="botones">
+      <button class="btn chico linea" type="button" id="sol-cancelar">Cancelar</button>
+      <button class="btn chico" type="submit">Enviar solicitud</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-paso">
+  <form method="dialog" id="form-paso">
+    <span class="ceja" id="paso-ceja"></span>
+    <h2 id="paso-titulo"></h2>
+    <p class="nota" id="paso-texto"></p>
+    <div id="paso-inv-caja">
+      <label for="paso-inv" id="paso-inv-etq"></label>
+      <input id="paso-inv" maxlength="120" autocomplete="off" placeholder="Opcional">
+    </div>
+    <div id="paso-archivo-caja">
+      <label for="paso-archivo">Resolución de traslado (PDF)</label>
+      <input id="paso-archivo" type="file" accept="application/pdf,.pdf,image/jpeg,image/png">
+      <p class="nota" style="margin-top:6px">PDF o imagen, hasta 10 MB.</p>
+    </div>
+    <label for="paso-nota" id="paso-nota-etq">Nota</label>
+    <input id="paso-nota" maxlength="160" autocomplete="off" placeholder="Opcional: número de oficio, acta o quién lo registra">
+    <div class="botones">
+      <button class="btn chico linea" type="button" id="paso-cancelar">Cancelar</button>
+      <button class="btn chico" type="submit" id="paso-confirmar">Registrar</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-archivo" class="ancho">
+  <div class="visor">
+    <div class="cab">
+      <b id="arch-nombre"></b>
+      <div><a class="btn chico linea" id="arch-descargar">Descargar</a><button class="btn chico" type="button" id="arch-cerrar">Cerrar</button></div>
+    </div>
+    <iframe id="arch-marco" title="Resolución de traslado"></iframe>
+  </div>
+</dialog>
+
+<div id="mensaje" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CLAVE = "sibe-v4";
+
+  var ENTIDADES = [
+    "Ministerio de Educación (MINEDUC)",
+    "Ministerio de Comunicaciones, Infraestructura y Vivienda (MICIVI)",
+    "Ministerio de Salud Pública y Asistencia Social (MSPAS)",
+    "Ministerio de Finanzas Públicas (MINFIN)",
+    "Ministerio de Gobernación (MINGOB)",
+    "Ministerio de Agricultura, Ganadería y Alimentación (MAGA)",
+    "Secretaría de Planificación y Programación de la Presidencia (SEGEPLAN)"
+  ];
+
+  // Renglones de gasto del grupo de maquinaria y equipo (bienes muebles)
+  var RENGLONES = {
+    321: "Maquinaria y equipo de producción",
+    322: "Mobiliario y equipo de oficina",
+    323: "Mobiliario y equipo médico-sanitario y de laboratorio",
+    324: "Equipo educacional, cultural y recreativo",
+    325: "Equipo de transporte",
+    326: "Equipo para comunicaciones",
+    327: "Maquinaria y equipo para la construcción",
+    328: "Equipo de cómputo",
+    329: "Otras maquinarias y equipos"
+  };
+  var CATEGORIAS = Object.keys(RENGLONES).map(function (r) { return r + " · " + RENGLONES[r]; });
+  function categoriaDe(renglon) { return renglon + " · " + RENGLONES[renglon]; }
+
+  var PASOS = ["Solicitud enviada", "Solicitud recibida", "Bien enviado", "Bien recibido", "Traslado culminado"];
+
+  function datosIniciales() {
+    return {
+      siguiente: 100,
+      bienes: [
+        { id: 1, codigoSicoin: "", renglon: 322, nombre: "Escritorio secretarial", categoria: categoriaDe(322), caracteristicas: "Alto: 75 Centímetro(s); Ancho: 120 Centímetro(s); Fondo: 75 Centímetro(s); Forma: Rectangular; Gavetas: 3; Material: Metal;", cantidad: 12, estado: "Bueno", entidad: ENTIDADES[1], ubicacion: "Bodega central, zona 13, Ciudad de Guatemala", valor: 1450, descripcion: "Quedaron libres tras el cierre de una oficina regional.", fecha: "2026-11-03", situacion: "disponible" },
+        { id: 2, codigoSicoin: "", renglon: 328, nombre: "Computadora de escritorio", categoria: categoriaDe(328), caracteristicas: "Capacidad disco duro: 1 Terabyte(s); Contiene: Dispositivo óptico dvd+/-rw; Incluye: Mouse óptico y teclado; Memoria ram: 8 Gigabyte(s); Procesador: Core i7 3.0 ghz q superior; Puertos: 8; Sistema operativo: Microsoft windows 32 y 64 bits; Tipo de memoria ram: Ddr3; Tipo de monitor: Pantalla plana de cristal líquido de 20 pulgadas;", cantidad: 25, estado: "Bueno", entidad: ENTIDADES[3], ubicacion: "Edificio central, zona 1, Ciudad de Guatemala", valor: 5200, descripcion: "Se sustituyeron por equipos portátiles.", fecha: "2026-11-10", situacion: "disponible" },
+        { id: 3, codigoSicoin: "", renglon: 324, nombre: "Pupitre", categoria: categoriaDe(324), caracteristicas: "Accionamiento de tablero: Fijo; Estructura: Metal; Silla de: Polipropileno; Tablero de: Melamina;", cantidad: 80, estado: "Regular", entidad: ENTIDADES[0], ubicacion: "Bodega departamental, Chimaltenango", valor: 380, descripcion: "Algunos necesitan pintura.", fecha: "2026-10-28", situacion: "disponible" },
+        { id: 4, codigoSicoin: "", renglon: 322, nombre: "Silla ejecutiva", categoria: categoriaDe(322), caracteristicas: "Ancho asiento: 50 Centímetro(s); Asiento y respaldo: Acojinamiento de esponja doblemente acolchonada; Base: Giratoria; Calidad de tela: Alta; Capacidad de carga: 80 a 100 Kilogramos(s); Descansabrazos: Polipropileno color negro en los laterales; Elevación: Neumática ajustable para el asiento; Material: Plástico polipropileno; Mecanismo: Reclinable con contacto permanente; Medida asiento fondo: 45 Centímetro(s); Medida respaldo alto: 70 Centímetro(s); Medida respaldo ancho: 50 Centímetro(s); Rodos: 5;", cantidad: 30, estado: "Bueno", entidad: ENTIDADES[6], ubicacion: "9a. calle, zona 1, Ciudad de Guatemala", valor: 890, descripcion: "", fecha: "2026-11-14", situacion: "reservado" },
+        { id: 5, codigoSicoin: "", renglon: 328, nombre: "Impresora multifuncional", categoria: categoriaDe(328), caracteristicas: "Calidad de impresión: 600 x 600 dpi; Capacidad por bandeja: 150 hojas; Cartucho: Tóner; Clase: Láser; Conectividad: Red; Páginas por minuto: 18 Minuto(s); Puertos: Usb 2.0; Tamaño de papel: Carta, oficio;", cantidad: 6, estado: "Bueno", entidad: ENTIDADES[4], ubicacion: "Bodega, zona 1, Ciudad de Guatemala", valor: 3900, descripcion: "Incluyen un tóner de repuesto.", fecha: "2026-11-05", situacion: "reservado" },
+        { id: 6, codigoSicoin: "", renglon: 323, nombre: "Camilla", categoria: categoriaDe(323), caracteristicas: "Ancho: 60 centímetro (cm); Largo: 2 metro(m); Material de la base: Acero inoxidable; Material de la superficie: Sintético; Tipo de accionamiento: Manual; Uso: Examen clínico;", cantidad: 4, estado: "Bueno", entidad: ENTIDADES[2], ubicacion: "Área de salud, Quetzaltenango", valor: 2750, descripcion: "Colchoneta nueva.", fecha: "2026-10-20", situacion: "reservado" },
+        { id: 7, codigoSicoin: "", renglon: 322, nombre: "Archivo", categoria: categoriaDe(322), caracteristicas: "Alto: 0.9 Metro(s); Ancho: 0.5 Metro(s); Fondo: 1.4 Metro(s); Gavetas: 4; Material: Metal; Uso: Documentos;", cantidad: 15, estado: "Bueno", entidad: ENTIDADES[5], ubicacion: "Sede central, zona 13, Ciudad de Guatemala", valor: 1250, descripcion: "Con llave.", fecha: "2026-10-12", situacion: "trasladado" },
+        { id: 8, codigoSicoin: "", renglon: 328, nombre: "Computadora portátil", categoria: categoriaDe(328), caracteristicas: "Accesorios: Mouse y mochila; Capacidad de grabación: Dvd+/-rw, cd rw; Capacidad disco duro: 320 Gigabyte(s); Memoria ram: 8 gb ddr3; Procesador: Core i5-3340m 2.70 ghz; Puertos: 2 puertos usb 3.0, 1 puerto usb 2.0; Tamaño de monitor: 15.6 Pulgadas(s); Tipo de monitor: Led;", cantidad: 10, estado: "Regular", entidad: ENTIDADES[0], ubicacion: "Dirección departamental, Alta Verapaz", valor: 4800, descripcion: "Batería con desgaste; funcionan bien conectadas.", fecha: "2026-10-02", situacion: "trasladado" },
+        { id: 9, codigoSicoin: "", renglon: 324, nombre: "Proyector", categoria: categoriaDe(324), caracteristicas: "Luminosidad: 2500 lumen; Número de pixeles: 1,024 x 768; Resolución nativa: Xga; Tipo de compatibilidad mínima: Windows xp; Tipo de lente: Estándar;", cantidad: 20, estado: "Bueno", entidad: ENTIDADES[0], ubicacion: "Bodega departamental, Escuintla", valor: 3100, descripcion: "", fecha: "2026-11-17", situacion: "disponible" },
+        { id: 10, codigoSicoin: "", renglon: 325, nombre: "Vehículo pick-up", categoria: categoriaDe(325), caracteristicas: "Cabina: Doble; Capacidad de carga: 1/2 tonelada; Combustible: Diésel; Tamaño de motor: 2000 Centímetro Cúbico(s); Tracción: 4x4;", cantidad: 1, estado: "Regular", entidad: ENTIDADES[1], ubicacion: "Predio, zona 12, Ciudad de Guatemala", valor: 95000, descripcion: "Modelo 2015, 180 000 km. Necesita cambio de llantas.", fecha: "2026-11-08", situacion: "disponible" }
+      ],
+      solicitudes: [
+        { id: 54, bienId: 4, solicitante: ENTIDADES[0], justificacion: "Sala de docentes de un instituto de Sololá.", fecha: "2026-11-20", estado: 0, rechazada: false, vistoEntrega: false, vistoRecibe: false, invOrigen: "", invDestino: "",
+          historial: [{ fecha: "2026-11-20", entidad: ENTIDADES[0], hecho: "Solicitud enviada", nota: "" }] },
+        { id: 53, bienId: 5, solicitante: ENTIDADES[6], justificacion: "Reposición de impresoras de las delegaciones departamentales.", fecha: "2026-11-09", estado: 3, rechazada: false, vistoEntrega: true, vistoRecibe: false, invOrigen: "MINGOB-328-00412 a 00417", invDestino: "SEG-328-2026-0091 a 0096",
+          historial: [
+            { fecha: "2026-11-09", entidad: ENTIDADES[6], hecho: "Solicitud enviada", nota: "" },
+            { fecha: "2026-11-10", entidad: ENTIDADES[4], hecho: "Solicitud recibida", nota: "" },
+            { fecha: "2026-11-16", entidad: ENTIDADES[4], hecho: "Bien enviado", nota: "Acta de entrega 118-2026" },
+            { fecha: "2026-11-18", entidad: ENTIDADES[6], hecho: "Bien recibido", nota: "" },
+            { fecha: "2026-11-19", entidad: ENTIDADES[4], hecho: "Visto bueno", nota: "" }] },
+        { id: 50, bienId: 6, solicitante: ENTIDADES[4], justificacion: "Equipar la clínica médica de un centro de detención.", fecha: "2026-11-12", estado: 1, rechazada: false, vistoEntrega: false, vistoRecibe: false, invOrigen: "", invDestino: "",
+          historial: [
+            { fecha: "2026-11-12", entidad: ENTIDADES[4], hecho: "Solicitud enviada", nota: "" },
+            { fecha: "2026-11-13", entidad: ENTIDADES[2], hecho: "Solicitud recibida", nota: "" }] },
+        { id: 51, bienId: 7, solicitante: ENTIDADES[6], justificacion: "Archivo de expedientes de las delegaciones departamentales.", fecha: "2026-10-15", estado: 4, rechazada: false, vistoEntrega: true, vistoRecibe: true, invOrigen: "MAGA-322-01877 a 01891", invDestino: "SEG-322-2026-0140 a 0154",
+          historial: [
+            { fecha: "2026-10-15", entidad: ENTIDADES[6], hecho: "Solicitud enviada", nota: "" },
+            { fecha: "2026-10-16", entidad: ENTIDADES[5], hecho: "Solicitud recibida", nota: "" },
+            { fecha: "2026-10-23", entidad: ENTIDADES[5], hecho: "Bien enviado", nota: "Acta de entrega 77-2026" },
+            { fecha: "2026-10-26", entidad: ENTIDADES[6], hecho: "Bien recibido", nota: "" },
+            { fecha: "2026-10-27", entidad: ENTIDADES[5], hecho: "Visto bueno", nota: "" },
+            { fecha: "2026-10-28", entidad: ENTIDADES[6], hecho: "Visto bueno", nota: "" },
+            { fecha: "2026-10-28", entidad: "", hecho: "Traslado culminado", nota: "" }] },
+        { id: 52, bienId: 8, solicitante: ENTIDADES[2], justificacion: "Registro de pacientes en puestos de salud de Alta Verapaz.", fecha: "2026-10-06", estado: 4, rechazada: false, vistoEntrega: true, vistoRecibe: true, invOrigen: "MINEDUC-328-20455 a 20464", invDestino: "MSPAS-328-2026-0310 a 0319",
+          historial: [
+            { fecha: "2026-10-06", entidad: ENTIDADES[2], hecho: "Solicitud enviada", nota: "" },
+            { fecha: "2026-10-08", entidad: ENTIDADES[0], hecho: "Solicitud recibida", nota: "" },
+            { fecha: "2026-10-14", entidad: ENTIDADES[0], hecho: "Bien enviado", nota: "" },
+            { fecha: "2026-10-19", entidad: ENTIDADES[2], hecho: "Bien recibido", nota: "" },
+            { fecha: "2026-10-20", entidad: ENTIDADES[2], hecho: "Visto bueno", nota: "" },
+            { fecha: "2026-10-21", entidad: ENTIDADES[0], hecho: "Visto bueno", nota: "" },
+            { fecha: "2026-10-21", entidad: "", hecho: "Traslado culminado", nota: "" }] }
+      ]
+    };
+  }
+
+  var datos = cargar();
+  var entidadActiva = ENTIDADES[6];
+  var bienEnSolicitud = null;
+  var pestanaTraslados = "pedimos";
+  var pasoPendiente = null;
+
+  function cargar() {
+    try {
+      var texto = localStorage.getItem(CLAVE);
+      if (texto) {
+        var d = JSON.parse(texto);
+        if (d && Array.isArray(d.bienes) && Array.isArray(d.solicitudes)) return d;
+      }
+    } catch (e) { /* sin almacenamiento: se usan los datos de ejemplo */ }
+    return datosIniciales();
+  }
+
+  function guardar() {
+    try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* la página sigue funcionando sin guardar */ }
+  }
+
+  function $(id) { return document.getElementById(id); }
+
+  function limpio(texto) {
+    return String(texto).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function norm(texto) {
+    return String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function palabras(texto) { return norm(texto).split(/\s+/).filter(Boolean); }
+
+  // "Ancho: 60 cm; Gavetas: 3;" -> lista. Muestra las primeras y deja el resto plegado.
+  function especificaciones(texto, visibles) {
+    var pares = String(texto || "").split(";").map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!pares.length) return "";
+    function item(par) {
+      var i = par.indexOf(":");
+      return i === -1 ? "<li>" + limpio(par) + "</li>" : "<li><b>" + limpio(par.slice(0, i)) + ":</b> " + limpio(par.slice(i + 1).trim()) + "</li>";
+    }
+    var html = '<ul class="specs">' + pares.slice(0, visibles).map(item).join("") + "</ul>";
+    if (pares.length > visibles) {
+      html += '<details class="mas"><summary>Ver ' + (pares.length - visibles) + " especificaciones más</summary>" +
+        '<ul class="specs">' + pares.slice(visibles).map(item).join("") + "</ul></details>";
+    }
+    return html;
+  }
+
+  function quetzales(n) {
+    return "Q " + Number(n).toLocaleString("es-GT", { maximumFractionDigits: 0 });
+  }
+
+  function unidades(n) { return n + (n === 1 ? " unidad" : " unidades"); }
+
+  function fechaLarga(iso) {
+    var p = iso.split("-");
+    var meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    return Number(p[2]) + " de " + meses[Number(p[1]) - 1] + " de " + p[0];
+  }
+
+  function hoy() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function sigla(entidad) {
+    var m = entidad.match(/\(([^)]+)\)\s*$/);
+    return m ? m[1] : entidad;
+  }
+
+  function bienPorId(id) {
+    return datos.bienes.find(function (b) { return b.id === id; });
+  }
+
+  function avisar(texto) {
+    var m = $("mensaje");
+    m.textContent = texto;
+    m.classList.add("ver");
+    clearTimeout(avisar.reloj);
+    avisar.reloj = setTimeout(function () { m.classList.remove("ver"); }, 3200);
+  }
+
+  function opciones(select, lista, primera) {
+    select.innerHTML = (primera ? '<option value="">' + limpio(primera) + "</option>" : "") +
+      lista.map(function (x) { return '<option value="' + limpio(x) + '">' + limpio(x) + "</option>"; }).join("");
+  }
+
+  function pintarCifras() {
+    var disponibles = datos.bienes.filter(function (b) { return b.situacion === "disponible"; });
+    var total = disponibles.reduce(function (s, b) { return s + b.cantidad; }, 0);
+    var vivas = datos.solicitudes.filter(function (s) { return !s.rechazada; });
+    var entregadas = vivas.filter(function (s) { return s.estado === 4; });
+    var ahorro = entregadas.reduce(function (s, x) {
+      var b = bienPorId(x.bienId);
+      return s + (b ? b.valor * b.cantidad : 0);
+    }, 0);
+    $("m-lotes").textContent = disponibles.length;
+    $("m-unidades").textContent = total;
+    $("m-tramite").textContent = vivas.length - entregadas.length;
+    $("m-entregados").textContent = entregadas.length;
+    $("m-ahorro").textContent = quetzales(ahorro);
+  }
+
+  function pintarBienes() {
+    var texto = $("f-texto").value.trim();
+    var terminos = palabras(texto);
+    var cat = $("f-categoria").value;
+    var ent = $("f-entidad").value;
+    var sit = $("f-situacion").value;
+    var lista = datos.bienes.filter(function (b) {
+      if (cat && b.categoria !== cat) return false;
+      if (ent && b.entidad !== ent) return false;
+      if (sit && b.situacion !== sit) return false;
+      if (terminos.length) {
+        var hay = norm(b.nombre + " " + b.descripcion + " " + b.ubicacion + " " + b.entidad + " " + (b.caracteristicas || "") + " " + (b.codigoSicoin || ""));
+        if (!terminos.every(function (p) { return hay.indexOf(p) !== -1; })) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+
+    $("conteo").textContent = "Se muestran " + lista.length + " de " + datos.bienes.length + " lotes publicados.";
+
+    if (!lista.length) {
+      $("lista-bienes").innerHTML = '<div class="vacio">Ningún lote publicado coincide con la búsqueda.</div>';
+      return;
+    }
+
+    var nombres = { disponible: "Disponible", reservado: "Reservado", trasladado: "Trasladado" };
+    $("lista-bienes").innerHTML = lista.map(function (b) {
+      var propio = b.entidad === entidadActiva;
+      var pie;
+      if (b.situacion !== "disponible") pie = '<span class="nota">Ya no se puede solicitar.</span>';
+      else if (propio) pie = '<span class="nota">Lo publicó su entidad.</span>';
+      else pie = '<button class="btn chico" data-solicitar="' + b.id + '">Solicitar traslado</button>';
+      return '<article class="bien">' +
+        '<div class="foto">Foto</div>' +
+        '<div class="cuerpo">' +
+        '<div class="tema"><span class="ceja">' + limpio(b.categoria) + '</span><span class="sello s-' + b.situacion + '">' + nombres[b.situacion] + "</span></div>" +
+        "<h3>" + limpio(b.nombre) + "</h3>" +
+        (b.codigoSicoin ? '<p class="codigo">Código SICOIN <b>' + limpio(b.codigoSicoin) + "</b></p>" : "") +
+        especificaciones(b.caracteristicas, 4) +
+        '<dl class="datos">' +
+        "<dt>Cantidad</dt><dd>" + unidades(b.cantidad) + "</dd>" +
+        "<dt>Estado</dt><dd>" + limpio(b.estado) + "</dd>" +
+        "<dt>Ofrece</dt><dd>" + limpio(b.entidad) + "</dd>" +
+        "<dt>Ubicación</dt><dd>" + limpio(b.ubicacion) + "</dd>" +
+        "<dt>Valor</dt><dd>" + quetzales(b.valor) + " por unidad; " + quetzales(b.valor * b.cantidad) + " el lote</dd>" +
+        "<dt>Publicado</dt><dd>" + fechaLarga(b.fecha) + "</dd></dl>" +
+        (b.descripcion ? '<p class="desc">' + limpio(b.descripcion) + "</p>" : "") +
+        '<div class="pie-b">' + pie + "</div></div></article>";
+    }).join("");
+  }
+
+  // Los archivos de resolución se guardan en el navegador (IndexedDB), una por solicitud.
+  var archivos = {
+    abrir: function () {
+      return new Promise(function (ok, mal) {
+        if (typeof indexedDB === "undefined") { mal(new Error("sin almacenamiento de archivos")); return; }
+        var p = indexedDB.open("sibe-archivos", 1);
+        p.onupgradeneeded = function () { p.result.createObjectStore("resoluciones"); };
+        p.onsuccess = function () { ok(p.result); };
+        p.onerror = function () { mal(p.error); };
+      });
+    },
+    operar: function (modo, hacer) {
+      return archivos.abrir().then(function (db) {
+        return new Promise(function (ok, mal) {
+          var tx = db.transaction("resoluciones", modo), pedido = hacer(tx.objectStore("resoluciones"));
+          tx.oncomplete = function () { db.close(); ok(pedido.result); };
+          tx.onerror = tx.onabort = function () { db.close(); mal(tx.error); };
+        });
+      });
+    },
+    guardar: function (id, archivo) { return archivos.operar("readwrite", function (a) { return a.put(archivo, id); }); },
+    leer: function (id) { return archivos.operar("readonly", function (a) { return a.get(id); }); },
+    vaciar: function () { return archivos.operar("readwrite", function (a) { return a.clear(); }); }
+  };
+
+  var LIMITE_ARCHIVO = 10 * 1024 * 1024;
+
+  function peso(bytes) {
+    return bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+
+  function archivoValido(f) {
+    var esPdf = f.type === "application/pdf" || /\.pdf$/i.test(f.name);
+    var esImagen = f.type === "image/jpeg" || f.type === "image/png";
+    if (!esPdf && !esImagen) return "El archivo debe ser PDF o imagen (JPG o PNG).";
+    if (f.size > LIMITE_ARCHIVO) return "El archivo pesa " + peso(f.size) + "; el máximo es 10 MB.";
+    if (!f.size) return "El archivo está vacío.";
+    return "";
+  }
+
+  function adjuntarResolucion(s, f) {
+    var entidad = entidadActiva;
+    return archivos.guardar(s.id, f).then(function () {
+      s.resolucion = { nombre: f.name, tamano: f.size, tipo: f.type || "application/pdf", fecha: hoy() };
+      anotar(s, entidad, "Resolución adjuntada", f.name);
+      guardar();
+      pintarTodo();
+      avisar("Resolución adjuntada: " + f.name);
+    }, function () {
+      avisar("No se pudo guardar el archivo en este navegador.");
+    });
+  }
+
+  function verResolucion(s) {
+    archivos.leer(s.id).then(function (f) {
+      if (!f) { avisar("El archivo no está en este navegador."); return; }
+      var url = URL.createObjectURL(f);
+      $("arch-nombre").textContent = s.resolucion.nombre + " · " + peso(s.resolucion.tamano);
+      $("arch-descargar").href = url;
+      $("arch-descargar").setAttribute("download", s.resolucion.nombre);
+      $("arch-marco").src = url;
+      $("dlg-archivo").showModal();
+    }, function () { avisar("No se pudo abrir el archivo."); });
+  }
+
+  // Número de gestión: lo recibe cada solicitud al crearse y no cambia. Sirve para rastrearla.
+  function gestionDe(s) {
+    return "SIBE-" + s.fecha.slice(0, 4) + "-" + String(s.id).padStart(5, "0");
+  }
+
+  function buscarGestion(texto) {
+    // Se comparan solo letras y cifras: da igual escribirlo con guiones, espacios o minúsculas.
+    var q = String(texto).toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!q) return null;
+    var soloNumero = /^\d+$/.test(q) ? Number(q) : null;
+    return datos.solicitudes.find(function (s) {
+      return bienPorId(s.bienId) && (gestionDe(s).replace(/-/g, "") === q || s.id === soloNumero);
+    }) || null;
+  }
+
+  function pareceGestion(texto) {
+    return /^\s*SIBE[-\s]?\d{4}[-\s]?\d+\s*$/i.test(texto);
+  }
+
+  function pendienteDe(s) {
+    var b = bienPorId(s.bienId), sE = sigla(b.entidad), sR = sigla(s.solicitante);
+    if (s.rechazada) return "La solicitud fue rechazada por " + sE + ".";
+    if (s.estado === 0) return "Falta que " + sE + " marque la solicitud como recibida.";
+    if (s.estado === 1) return "Falta que " + sE + " registre el envío del bien.";
+    if (s.estado === 2) return "Falta que " + sR + " registre que recibió el bien.";
+    if (s.estado === 3) {
+      var faltan = [];
+      if (!s.vistoEntrega) faltan.push(sE);
+      if (!s.vistoRecibe) faltan.push(sR);
+      return "Falta el visto bueno de " + faltan.join(" y de ") + ".";
+    }
+    return "Traslado culminado con el visto bueno de las dos entidades.";
+  }
+
+  function pintarRastreo() {
+    var texto = $("g-texto").value.trim();
+    if (!texto) { $("g-resultado").innerHTML = ""; return; }
+    var s = buscarGestion(texto);
+    $("g-resultado").innerHTML = s ? fichaTraslado(s, true)
+      : '<div class="vacio">No hay ninguna gestión con el número ' + limpio(texto) + ". Revise que esté completo, por ejemplo SIBE-2026-00054.</div>";
+  }
+
+  function rastrear(texto) {
+    $("g-texto").value = texto;
+    ir("rastrear");
+    pintarRastreo();
+  }
+
+  function anotar(s, entidad, texto, nota) {
+    s.historial.push({ fecha: hoy(), entidad: entidad, hecho: texto, nota: nota || "" });
+  }
+
+  // ¿La entidad activa tiene algo que registrar en esta solicitud?
+  function leToca(s) {
+    var b = bienPorId(s.bienId);
+    if (!b || s.rechazada || s.estado === 4) return false;
+    var entrega = b.entidad === entidadActiva, recibe = s.solicitante === entidadActiva;
+    if (s.estado === 0 || s.estado === 1) return entrega;
+    if (s.estado === 2) return recibe;
+    return (entrega && !s.vistoEntrega) || (recibe && !s.vistoRecibe);
+  }
+
+  function fichaTraslado(s, lectura) {
+    var b = bienPorId(s.bienId);
+    var entrega = !lectura && b.entidad === entidadActiva;
+    var recibe = !lectura && s.solicitante === entidadActiva;
+    var sE = limpio(sigla(b.entidad)), sR = limpio(sigla(s.solicitante));
+    var pasos = PASOS.map(function (p, i) {
+      var clase = s.rechazada ? "" : (i <= s.estado ? "hecho" : (i === s.estado + 1 ? "actual" : ""));
+      return '<li class="' + clase + '">' + p + "</li>";
+    }).join("");
+
+    var sello, accion = "", vistos = "";
+    if (s.rechazada) sello = '<span class="sello s-rechazada">Rechazada</span>';
+    else if (s.estado === 4) sello = '<span class="sello s-disponible">Culminado</span>';
+    else if (leToca(s)) sello = '<span class="sello s-reservado">Le corresponde a su entidad</span>';
+    else sello = '<span class="sello s-trasladado">En espera de la otra entidad</span>';
+
+    function boton(paso, texto, clase) { return '<button class="btn chico' + (clase ? " " + clase : "") + '" data-paso="' + paso + '" data-id="' + s.id + '">' + texto + "</button>"; }
+
+    if (s.rechazada) accion = "";
+    else if (s.estado === 0) accion = entrega ? boton("recibida", "Marcar solicitud recibida") + boton("rechazar", "Rechazar", "rojo") : '<span class="nota">Falta que ' + sE + " marque la solicitud como recibida.</span>";
+    else if (s.estado === 1) accion = entrega ? boton("enviado", "Registrar bien enviado") : '<span class="nota">Falta que ' + sE + " registre el envío del bien.</span>";
+    else if (s.estado === 2) accion = !entrega ? boton("recibido", "Registrar bien recibido") : '<span class="nota">Falta que ' + sR + " registre que recibió el bien.</span>";
+    else if (s.estado === 3) {
+      var mio = entrega ? s.vistoEntrega : s.vistoRecibe;
+      accion = mio ? '<span class="nota">Su visto bueno ya está dado. Falta el de ' + (entrega ? sR : sE) + ".</span>" : boton("visto", "Dar visto bueno al traslado");
+    } else accion = '<span class="nota">Ahorro estimado: ' + quetzales(b.valor * b.cantidad) + ".</span>";
+
+    if (lectura) {
+      accion = '<span class="nota">' + limpio(pendienteDe(s)) + "</span>";
+      if (!s.rechazada && s.estado < 4) sello = '<span class="sello s-reservado">En trámite</span>';
+    }
+
+    if (!s.rechazada && s.estado >= 3) {
+      vistos = '<ul class="vistos">' +
+        '<li class="' + (s.vistoEntrega ? "dado" : "") + '"><b>Visto bueno de ' + sE + "</b>" + (s.vistoEntrega ? "Dado" : "Pendiente") + " · entidad que entrega</li>" +
+        '<li class="' + (s.vistoRecibe ? "dado" : "") + '"><b>Visto bueno de ' + sR + "</b>" + (s.vistoRecibe ? "Dado" : "Pendiente") + " · entidad que recibe</li></ul>";
+    }
+
+    var resol = "";
+    if (!s.rechazada && s.estado >= 2) {
+      var cuerpo;
+      if (s.resolucion) {
+        cuerpo = '<button class="btn chico linea" data-ver="' + s.id + '">Ver resolución</button>' +
+          '<span class="nota">' + limpio(s.resolucion.nombre) + " · " + peso(s.resolucion.tamano) + " · adjuntada el " + fechaLarga(s.resolucion.fecha) + "</span>" +
+          (entrega ? '<button class="fantasma" data-paso="adjuntar" data-id="' + s.id + '">Reemplazar</button>' : "");
+      } else {
+        cuerpo = entrega ? boton("adjuntar", "Adjuntar resolución", "linea") : '<span class="nota">' + sE + " aún no ha adjuntado la resolución.</span>";
+      }
+      resol = '<div class="resol"><span class="ceja">Resolución de traslado</span><div class="acciones">' + cuerpo + "</div></div>";
+    }
+
+    var historial = s.historial.map(function (h) {
+      return "<li><b>" + fechaLarga(h.fecha) + "</b> · " + limpio(h.hecho) +
+        (h.entidad ? " <span>por " + limpio(sigla(h.entidad)) + "</span>" : "") +
+        (h.nota ? " <span>· " + limpio(h.nota) + "</span>" : "") + "</li>";
+    }).join("");
+
+    return '<article class="traslado">' +
+      '<div class="cab"><div><span class="ceja gestion">Gestión ' + gestionDe(s) + (b.codigoSicoin ? " · SICOIN " + limpio(b.codigoSicoin) : "") + "</span>" +
+      "<h3>" + limpio(b.nombre) + " (" + unidades(b.cantidad) + ")</h3></div>" + sello + "</div>" +
+      '<dl class="datos">' +
+      "<dt>Entrega</dt><dd>" + limpio(b.entidad) + (entrega ? " (su entidad)" : "") + "</dd>" +
+      "<dt>Recibe</dt><dd>" + limpio(s.solicitante) + (recibe ? " (su entidad)" : "") + "</dd>" +
+      "<dt>Solicitado</dt><dd>" + fechaLarga(s.fecha) + "</dd>" +
+      "<dt>Motivo</dt><dd>" + limpio(s.justificacion) + "</dd>" +
+      (s.invOrigen ? "<dt>Inventario en " + sE + "</dt><dd>" + limpio(s.invOrigen) + "</dd>" : "") +
+      (s.invDestino ? "<dt>Inventario en " + sR + "</dt><dd>" + limpio(s.invDestino) + "</dd>" : "") + "</dl>" +
+      '<ol class="pasos">' + pasos + "</ol>" + vistos + resol +
+      (accion ? '<div class="acciones">' + accion + "</div>" : "") +
+      '<details class="mas"' + (lectura ? " open" : "") + '><summary>Historial (' + s.historial.length + (s.historial.length === 1 ? " registro" : " registros") + ')</summary><ol class="historial">' + historial + "</ol></details>" +
+      "</article>";
+  }
+
+  function pintarTraslados() {
+    $("tras-entidad").textContent = sigla(entidadActiva);
+    var todas = datos.solicitudes.filter(function (s) { return bienPorId(s.bienId); });
+    var grupos = {
+      pedimos: todas.filter(function (s) { return s.solicitante === entidadActiva; }),
+      nospidieron: todas.filter(function (s) { return bienPorId(s.bienId).entidad === entidadActiva; })
+    };
+    var rotulos = { pedimos: "Las que pedimos", nospidieron: "Las que nos pidieron" };
+    Object.keys(grupos).forEach(function (k) {
+      var toca = grupos[k].filter(leToca).length;
+      var boton = $("tab-" + k);
+      boton.innerHTML = rotulos[k] + " (" + grupos[k].length + ")" + (toca ? '<span class="toca">' + toca + " por atender</span>" : "");
+      boton.setAttribute("aria-selected", k === pestanaTraslados ? "true" : "false");
+    });
+
+    function cerrada(s) { return s.rechazada || s.estado === 4 ? 1 : 0; }
+    var lista = grupos[pestanaTraslados].slice().sort(function (a, b) {
+      return cerrada(a) - cerrada(b) || (a.fecha < b.fecha ? 1 : -1);
+    });
+
+    if (!lista.length) {
+      $("lista-traslados").innerHTML = '<div class="vacio" style="margin-bottom:20px">' + limpio(sigla(entidadActiva)) +
+        (pestanaTraslados === "pedimos" ? " no ha pedido ningún bien." : " no ha recibido solicitudes.") + "</div>";
+      return;
+    }
+    $("lista-traslados").innerHTML = lista.map(function (s) { return fichaTraslado(s, false); }).join("");
+  }
+
+  function pintarTodo() {
+    $("pub-entidad").textContent = entidadActiva;
+    pintarCifras();
+    pintarBienes();
+    pintarTraslados();
+    pintarRastreo();
+  }
+
+  // destino: inicio, bienes (inicio, bajando a la lista), publicar o traslados
+  function ir(destino) {
+    var vista = destino === "bienes" ? "inicio" : destino;
+    document.querySelectorAll("[data-vista]").forEach(function (v) { v.hidden = v.dataset.vista !== vista; });
+    document.querySelectorAll(".nav ul button").forEach(function (b) {
+      if (b.dataset.ir === destino) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
+    if (destino === "bienes") $("bienes").scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+
+  // Arranque
+  opciones($("entidad-activa"), ENTIDADES);
+  $("entidad-activa").value = entidadActiva;
+  opciones($("f-categoria"), CATEGORIAS, "Todos los renglones");
+  opciones($("f-entidad"), ENTIDADES, "Todas las entidades");
+  opciones($("p-categoria"), CATEGORIAS);
+  pintarTodo();
+
+  // Un enlace con ?gestion=SIBE-2026-00054 abre directamente el rastreo de esa gestión.
+  var gestionEnlace = new URLSearchParams(location.search).get("gestion");
+  if (gestionEnlace) rastrear(gestionEnlace);
+
+  $("entidad-activa").addEventListener("change", function () {
+    entidadActiva = this.value;
+    pintarTodo();
+  });
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ir]");
+    if (b) { ir(b.dataset.ir); return; }
+    var ver = e.target.closest("button[data-ver]");
+    if (ver) {
+      var sv = datos.solicitudes.find(function (x) { return x.id === Number(ver.dataset.ver); });
+      if (sv && sv.resolucion) verResolucion(sv);
+    }
+  });
+
+  $("form-rastrear").addEventListener("submit", function (e) {
+    e.preventDefault();
+    pintarRastreo();
+  });
+
+  ["f-texto", "f-categoria", "f-entidad", "f-situacion"].forEach(function (id) {
+    $(id).addEventListener("input", pintarBienes);
+  });
+
+  $("busca-heroe").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (pareceGestion($("h-texto").value)) { rastrear($("h-texto").value.trim()); return; }
+    $("f-texto").value = $("h-texto").value;
+    pintarBienes();
+    ir("bienes");
+  });
+
+  $("lista-bienes").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-solicitar]");
+    if (!b) return;
+    bienEnSolicitud = bienPorId(Number(b.dataset.solicitar));
+    $("sol-resumen").textContent = bienEnSolicitud.nombre + " (" + unidades(bienEnSolicitud.cantidad) + "), que ofrece " +
+      sigla(bienEnSolicitud.entidad) + ". Solicita: " + sigla(entidadActiva) + ".";
+    $("sol-justificacion").value = "";
+    $("dlg-solicitar").showModal();
+  });
+
+  $("sol-cancelar").addEventListener("click", function () { $("dlg-solicitar").close(); });
+
+  $("form-solicitar").addEventListener("submit", function () {
+    if (!bienEnSolicitud || bienEnSolicitud.situacion !== "disponible") return;
+    datos.solicitudes.push({
+      id: datos.siguiente++, bienId: bienEnSolicitud.id, solicitante: entidadActiva,
+      justificacion: $("sol-justificacion").value.trim(), fecha: hoy(), estado: 0, rechazada: false,
+      vistoEntrega: false, vistoRecibe: false, invOrigen: "", invDestino: "",
+      historial: [{ fecha: hoy(), entidad: entidadActiva, hecho: "Solicitud enviada", nota: "" }]
+    });
+    pestanaTraslados = "pedimos";
+    bienEnSolicitud.situacion = "reservado";
+    guardar();
+    pintarTodo();
+    ir("traslados");
+    avisar("Solicitud enviada. Número de gestión: " + gestionDe(datos.solicitudes[datos.solicitudes.length - 1]));
+  });
+
+  $("form-publicar").addEventListener("submit", function (e) {
+    e.preventDefault();
+    datos.bienes.push({
+      id: datos.siguiente++, nombre: $("p-nombre").value.trim(), categoria: $("p-categoria").value,
+      codigoSicoin: $("p-sicoin").value.trim(), renglon: parseInt($("p-categoria").value, 10) || null,
+      caracteristicas: $("p-specs").value.replace(/\n+/g, "; ").trim(),
+      cantidad: Math.max(1, parseInt($("p-cantidad").value, 10) || 1), estado: $("p-estado").value,
+      entidad: entidadActiva, ubicacion: $("p-ubicacion").value.trim(),
+      valor: Math.max(0, parseFloat($("p-valor").value) || 0), descripcion: $("p-desc").value.trim(),
+      fecha: hoy(), situacion: "disponible"
+    });
+    guardar();
+    this.reset();
+    $("f-texto").value = ""; $("f-categoria").value = ""; $("f-entidad").value = ""; $("f-situacion").value = "disponible";
+    pintarTodo();
+    ir("bienes");
+    avisar("Bien publicado. Ya lo pueden ver las demás entidades.");
+  });
+
+  document.querySelector(".pestanas").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-tab]");
+    if (!b) return;
+    pestanaTraslados = b.dataset.tab;
+    pintarTraslados();
+  });
+
+  var PASO_TEXTOS = {
+    recibida: { titulo: "Marcar solicitud recibida", texto: "Su entidad recibe la solicitud y acepta entregar el bien.", boton: "Marcar recibida" },
+    rechazar: { titulo: "Rechazar la solicitud", texto: "El bien vuelve a quedar disponible para otras entidades.", boton: "Rechazar", nota: "Motivo" },
+    enviado: { titulo: "Registrar bien enviado", texto: "Su entidad entregó o despachó el bien.", boton: "Registrar envío", inv: "Código de inventario del bien en ", archivo: "opcional" },
+    adjuntar: { titulo: "Adjuntar la resolución", texto: "La verán las dos entidades en esta solicitud.", boton: "Adjuntar", archivo: "obligatorio" },
+    recibido: { titulo: "Registrar bien recibido", texto: "Su entidad recibió el bien y lo ingresó a su inventario.", boton: "Registrar recepción", inv: "Código de inventario nuevo en " },
+    visto: { titulo: "Dar visto bueno al traslado", texto: "Con el visto bueno de las dos entidades el traslado queda culminado.", boton: "Dar visto bueno" }
+  };
+
+  $("lista-traslados").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-paso]");
+    if (!b) return;
+    var s = datos.solicitudes.find(function (x) { return x.id === Number(b.dataset.id); });
+    if (!s) return;
+    var c = PASO_TEXTOS[b.dataset.paso], bien = bienPorId(s.bienId);
+    pasoPendiente = { id: s.id, paso: b.dataset.paso };
+    $("paso-ceja").textContent = "Gestión " + gestionDe(s) + " · " + bien.nombre;
+    $("paso-titulo").textContent = c.titulo;
+    $("paso-texto").textContent = c.texto;
+    $("paso-inv-caja").hidden = !c.inv;
+    $("paso-inv-etq").textContent = c.inv ? c.inv + sigla(entidadActiva) : "";
+    $("paso-inv").value = "";
+    $("paso-archivo-caja").hidden = !c.archivo;
+    $("paso-archivo").value = "";
+    $("paso-archivo").required = c.archivo === "obligatorio";
+    $("paso-nota-etq").hidden = $("paso-nota").hidden = b.dataset.paso === "adjuntar";
+    $("paso-nota-etq").textContent = c.nota || "Nota";
+    $("paso-nota").value = "";
+    $("paso-confirmar").textContent = c.boton;
+    $("dlg-paso").showModal();
+  });
+
+  $("paso-cancelar").addEventListener("click", function () { $("dlg-paso").close(); });
+
+  $("arch-cerrar").addEventListener("click", function () { $("dlg-archivo").close(); });
+  $("dlg-archivo").addEventListener("close", function () {
+    var url = $("arch-marco").src;
+    $("arch-marco").src = "about:blank";
+    if (url.indexOf("blob:") === 0) URL.revokeObjectURL(url);
+  });
+
+  $("form-paso").addEventListener("submit", function () {
+    if (!pasoPendiente) return;
+    var s = datos.solicitudes.find(function (x) { return x.id === pasoPendiente.id; });
+    var paso = pasoPendiente.paso;
+    pasoPendiente = null;
+    if (!s || s.rechazada) return;
+    var b = bienPorId(s.bienId);
+    var entrega = b.entidad === entidadActiva;
+    var nota = $("paso-nota").value.trim(), inv = $("paso-inv").value.trim();
+    var archivo = $("paso-archivo").files[0] || null;
+    if (archivo) {
+      var problema = archivoValido(archivo);
+      if (problema) { avisar(problema + " No se registró nada."); return; }
+    }
+
+    if (paso === "adjuntar") {
+      if (archivo && entrega && s.estado >= 2) adjuntarResolucion(s, archivo);
+      return;
+    }
+
+    if (paso === "recibida" && s.estado === 0 && entrega) {
+      s.estado = 1; anotar(s, entidadActiva, "Solicitud recibida", nota); avisar("Solicitud marcada como recibida.");
+    } else if (paso === "rechazar" && s.estado === 0 && entrega) {
+      s.rechazada = true; b.situacion = "disponible"; anotar(s, entidadActiva, "Solicitud rechazada", nota);
+      avisar("Solicitud rechazada. El bien vuelve a estar disponible.");
+    } else if (paso === "enviado" && s.estado === 1 && entrega) {
+      s.estado = 2; s.invOrigen = inv; anotar(s, entidadActiva, "Bien enviado", nota); avisar("Envío registrado.");
+      if (archivo) adjuntarResolucion(s, archivo);
+    } else if (paso === "recibido" && s.estado === 2 && !entrega) {
+      s.estado = 3; s.invDestino = inv; anotar(s, entidadActiva, "Bien recibido", nota); avisar("Recepción registrada. Falta el visto bueno de las dos entidades.");
+    } else if (paso === "visto" && s.estado === 3) {
+      if (entrega) s.vistoEntrega = true; else s.vistoRecibe = true;
+      anotar(s, entidadActiva, "Visto bueno", nota);
+      if (s.vistoEntrega && s.vistoRecibe) {
+        s.estado = 4; b.situacion = "trasladado"; anotar(s, "", "Traslado culminado", "");
+        avisar("Traslado culminado con el visto bueno de las dos entidades.");
+      } else avisar("Visto bueno registrado. Falta el de la otra entidad.");
+    } else return;
+    guardar();
+    pintarTodo();
+  });
+
+  $("reiniciar").addEventListener("click", function () {
+    if (!confirm("Se borrarán los cambios hechos en este navegador y volverán los datos de ejemplo. ¿Continuar?")) return;
+    datos = datosIniciales();
+    archivos.vaciar().catch(function () {});
+    guardar();
+    pintarTodo();
+    ir("inicio");
+    avisar("Datos de ejemplo restaurados.");
+  });
+})();
+</script>
+</body>
+</html>

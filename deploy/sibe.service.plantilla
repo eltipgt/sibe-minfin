@@ -1,0 +1,24 @@
+# Unidad systemd de usuario para SIBE. La arma deploy/instalar.sh a partir de .env:
+# reemplaza {{RAIZ}} y {{SERVICIO}} y la copia a ~/.config/systemd/user/{{SERVICIO}}.service
+#   systemctl --user status {{SERVICIO}}
+#   systemctl --user restart {{SERVICIO}}
+#   journalctl --user -u {{SERVICIO}} -n 50
+
+[Unit]
+Description=SIBE · Sistema de Intercambio de Bienes del Estado
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory={{RAIZ}}/app
+# Toda la configuración (puerto, carpeta de datos, ruta de la cookie) sale de .env.
+EnvironmentFile={{RAIZ}}/.env
+ExecStart=/usr/bin/env python3 -I {{RAIZ}}/app/servidor.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+UMask=0077
+
+[Install]
+WantedBy=default.target
